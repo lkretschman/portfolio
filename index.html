@@ -89,6 +89,7 @@
         <a href="#gis" class="hover:text-ink transition-colors">GIS Portfolio</a>
         <a href="#models" class="hover:text-ink transition-colors">3D Models</a>
         <a href="#photography" class="hover:text-ink transition-colors">Photography</a>
+        <a href="#posters" class="hover:text-ink transition-colors">Posters</a>
         <a href="https://www.linkedin.com/in/luke-kretschman" target="_blank" rel="noopener noreferrer" class="hover:text-accent transition-colors">
           LinkedIn ↗
         </a>
@@ -122,6 +123,7 @@
       <a href="#gis" class="mobile-link block px-3 py-2.5 rounded-lg text-sm text-muted hover:text-ink hover:bg-surfaceElevated">GIS Portfolio</a>
       <a href="#models" class="mobile-link block px-3 py-2.5 rounded-lg text-sm text-muted hover:text-ink hover:bg-surfaceElevated">3D Models</a>
       <a href="#photography" class="mobile-link block px-3 py-2.5 rounded-lg text-sm text-muted hover:text-ink hover:bg-surfaceElevated">Photography</a>
+      <a href="#posters" class="mobile-link block px-3 py-2.5 rounded-lg text-sm text-muted hover:text-ink hover:bg-surfaceElevated">Posters</a>
       <a href="https://www.linkedin.com/in/luke-kretschman" target="_blank" rel="noopener noreferrer" class="mobile-link block px-3 py-2.5 rounded-lg text-sm text-muted hover:text-accent hover:bg-surfaceElevated">LinkedIn ↗</a>
       <a href="#contact" class="mobile-link block px-3 py-2.5 rounded-lg text-sm text-accent hover:bg-accentSoft">Contact</a>
     </div>
@@ -166,11 +168,20 @@
           </div>
         </div>
 
-        <!-- Hero Placeholder Portrait / Reef Frame -->
+        <!-- Hero Portrait / Reef Frame -->
         <div class="lg:col-span-5">
           <div class="bg-surface border border-line rounded-2xl p-4 shadow-2xl">
             <div class="relative aspect-[4/5] w-full rounded-xl overflow-hidden border border-line bg-[#141920]">
-              <img src="assets/hero.jpg" alt="Luke Kretschman reef fieldwork portrait" class="w-full h-full object-cover" />
+              <img
+                src="assets/hero.jpg"
+                alt="Luke Kretschman reef fieldwork portrait"
+                class="w-full h-full object-cover"
+                onerror="this.classList.add('hidden'); document.getElementById('hero-fallback').classList.remove('hidden');"
+              />
+              <div id="hero-fallback" class="hidden w-full h-full flex flex-col items-center justify-center p-6 text-center space-y-2">
+                <p class="font-mono text-sm text-ink">assets/hero.jpg not found</p>
+                <p class="text-xs text-muted">Verify exact lowercase path on main branch.</p>
+              </div>
             </div>
             <div class="mt-3 px-1 flex items-center justify-between text-xs font-mono text-muted">
               <span>SLOT: HERO_MEDIA</span>
@@ -297,6 +308,14 @@
                   </div>
                   <p class="text-sm text-muted mt-1">230+ field hours across &gt;12 sites, volunteer coordination, and co-authored 2026 watershed poster.</p>
                 </div>
+
+                <div class="border-l-2 border-line pl-4">
+                  <div class="flex flex-wrap justify-between gap-1">
+                    <h4 class="font-medium text-ink">SGA Photographer — Student Government Association, Skidmore College</h4>
+                    <span class="font-mono text-xs text-muted">Oct 2026 – Present</span>
+                  </div>
+                  <p class="text-sm text-muted mt-1">Event, club, and campus documentary photography with Lightroom and Photoshop editing.</p>
+                </div>
               </div>
             </div>
 
@@ -315,7 +334,22 @@
           <div class="lg:col-span-5 space-y-6">
             <div class="bg-surface border border-line rounded-2xl p-6 space-y-4">
               <h3 class="text-sm font-mono uppercase tracking-wider text-accent">Certifications &amp; Links</h3>
-              <div class="space-y-3 text-sm">
+              <ul class="space-y-2.5 text-sm">
+                <li class="p-3 rounded-xl bg-surfaceElevated border border-line">
+                  <span class="font-medium text-ink block">Anthropic — AI Fluency: Framework &amp; Foundations</span>
+                  <span class="text-xs text-muted">Structured AI collaboration &amp; API workflows</span>
+                </li>
+                <li class="p-3 rounded-xl bg-surfaceElevated border border-line">
+                  <span class="font-medium text-ink block">RRN Coral Reef Management</span>
+                  <span class="text-xs text-muted">Resilience-based reef management &amp; conservation</span>
+                </li>
+                <li class="p-3 rounded-xl bg-surfaceElevated border border-line">
+                  <span class="font-medium text-ink block">NAUI Basic Open Water Scuba</span>
+                  <span class="text-xs text-muted">20+ logged dives (scientific, night, wreck)</span>
+                </li>
+              </ul>
+
+              <div class="space-y-2.5 text-sm pt-1">
                 <a href="https://www.linkedin.com/in/luke-kretschman" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3 rounded-xl bg-surfaceElevated border border-line hover:border-accent/50">
                   <span class="font-medium text-ink">LinkedIn Profile</span>
                   <span class="font-mono text-xs text-accent">↗</span>
@@ -380,7 +414,7 @@
       </div>
     </section>
 
-   <!-- 5. 3D MODELS SECTION -->
+    <!-- 5. 3D MODELS SECTION -->
     <section id="models" class="py-20 border-b border-line">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
@@ -388,7 +422,7 @@
             <p class="font-mono text-xs uppercase tracking-widest text-accent">04 / 3D Models</p>
             <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight">Photogrammetry &amp; LiDAR Models</h2>
             <p class="text-sm text-muted max-w-2xl">
-              Explore an interactive LiDAR coral specimen directly below, browse the full lab collection on the CCRED 3D Model Archive, or open Sketchfab for the Bermuda coral reef photogrammetry model.
+              Explore the inline LiDAR coral model below, browse additional lab specimens on the CCRED 3D Model Archive, or open Sketchfab for the Bermuda coral reef model.
             </p>
           </div>
           <div class="flex flex-wrap gap-4 text-sm font-mono shrink-0">
@@ -402,7 +436,7 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <!-- Card 1: Inline <model-viewer> for Coral LiDAR -->
+          <!-- Inline <model-viewer> for Coral LiDAR -->
           <article class="bg-surface border border-line rounded-2xl p-6 space-y-4 flex flex-col justify-between">
             <div class="space-y-4">
               <div class="flex items-center justify-between">
@@ -435,31 +469,22 @@
             </a>
           </article>
 
-          <!-- Card 2: Sketchfab link calling out the Bermuda reef model -->
+          <!-- Sketchfab Reference for Bermuda Coral Reef Model -->
           <article class="bg-surface border border-line rounded-2xl p-6 flex flex-col justify-between gap-5">
             <div class="space-y-4">
               <div class="flex items-center justify-between">
-                <span class="font-mono text-xs text-accent">AGISOFT METASHAPE • SKETCHFAB</span>
-                <span class="font-mono text-xs text-muted">BERMUDA_REEF_MODEL</span>
+                <span class="font-mono text-xs text-accent">SKETCHFAB ARCHIVE</span>
+                <span class="font-mono text-xs text-muted">BERMUDA_REEF_REF</span>
               </div>
-              <div class="rounded-xl bg-[#14161a] border border-line h-[290px] flex flex-col items-center justify-center text-center p-6 space-y-3">
-                <svg class="w-12 h-12 text-accent/70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" />
-                </svg>
-                <p class="font-medium text-ink">Coral Reef Bermuda Model</p>
-                <p class="text-xs text-muted max-w-xs">
-                  Processed with Agisoft Metashape photogrammetry and hosted on my public Sketchfab account.
-                </p>
-              </div>
-              <div>
-                <h3 class="text-lg font-medium">Bermuda Coral Reef Photogrammetry</h3>
-                <p class="text-sm text-muted mt-1">
-                  Because the full Bermuda reef mesh is hosted externally, visit my Sketchfab models page to inspect the <strong class="text-ink font-medium">Bermuda coral reef model</strong> interactively in 3D.
+              <div class="rounded-xl bg-[#14161a] border border-line p-6 space-y-3">
+                <p class="font-medium text-ink text-lg">Bermuda Coral Reef Model</p>
+                <p class="text-sm text-muted leading-relaxed">
+                  Photogrammetric Bermuda reef reconstruction (Agisoft Metashape) is hosted externally on my Sketchfab account alongside additional scans.
                 </p>
               </div>
             </div>
             <a href="https://sketchfab.com/lkretschman/models" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-between px-4 py-2.5 rounded-xl bg-accentSoft text-accent border border-accent/30 hover:bg-accent/20 text-sm font-medium">
-              <span>View Bermuda Model on Sketchfab</span>
+              <span>Open Sketchfab Models (Bermuda Reef)</span>
               <span>↗</span>
             </a>
           </article>
@@ -473,40 +498,63 @@
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div class="space-y-2">
             <p class="font-mono text-xs uppercase tracking-widest text-accent">05 / Photography</p>
-            <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight">Selected Frames &amp; Series</h2>
+            <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight">Series Archive</h2>
             <p class="text-sm text-muted">
-              Full multi-series archive will live on a dedicated site:
-              <a href="#photography-archive-placeholder" class="text-accent hover:underline font-mono text-xs">
-                https://photography-site-placeholder.example/ ↗
-              </a>
+              All series live directly on this site—click any card to inspect.
             </p>
           </div>
 
-          <div id="photo-filters" class="flex flex-wrap gap-2 no-print" role="group" aria-label="Filter photography">
+          <div id="photo-filters" class="flex flex-wrap gap-2 no-print" role="group" aria-label="Filter photography series">
             <button data-photo-filter="all" class="photo-filter-btn px-3.5 py-2 rounded-xl text-xs font-mono bg-accent text-canvas font-medium">All</button>
-            <button data-photo-filter="digital" class="photo-filter-btn px-3.5 py-2 rounded-xl text-xs font-mono bg-surface text-muted border border-line hover:text-ink">Digital &amp; Portraiture</button>
-            <button data-photo-filter="film" class="photo-filter-btn px-3.5 py-2 rounded-xl text-xs font-mono bg-surface text-muted border border-line hover:text-ink">Film &amp; Darkroom</button>
-            <button data-photo-filter="underwater" class="photo-filter-btn px-3.5 py-2 rounded-xl text-xs font-mono bg-surface text-muted border border-line hover:text-ink">Underwater &amp; Reef</button>
+            <button data-photo-filter="dreamscapes" class="photo-filter-btn px-3.5 py-2 rounded-xl text-xs font-mono bg-surface text-muted border border-line hover:text-ink">Dreamscapes</button>
+            <button data-photo-filter="layers-of-care" class="photo-filter-btn px-3.5 py-2 rounded-xl text-xs font-mono bg-surface text-muted border border-line hover:text-ink">Layers of Care</button>
+            <button data-photo-filter="refracted-space" class="photo-filter-btn px-3.5 py-2 rounded-xl text-xs font-mono bg-surface text-muted border border-line hover:text-ink">Refracted Space</button>
+            <button data-photo-filter="maine-media-darkroom" class="photo-filter-btn px-3.5 py-2 rounded-xl text-xs font-mono bg-surface text-muted border border-line hover:text-ink">Maine Media Darkroom</button>
           </div>
         </div>
 
-        <div id="photo-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div id="photo-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           <button
             type="button"
-            data-category="digital"
-            data-title="Coastal Portrait Study"
-            data-meta="Series 01 • Digital & Portraiture"
-            data-caption="Placeholder frame — link to your dedicated photography site series."
+            data-category="dreamscapes"
+            data-title="Dreamscapes"
+            data-meta="Series 01 • assets/photo-dreamscapes.jpg"
+            data-caption="Swap src in the card and lightbox for your Dreamscapes lead frame."
+            data-img="assets/photo-dreamscapes.jpg"
+            data-grad="from-indigo-950 via-slate-900 to-zinc-900"
+            class="photo-card group text-left bg-surface border border-line rounded-2xl overflow-hidden hover:border-accent/50 transition-colors"
+          >
+            <div class="aspect-[4/3] w-full bg-gradient-to-br from-indigo-950 via-slate-900 to-zinc-900 relative overflow-hidden">
+              <img src="assets/photo-dreamscapes.jpg" alt="Dreamscapes photography series" class="w-full h-full object-cover" onerror="this.classList.add('hidden')" />
+              <span class="font-mono text-xs text-accent/80 absolute inset-0 flex items-center justify-center pointer-events-none">01 / Dreamscapes</span>
+            </div>
+            <div class="p-4 flex items-center justify-between">
+              <div>
+                <h3 class="font-medium text-sm text-ink">Dreamscapes</h3>
+                <p class="font-mono text-xs text-muted">Series 01</p>
+              </div>
+              <span class="font-mono text-xs text-accent">Inspect</span>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            data-category="layers-of-care"
+            data-title="Layers of Care"
+            data-meta="Series 02 • assets/photo-layers-of-care.jpg"
+            data-caption="Swap src in the card and lightbox for your Layers of Care lead frame."
+            data-img="assets/photo-layers-of-care.jpg"
             data-grad="from-sky-950 via-slate-900 to-zinc-900"
             class="photo-card group text-left bg-surface border border-line rounded-2xl overflow-hidden hover:border-accent/50 transition-colors"
           >
-            <div class="aspect-[4/3] w-full bg-gradient-to-br from-sky-950 via-slate-900 to-zinc-900 flex items-center justify-center p-6">
-              <span class="font-mono text-xs text-accent/80">assets/photo-1.jpg</span>
+            <div class="aspect-[4/3] w-full bg-gradient-to-br from-sky-950 via-slate-900 to-zinc-900 relative overflow-hidden">
+              <img src="assets/photo-layers-of-care.jpg" alt="Layers of Care photography series" class="w-full h-full object-cover" onerror="this.classList.add('hidden')" />
+              <span class="font-mono text-xs text-accent/80 absolute inset-0 flex items-center justify-center pointer-events-none">02 / Layers of Care</span>
             </div>
             <div class="p-4 flex items-center justify-between">
               <div>
-                <h3 class="font-medium text-sm text-ink">Coastal Portrait Study</h3>
-                <p class="font-mono text-xs text-muted">Digital &amp; Portraiture</p>
+                <h3 class="font-medium text-sm text-ink">Layers of Care</h3>
+                <p class="font-mono text-xs text-muted">Series 02</p>
               </div>
               <span class="font-mono text-xs text-accent">Inspect</span>
             </div>
@@ -514,73 +562,132 @@
 
           <button
             type="button"
-            data-category="film"
-            data-title="Silver Gelatin Darkroom Series"
-            data-meta="Series 02 • Film & Darkroom"
-            data-caption="Maine Media College darkroom work — link to full series on your separate site."
-            data-grad="from-zinc-800 via-neutral-900 to-black"
-            class="photo-card group text-left bg-surface border border-line rounded-2xl overflow-hidden hover:border-accent/50 transition-colors"
-          >
-            <div class="aspect-[4/3] w-full bg-gradient-to-br from-zinc-800 via-neutral-900 to-black flex items-center justify-center p-6">
-              <span class="font-mono text-xs text-muted">assets/photo-2.jpg</span>
-            </div>
-            <div class="p-4 flex items-center justify-between">
-              <div>
-                <h3 class="font-medium text-sm text-ink">Silver Gelatin Darkroom Series</h3>
-                <p class="font-mono text-xs text-muted">Film &amp; Darkroom</p>
-              </div>
-              <span class="font-mono text-xs text-accent">Inspect</span>
-            </div>
-          </button>
-
-          <button
-            type="button"
-            data-category="underwater"
-            data-title="Reef Transect &amp; Field Series"
-            data-meta="Series 03 • Underwater & Reef"
-            data-caption="Underwater and coastal fieldwork — link to full series on your separate site."
+            data-category="refracted-space"
+            data-title="Refracted Space"
+            data-meta="Series 03 • assets/photo-refracted-space.jpg"
+            data-caption="Swap src in the card and lightbox for your Refracted Space lead frame."
+            data-img="assets/photo-refracted-space.jpg"
             data-grad="from-cyan-950 via-teal-950 to-slate-950"
             class="photo-card group text-left bg-surface border border-line rounded-2xl overflow-hidden hover:border-accent/50 transition-colors"
           >
-            <div class="aspect-[4/3] w-full bg-gradient-to-br from-cyan-950 via-teal-950 to-slate-950 flex items-center justify-center p-6">
-              <span class="font-mono text-xs text-accent/80">assets/photo-3.jpg</span>
+            <div class="aspect-[4/3] w-full bg-gradient-to-br from-cyan-950 via-teal-950 to-slate-950 relative overflow-hidden">
+              <img src="assets/photo-refracted-space.jpg" alt="Refracted Space photography series" class="w-full h-full object-cover" onerror="this.classList.add('hidden')" />
+              <span class="font-mono text-xs text-accent/80 absolute inset-0 flex items-center justify-center pointer-events-none">03 / Refracted Space</span>
             </div>
             <div class="p-4 flex items-center justify-between">
               <div>
-                <h3 class="font-medium text-sm text-ink">Reef Transect &amp; Field Series</h3>
-                <p class="font-mono text-xs text-muted">Underwater &amp; Reef</p>
+                <h3 class="font-medium text-sm text-ink">Refracted Space</h3>
+                <p class="font-mono text-xs text-muted">Series 03</p>
               </div>
               <span class="font-mono text-xs text-accent">Inspect</span>
             </div>
           </button>
-        </div>
 
-        <div id="photography-archive-placeholder" class="bg-surface border border-dashed border-accent/40 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div class="text-sm text-muted">
-            <span class="text-ink font-medium">Separate Photography Portfolio Placeholder:</span> Swap <code class="font-mono text-xs text-accent">https://photography-site-placeholder.example/</code> with your standalone multi-series photography URL when ready.
-          </div>
-          <a href="https://photography-site-placeholder.example/" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-accentSoft text-accent border border-accent/30 font-mono text-xs shrink-0 hover:bg-accent/20">
-            Photography Site ↗
-          </a>
+          <button
+            type="button"
+            data-category="maine-media-darkroom"
+            data-title="Maine Media Darkroom"
+            data-meta="Series 04 • assets/photo-maine-media-darkroom.jpg"
+            data-caption="Silver-gelatin and analog darkroom work from Maine Media."
+            data-img="assets/photo-maine-media-darkroom.jpg"
+            data-grad="from-zinc-800 via-neutral-900 to-black"
+            class="photo-card group text-left bg-surface border border-line rounded-2xl overflow-hidden hover:border-accent/50 transition-colors"
+          >
+            <div class="aspect-[4/3] w-full bg-gradient-to-br from-zinc-800 via-neutral-900 to-black relative overflow-hidden">
+              <img src="assets/photo-maine-media-darkroom.jpg" alt="Maine Media Darkroom photography series" class="w-full h-full object-cover" onerror="this.classList.add('hidden')" />
+              <span class="font-mono text-xs text-muted absolute inset-0 flex items-center justify-center pointer-events-none">04 / Darkroom</span>
+            </div>
+            <div class="p-4 flex items-center justify-between">
+              <div>
+                <h3 class="font-medium text-sm text-ink">Maine Media Darkroom</h3>
+                <p class="font-mono text-xs text-muted">Series 04</p>
+              </div>
+              <span class="font-mono text-xs text-accent">Inspect</span>
+            </div>
+          </button>
         </div>
       </div>
     </section>
 
-    <!-- 7. CONTACT & FOOTER -->
+    <!-- 7. POSTERS SECTION (3 Horizontal, 1 Vertical) -->
+    <section id="posters" class="py-20 border-b border-line">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div class="space-y-2 max-w-2xl">
+          <p class="font-mono text-xs uppercase tracking-widest text-accent">06 / Posters</p>
+          <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight">Research &amp; Conference Posters</h2>
+          <p class="text-sm text-muted">
+            Three horizontal slots and one vertical slot. Drop your poster images into <code class="font-mono text-xs text-ink">assets/</code> and match the filenames below.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <figure class="bg-surface border border-line rounded-2xl p-4 space-y-3 sm:col-span-2">
+              <div class="aspect-[16/10] w-full rounded-xl overflow-hidden border border-line bg-[#14161a] flex items-center justify-center">
+                <img src="assets/poster-1-horizontal.jpg" alt="Poster 1 (Horizontal)" class="w-full h-full object-contain" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />
+                <span class="hidden font-mono text-xs text-muted">Slot 1 (Horizontal): assets/poster-1-horizontal.jpg</span>
+              </div>
+              <figcaption class="text-xs font-mono text-muted flex justify-between">
+                <span>POSTER 01 • HORIZONTAL</span>
+                <span class="text-accent">assets/poster-1-horizontal.jpg</span>
+              </figcaption>
+            </figure>
+
+            <figure class="bg-surface border border-line rounded-2xl p-4 space-y-3">
+              <div class="aspect-[4/3] w-full rounded-xl overflow-hidden border border-line bg-[#14161a] flex items-center justify-center">
+                <img src="assets/poster-2-horizontal.jpg" alt="Poster 2 (Horizontal)" class="w-full h-full object-contain" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />
+                <span class="hidden font-mono text-xs text-muted">Slot 2 (Horizontal): assets/poster-2-horizontal.jpg</span>
+              </div>
+              <figcaption class="text-xs font-mono text-muted flex justify-between">
+                <span>POSTER 02 • HORIZONTAL</span>
+                <span class="text-accent">poster-2-horizontal.jpg</span>
+              </figcaption>
+            </figure>
+
+            <figure class="bg-surface border border-line rounded-2xl p-4 space-y-3">
+              <div class="aspect-[4/3] w-full rounded-xl overflow-hidden border border-line bg-[#14161a] flex items-center justify-center">
+                <img src="assets/poster-3-horizontal.jpg" alt="Poster 3 (Horizontal)" class="w-full h-full object-contain" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />
+                <span class="hidden font-mono text-xs text-muted">Slot 3 (Horizontal): assets/poster-3-horizontal.jpg</span>
+              </div>
+              <figcaption class="text-xs font-mono text-muted flex justify-between">
+                <span>POSTER 03 • HORIZONTAL</span>
+                <span class="text-accent">poster-3-horizontal.jpg</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <figure class="lg:col-span-4 bg-surface border border-line rounded-2xl p-4 space-y-3">
+            <div class="aspect-[3/4] w-full rounded-xl overflow-hidden border border-line bg-[#14161a] flex items-center justify-center">
+              <img src="assets/poster-4-vertical.jpg" alt="Poster 4 (Vertical)" class="w-full h-full object-contain" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />
+              <span class="hidden font-mono text-xs text-muted text-center px-3">Slot 4 (Vertical): assets/poster-4-vertical.jpg</span>
+            </div>
+            <figcaption class="text-xs font-mono text-muted flex justify-between">
+              <span>POSTER 04 • VERTICAL</span>
+              <span class="text-accent">poster-4-vertical.jpg</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. CONTACT & FOOTER -->
     <section id="contact" class="py-20">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <div class="bg-surface border border-line rounded-2xl p-8 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
           <div class="space-y-2 max-w-2xl">
-            <p class="font-mono text-xs uppercase tracking-widest text-accent">06 / Contact</p>
+            <p class="font-mono text-xs uppercase tracking-widest text-accent">07 / Contact</p>
             <h2 class="text-3xl font-semibold tracking-tight">Collaborations, Fieldwork &amp; Inquiries</h2>
             <p class="text-sm text-muted">
-              Connect via email, LinkedIn, ArcGIS StoryMaps, or CCRED Lab Archives.
+              Connect via email (<span class="font-mono text-xs text-ink">lukekretschman@gmail.com</span>), LinkedIn, ArcGIS StoryMaps, or CCRED Lab Archives[cite: 4].
             </p>
           </div>
-          <div class="flex flex-wrap gap-3 font-mono text-xs">
-            <a href="mailto:lukekretschman@gmail.com" class="px-4 py-3 rounded-xl bg-accent text-canvas font-medium hover:opacity-90">
+          <div class="flex flex-wrap items-center gap-3 font-mono text-xs">
+            <a id="email-luke-btn" href="mailto:lukekretschman@gmail.com?subject=Portfolio%20Inquiry%20%E2%80%94%20Luke%20Kretschman" class="px-4 py-3 rounded-xl bg-accent text-canvas font-medium hover:opacity-90">
               Email Luke
             </a>
+            <button id="copy-email-btn" type="button" class="px-3.5 py-3 rounded-xl bg-surfaceElevated border border-line text-muted hover:text-ink">
+              Copy Email
+            </button>
             <a href="https://www.linkedin.com/in/luke-kretschman" target="_blank" rel="noopener noreferrer" class="px-4 py-3 rounded-xl bg-surfaceElevated border border-line text-ink hover:border-accent/50">
               LinkedIn ↗
             </a>
@@ -691,7 +798,10 @@
           modalTitle.textContent = card.dataset.title || '';
           modalMeta.textContent = card.dataset.meta || '';
           modalCaption.textContent = card.dataset.caption || '';
-          modalFrame.className = `aspect-[16/10] w-full bg-gradient-to-br ${card.dataset.grad || 'from-sky-950 via-slate-900 to-zinc-900'} flex items-center justify-center p-8`;
+          modalFrame.className = `aspect-[16/10] w-full bg-gradient-to-br ${card.dataset.grad || 'from-sky-950 via-slate-900 to-zinc-900'} flex items-center justify-center overflow-hidden`;
+          modalFrame.innerHTML = card.dataset.img
+            ? `<img src="${card.dataset.img}" alt="${card.dataset.title || ''}" class="w-full h-full object-cover" onerror="this.outerHTML='<span class=\\'font-mono text-sm text-ink/80 p-8\\'>Add ${card.dataset.img} to display full frame</span>'" />`
+            : '<span class="font-mono text-sm text-ink/80 p-8">Add image path to display full frame</span>';
           modal.classList.remove('hidden');
           modal.classList.add('flex');
         });
@@ -713,6 +823,20 @@
           closeModal();
         }
       });
+
+      const copyBtn = document.getElementById('copy-email-btn');
+      if (copyBtn && navigator.clipboard) {
+        copyBtn.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText('lukekretschman@gmail.com');
+            const prev = copyBtn.textContent;
+            copyBtn.textContent = 'Copied!';
+            setTimeout(() => { copyBtn.textContent = prev; }, 1800);
+          } catch (_) {
+            // Clipboard unavailable; mailto link remains functional.
+          }
+        });
+      }
     })();
   </script>
 </body>
