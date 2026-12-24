@@ -409,7 +409,7 @@
       </div>
     </section>
 
-    <!-- 5. 3D MODELS SECTION -->
+   <!-- 5. 3D MODELS SECTION -->
     <section id="models" class="py-20 border-b border-line">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
@@ -417,61 +417,80 @@
             <p class="font-mono text-xs uppercase tracking-widest text-accent">04 / 3D Models</p>
             <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight">Photogrammetry &amp; LiDAR Models</h2>
             <p class="text-sm text-muted max-w-2xl">
-              Current exports are in <code class="font-mono text-xs text-ink">.usdz</code> format; convert copies to <code class="font-mono text-xs text-ink">.glb</code> (e.g., via Blender or USD tools) to display them inline in <code class="font-mono text-xs text-ink">&lt;model-viewer&gt;</code>.
+              Explore an interactive LiDAR coral specimen directly below, browse the full lab collection on the CCRED 3D Model Archive, or open Sketchfab for the Bermuda coral reef photogrammetry model.
             </p>
           </div>
-          <a href="https://academics.skidmore.edu/blogs/ccred-3dmodel-aquarium/auto-draft/" target="_blank" rel="noopener noreferrer" class="text-sm font-mono text-accent hover:underline shrink-0">
-            CCRED 3D Model Archive Page ↗
-          </a>
+          <div class="flex flex-wrap gap-4 text-sm font-mono shrink-0">
+            <a href="https://academics.skidmore.edu/blogs/ccred-3dmodel-aquarium/auto-draft/" target="_blank" rel="noopener noreferrer" class="text-accent hover:underline">
+              CCRED 3D Model Archive ↗
+            </a>
+            <a href="https://sketchfab.com/lkretschman/models" target="_blank" rel="noopener noreferrer" class="text-muted hover:text-accent">
+              Sketchfab Models ↗
+            </a>
+          </div>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <article class="bg-surface border border-line rounded-2xl p-6 space-y-4">
-            <div class="flex items-center justify-between">
-              <span class="font-mono text-xs text-accent">LIDAR SCAN (.USDZ → .GLB)</span>
-              <span class="font-mono text-xs text-muted">SLOT: CORAL_SPECIES_LIDAR</span>
-            </div>
-            <model-viewer
-              id="coral-species-model-viewer"
-              src=""
-              alt="3D LiDAR coral species model placeholder"
-              camera-controls
-              auto-rotate
-              shadow-intensity="1"
-            >
-              <div slot="poster" class="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-[#14161a] rounded-xl border border-line">
-                <p class="font-medium text-ink text-sm">Coral Species Model (LiDAR)</p>
-                <p class="font-mono text-xs text-muted mt-1">Source: .usdz → convert to assets/coral-species-lidar.glb</p>
+          <!-- Card 1: Inline <model-viewer> for Coral LiDAR -->
+          <article class="bg-surface border border-line rounded-2xl p-6 space-y-4 flex flex-col justify-between">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs text-accent">LIDAR SCAN (.GLB / .GLTF)</span>
+                <span class="font-mono text-xs text-muted">CORAL_SPECIES_LIDAR</span>
               </div>
-            </model-viewer>
-            <div>
-              <h3 class="text-lg font-medium">Coral Species Model (LiDAR)</h3>
-              <p class="text-sm text-muted mt-1">High-resolution LiDAR-captured coral specimen. Convert your <code class="font-mono text-xs text-ink">.usdz</code> scan to <code class="font-mono text-xs text-ink">.glb</code> for browser viewing.</p>
+              <model-viewer
+                id="coral-species-model-viewer"
+                src="assets/coral-species-lidar.glb"
+                alt="3D LiDAR coral species model"
+                camera-controls
+                auto-rotate
+                shadow-intensity="1"
+              >
+                <div slot="poster" class="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-[#14161a] rounded-xl border border-line">
+                  <p class="font-medium text-ink text-sm">Coral Species Model (LiDAR)</p>
+                  <p class="font-mono text-xs text-muted mt-1">Upload assets/coral-species-lidar.glb (converted from .usdz)</p>
+                </div>
+              </model-viewer>
+              <div>
+                <h3 class="text-lg font-medium">Coral Species Model (LiDAR)</h3>
+                <p class="text-sm text-muted mt-1">
+                  Interactive LiDAR-captured coral specimen. Convert your <code class="font-mono text-xs text-ink">.usdz</code> export to <code class="font-mono text-xs text-ink">.glb</code> and upload it to <code class="font-mono text-xs text-ink">assets/coral-species-lidar.glb</code> to display it here.
+                </p>
+              </div>
             </div>
+            <a href="https://academics.skidmore.edu/blogs/ccred-3dmodel-aquarium/auto-draft/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-between px-4 py-2.5 rounded-xl bg-surfaceElevated border border-line hover:border-accent/50 text-sm font-medium text-ink">
+              <span>Browse More Coral Models on CCRED</span>
+              <span class="text-accent">↗</span>
+            </a>
           </article>
 
-          <article class="bg-surface border border-line rounded-2xl p-6 space-y-4">
-            <div class="flex items-center justify-between">
-              <span class="font-mono text-xs text-accent">AGISOFT METASHAPE (.USDZ → .GLB)</span>
-              <span class="font-mono text-xs text-muted">SLOT: BERMUDA_REEF_PHOTOGRAMMETRY</span>
-            </div>
-            <model-viewer
-              id="bermuda-reef-model-viewer"
-              src=""
-              alt="Bermuda coral reef photogrammetry model placeholder"
-              camera-controls
-              auto-rotate
-              shadow-intensity="1"
-            >
-              <div slot="poster" class="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-[#14161a] rounded-xl border border-line">
-                <p class="font-medium text-ink text-sm">Coral Reef Bermuda Model (Photogrammetry)</p>
-                <p class="font-mono text-xs text-muted mt-1">Source: .usdz → convert to assets/bermuda-reef-metashape.glb</p>
+          <!-- Card 2: Sketchfab link calling out the Bermuda reef model -->
+          <article class="bg-surface border border-line rounded-2xl p-6 flex flex-col justify-between gap-5">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs text-accent">AGISOFT METASHAPE • SKETCHFAB</span>
+                <span class="font-mono text-xs text-muted">BERMUDA_REEF_MODEL</span>
               </div>
-            </model-viewer>
-            <div>
-              <h3 class="text-lg font-medium">Coral Reef Bermuda Model (Agisoft Metashape)</h3>
-              <p class="text-sm text-muted mt-1">Photogrammetric reef reconstruction processed with Agisoft Metashape. Convert <code class="font-mono text-xs text-ink">.usdz</code> to <code class="font-mono text-xs text-ink">.glb</code> to enable inline orbit controls.</p>
+              <div class="rounded-xl bg-[#14161a] border border-line h-[290px] flex flex-col items-center justify-center text-center p-6 space-y-3">
+                <svg class="w-12 h-12 text-accent/70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" />
+                </svg>
+                <p class="font-medium text-ink">Coral Reef Bermuda Model</p>
+                <p class="text-xs text-muted max-w-xs">
+                  Processed with Agisoft Metashape photogrammetry and hosted on my public Sketchfab account.
+                </p>
+              </div>
+              <div>
+                <h3 class="text-lg font-medium">Bermuda Coral Reef Photogrammetry</h3>
+                <p class="text-sm text-muted mt-1">
+                  Because the full Bermuda reef mesh is hosted externally, visit my Sketchfab models page to inspect the <strong class="text-ink font-medium">Bermuda coral reef model</strong> interactively in 3D.
+                </p>
+              </div>
             </div>
+            <a href="https://sketchfab.com/lkretschman/models" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-between px-4 py-2.5 rounded-xl bg-accentSoft text-accent border border-accent/30 hover:bg-accent/20 text-sm font-medium">
+              <span>View Bermuda Model on Sketchfab</span>
+              <span>↗</span>
+            </a>
           </article>
         </div>
       </div>
