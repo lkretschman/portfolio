@@ -40,7 +40,6 @@
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
 
   <style>
-    /* Editorial gallery polish & custom utilities */
     body {
       background-color: #121212;
       color: #e8eaed;
@@ -84,12 +83,15 @@
       </a>
 
       <!-- Desktop Navigation -->
-      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-6 text-sm text-muted">
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-5 text-sm text-muted">
         <a href="#about" class="hover:text-ink transition-colors">About</a>
         <a href="#resume" class="hover:text-ink transition-colors">Resume</a>
         <a href="#gis" class="hover:text-ink transition-colors">GIS Portfolio</a>
         <a href="#models" class="hover:text-ink transition-colors">3D Models</a>
         <a href="#photography" class="hover:text-ink transition-colors">Photography</a>
+        <a href="https://www.linkedin.com/in/luke-kretschman" target="_blank" rel="noopener noreferrer" class="hover:text-accent transition-colors">
+          LinkedIn ↗
+        </a>
         <a href="#contact" class="px-3.5 py-1.5 rounded-lg bg-accentSoft text-accent border border-accent/30 hover:bg-accent/20 transition-colors">
           Contact
         </a>
@@ -120,6 +122,7 @@
       <a href="#gis" class="mobile-link block px-3 py-2.5 rounded-lg text-sm text-muted hover:text-ink hover:bg-surfaceElevated">GIS Portfolio</a>
       <a href="#models" class="mobile-link block px-3 py-2.5 rounded-lg text-sm text-muted hover:text-ink hover:bg-surfaceElevated">3D Models</a>
       <a href="#photography" class="mobile-link block px-3 py-2.5 rounded-lg text-sm text-muted hover:text-ink hover:bg-surfaceElevated">Photography</a>
+      <a href="https://www.linkedin.com/in/luke-kretschman" target="_blank" rel="noopener noreferrer" class="mobile-link block px-3 py-2.5 rounded-lg text-sm text-muted hover:text-accent hover:bg-surfaceElevated">LinkedIn ↗</a>
       <a href="#contact" class="mobile-link block px-3 py-2.5 rounded-lg text-sm text-accent hover:bg-accentSoft">Contact</a>
     </div>
   </header>
@@ -144,18 +147,21 @@
           </p>
 
           <p class="text-base text-muted leading-relaxed max-w-2xl">
-            Bridging quantitative reef ecology, spatial analysis, 3D photogrammetry, and visual storytelling. Built as a modular portfolio template so you can drop in your own PDFs, StoryMap embeds, <code class="font-mono text-xs text-ink bg-surface px-1.5 py-0.5 rounded">.glb</code> models, and darkroom or underwater photography.
+            Bridging quantitative reef ecology, spatial analysis, 3D photogrammetry, and visual storytelling across CCRED coral research, ArcGIS StoryMaps, and analog/digital photography.
           </p>
 
           <div class="flex flex-wrap gap-3 pt-2 no-print">
-            <a href="#gis" class="px-5 py-3 rounded-xl bg-accent text-canvas font-medium text-sm hover:opacity-90 transition-opacity">
-              Explore GIS &amp; 3D Work
+            <a href="https://arcg.is/n1HiT2" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-accent text-canvas font-medium text-sm hover:opacity-90 transition-opacity">
+              ArcGIS Portfolio ↗
             </a>
-            <a href="#resume" class="px-5 py-3 rounded-xl bg-surface text-ink border border-line hover:border-accent/50 font-medium text-sm transition-colors">
-              View Resume
+            <a href="https://academics.skidmore.edu/blogs/ccred-3dmodel-aquarium/" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-surface text-ink border border-line hover:border-accent/50 font-medium text-sm transition-colors">
+              CCRED 3D Repository ↗
             </a>
-            <a href="#photography" class="px-5 py-3 rounded-xl bg-surface text-muted hover:text-ink border border-line font-medium text-sm transition-colors">
-              Photography
+            <a href="https://www.linkedin.com/in/luke-kretschman" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-surface text-muted hover:text-ink border border-line font-medium text-sm transition-colors">
+              LinkedIn ↗
+            </a>
+            <a href="#resume" class="px-5 py-3 rounded-xl bg-surface text-muted hover:text-ink border border-line font-medium text-sm transition-colors">
+              Resume
             </a>
           </div>
         </div>
@@ -164,7 +170,6 @@
         <div class="lg:col-span-5">
           <div class="bg-surface border border-line rounded-2xl p-4 shadow-2xl">
             <div class="relative aspect-[4/5] w-full rounded-xl overflow-hidden border border-line bg-[#141920]">
-              <!-- Replace this SVG placeholder with an <img> of your portrait or reef fieldwork -->
               <svg viewBox="0 0 400 500" class="w-full h-full object-cover" role="img" aria-label="Placeholder portrait and coral reef frame">
                 <defs>
                   <linearGradient id="reefGrad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -179,7 +184,6 @@
                 </defs>
                 <rect width="400" height="500" fill="url(#reefGrad)" />
                 <rect width="400" height="500" fill="url(#causticGlow)" />
-                <!-- Subtle photogrammetry grid -->
                 <g stroke="#38bdf8" stroke-opacity="0.14" stroke-width="1">
                   <line x1="0" y1="100" x2="400" y2="100" />
                   <line x1="0" y1="200" x2="400" y2="200" />
@@ -189,13 +193,12 @@
                   <line x1="200" y1="0" x2="200" y2="500" />
                   <line x1="300" y1="0" x2="300" y2="500" />
                 </g>
-                <!-- Stylized coral silhouette -->
                 <path d="M90 450 C95 390, 82 355, 62 325 M120 450 C122 380, 138 345, 162 315 M120 410 C105 375, 108 340, 118 300 M270 450 C268 385, 250 350, 232 320 M305 450 C312 395, 332 365, 352 340"
                       stroke="#38bdf8" stroke-opacity="0.55" stroke-width="6" stroke-linecap="round" fill="none" />
                 <circle cx="200" cy="195" r="56" fill="#1b1b1e" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.5" />
                 <text x="200" y="202" text-anchor="middle" fill="#e8eaed" font-family="JetBrains Mono, monospace" font-size="20">LPK</text>
                 <text x="200" y="280" text-anchor="middle" fill="#e8eaed" font-family="Inter, sans-serif" font-size="14" font-weight="500">Portrait / Fieldwork Slot</text>
-                <text x="200" y="302" text-anchor="middle" fill="#9aa0a6" font-family="JetBrains Mono, monospace" font-size="11">Replace with hero.jpg</text>
+                <text x="200" y="302" text-anchor="middle" fill="#9aa0a6" font-family="JetBrains Mono, monospace" font-size="11">Replace with assets/hero.jpg</text>
               </svg>
             </div>
             <div class="mt-3 px-1 flex items-center justify-between text-xs font-mono text-muted">
@@ -214,24 +217,29 @@
           <p class="font-mono text-xs uppercase tracking-widest text-accent">01 / About Me</p>
           <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight">Ecology, Spatial Data &amp; Craft</h2>
           <p class="text-muted leading-relaxed">
-            Senior at <strong class="text-ink font-medium">Skidmore College</strong> majoring in Biology (EEB) &amp; Environmental Science (<span class="font-mono text-xs text-accent">3.86 GPA</span>). My work combines reef conservation research, reproducible GIS pipelines, 3D photogrammetry, and analog/digital photography.
+            Senior at <strong class="text-ink font-medium">Skidmore College</strong> majoring in Biology (EEB) &amp; Environmental Science (<span class="font-mono text-xs text-accent">3.89 GPA</span>). My work combines reef conservation research, reproducible GIS pipelines, 3D photogrammetry, and analog/digital photography.
           </p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-          <article class="bg-surface border border-line rounded-2xl p-6 space-y-2.5">
-            <p class="font-mono text-xs text-accent">RESEARCH</p>
-            <h3 class="text-lg font-medium">CCREDL / Coast to Corals</h3>
-            <p class="text-sm text-muted leading-relaxed">
-              Quantitative reef monitoring, benthic data workflows, and 3D structural modeling for coral restoration contexts.
-            </p>
+          <article class="bg-surface border border-line rounded-2xl p-6 space-y-2.5 flex flex-col justify-between">
+            <div class="space-y-2.5">
+              <p class="font-mono text-xs text-accent">RESEARCH</p>
+              <h3 class="text-lg font-medium">CCRED / Coast to Corals</h3>
+              <p class="text-sm text-muted leading-relaxed">
+                Photogrammetry, CoralNet benthic classification, VR reef modules, and the 3D coral skeleton repository.
+              </p>
+            </div>
+            <a href="https://academics.skidmore.edu/blogs/ccred-3dmodel-aquarium/" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-accent hover:underline pt-2">
+              Visit CCRED Site ↗
+            </a>
           </article>
 
           <article class="bg-surface border border-line rounded-2xl p-6 space-y-2.5">
             <p class="font-mono text-xs text-accent">DIGITAL SCHOLARSHIP</p>
             <h3 class="text-lg font-medium">LEDS VR Leadership</h3>
             <p class="text-sm text-muted leading-relaxed">
-              Leading immersive virtual reality and spatial media initiatives supporting student and faculty research.
+              Leading immersive virtual reality, Bootlebox AI pilot workflows, and spatial media initiatives.
             </p>
           </article>
 
@@ -239,7 +247,7 @@
             <p class="font-mono text-xs text-accent">WATERSHED ACTION</p>
             <h3 class="text-lg font-medium">Gunpowder Riverkeeper</h3>
             <p class="text-sm text-muted leading-relaxed">
-              Field internship focused on watershed stewardship, environmental monitoring, and public-facing data communication.
+              230+ field hours of water quality and E. coli monitoring, volunteer coordination, and watershed outreach.
             </p>
           </article>
 
@@ -258,10 +266,10 @@
             <span class="font-mono text-xs uppercase tracking-wider text-muted">Core Toolkit</span>
             <div class="flex flex-wrap gap-2">
               <span class="px-3 py-1 rounded-full text-xs font-mono bg-surfaceElevated border border-line text-ink">ArcGIS Pro &amp; QGIS</span>
-              <span class="px-3 py-1 rounded-full text-xs font-mono bg-surfaceElevated border border-line text-ink">R &amp; Python Spatial</span>
-              <span class="px-3 py-1 rounded-full text-xs font-mono bg-surfaceElevated border border-line text-ink">Photogrammetry (.glb/.gltf)</span>
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-surfaceElevated border border-line text-ink">JMP &amp; Excel Spatial</span>
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-surfaceElevated border border-line text-ink">Metashape (.glb/.gltf)</span>
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-surfaceElevated border border-line text-ink">CoralNet &amp; CPCe</span>
               <span class="px-3 py-1 rounded-full text-xs font-mono bg-surfaceElevated border border-line text-ink">3D Printing</span>
-              <span class="px-3 py-1 rounded-full text-xs font-mono bg-surfaceElevated border border-line text-ink">Remote Sensing</span>
               <span class="px-3 py-1 rounded-full text-xs font-mono bg-surfaceElevated border border-line text-ink">Darkroom &amp; UW Photo</span>
               <span class="px-3 py-1 rounded-full text-xs font-mono bg-surfaceElevated border border-line text-ink">VR / LEDS</span>
             </div>
@@ -278,60 +286,45 @@
             <p class="font-mono text-xs uppercase tracking-widest text-accent">02 / Resume</p>
             <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight">Curriculum Vitae</h2>
           </div>
-          <!-- Replace href="#resume-pdf" with your uploaded PDF path (e.g., /assets/Luke-Kretschman-CV.pdf) -->
           <a
             id="resume-pdf"
-            href="#resume-pdf"
-            onclick="handleResumePlaceholder(event)"
+            href="assets/resume.pdf"
             class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-accentSoft text-accent border border-accent/40 hover:bg-accent/20 text-sm font-medium transition-colors no-print"
           >
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
             </svg>
-            <span>Download Resume PDF (#resume-pdf)</span>
+            <span>Download Resume PDF</span>
           </a>
         </div>
 
-        <div id="resume-notice" class="hidden rounded-xl border border-accent/40 bg-accentSoft px-4 py-3 text-sm text-ink">
-          Placeholder link <code class="font-mono text-xs text-accent">#resume-pdf</code> is active. Replace its <code class="font-mono text-xs">href</code> in HTML with your hosted PDF URL before publishing.
-        </div>
-
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <!-- Experience & Education -->
           <div class="lg:col-span-7 space-y-6">
             <div class="bg-surface border border-line rounded-2xl p-6 space-y-5">
               <h3 class="text-sm font-mono uppercase tracking-wider text-accent">Experience</h3>
               <div class="space-y-4">
                 <div class="border-l-2 border-accent/50 pl-4">
                   <div class="flex flex-wrap justify-between gap-1">
-                    <h4 class="font-medium text-ink">Marine &amp; Reef Research — CCREDL / Coast to Corals</h4>
-                    <span class="font-mono text-xs text-muted">Slot: Dates</span>
+                    <h4 class="font-medium text-ink">Researcher &amp; Marine Educational Developer — CCRED Lab</h4>
+                    <span class="font-mono text-xs text-muted">Spring 2025 – Present</span>
                   </div>
-                  <p class="text-sm text-muted mt-1">Data analysis, coral structure workflows, and research documentation. Add advisor sign-off notes as needed.</p>
+                  <p class="text-sm text-muted mt-1">3D photogrammetry, CoralNet benthic classification, Meta Quest 3 reef modules, and CCRED 3D repository maintenance.</p>
                 </div>
 
                 <div class="border-l-2 border-line pl-4">
                   <div class="flex flex-wrap justify-between gap-1">
-                    <h4 class="font-medium text-ink">Leadership — LEDS VR &amp; Digital Scholarship</h4>
-                    <span class="font-mono text-xs text-muted">Slot: Dates</span>
+                    <h4 class="font-medium text-ink">Mixed Reality Consultant &amp; Project Lead — LEDS Lab</h4>
+                    <span class="font-mono text-xs text-muted">Jan 2026 – Present</span>
                   </div>
-                  <p class="text-sm text-muted mt-1">Guided VR environments, 3D asset pipelines, and collaborative lab workshops.</p>
+                  <p class="text-sm text-muted mt-1">Bootlebox AI pilot workflows, API integrations, and headset deployments (Meta Quest 3, VIVE Focus Vision, VIVE XR Elite).</p>
                 </div>
 
                 <div class="border-l-2 border-line pl-4">
                   <div class="flex flex-wrap justify-between gap-1">
-                    <h4 class="font-medium text-ink">Internship — Gunpowder Riverkeeper</h4>
-                    <span class="font-mono text-xs text-muted">Slot: Dates</span>
+                    <h4 class="font-medium text-ink">Summer Environmental Monitoring Intern — Gunpowder RIVERKEEPER</h4>
+                    <span class="font-mono text-xs text-muted">Jul 2026 – Aug 2026</span>
                   </div>
-                  <p class="text-sm text-muted mt-1">Watershed field monitoring, spatial reporting, and conservation outreach.</p>
-                </div>
-
-                <div class="border-l-2 border-line pl-4">
-                  <div class="flex flex-wrap justify-between gap-1">
-                    <h4 class="font-medium text-ink">Darkroom Fellow — Maine Media College</h4>
-                    <span class="font-mono text-xs text-muted">Slot: Dates</span>
-                  </div>
-                  <p class="text-sm text-muted mt-1">Analog film processing, silver-gelatin printing, and exhibition sequencing.</p>
+                  <p class="text-sm text-muted mt-1">230+ field hours across &gt;12 sites, volunteer coordination, and co-authored 2026 watershed poster.</p>
                 </div>
               </div>
             </div>
@@ -341,46 +334,29 @@
               <div class="flex flex-wrap justify-between gap-2">
                 <div>
                   <h4 class="font-medium text-ink">Skidmore College — Saratoga Springs, NY</h4>
-                  <p class="text-sm text-muted">B.A./B.S. Candidate in Biology (EEB) &amp; Environmental Science</p>
+                  <p class="text-sm text-muted">B.A. in Biology (Ecology) &amp; Environmental Science • May 2027</p>
                 </div>
-                <span class="font-mono text-sm text-accent">3.86 GPA</span>
+                <span class="font-mono text-sm text-accent">3.89 GPA</span>
               </div>
             </div>
           </div>
 
-          <!-- Research, Posters & Certifications -->
           <div class="lg:col-span-5 space-y-6">
             <div class="bg-surface border border-line rounded-2xl p-6 space-y-4">
-              <h3 class="text-sm font-mono uppercase tracking-wider text-accent">Research &amp; Posters</h3>
-              <ul class="space-y-3 text-sm text-muted">
-                <li class="p-3 rounded-xl bg-surfaceElevated border border-line">
-                  <span class="text-ink font-medium block">Poster / Symposium Slot 01</span>
-                  Add title, co-authors, venue, and link to PDF poster.
-                </li>
-                <li class="p-3 rounded-xl bg-surfaceElevated border border-line">
-                  <span class="text-ink font-medium block">Senior Capstone / Spatial Analysis Slot 02</span>
-                  Add abstract summary and dataset notes.
-                </li>
-              </ul>
-            </div>
-
-            <div class="bg-surface border border-line rounded-2xl p-6 space-y-4">
-              <h3 class="text-sm font-mono uppercase tracking-wider text-accent">Certifications</h3>
-              <div class="space-y-3">
-                <div class="flex items-center justify-between p-3 rounded-xl bg-surfaceElevated border border-line">
-                  <div>
-                    <p class="text-sm font-medium text-ink">Anthropic AI Fluency</p>
-                    <p class="text-xs text-muted">Applied AI &amp; Responsible Workflows</p>
-                  </div>
-                  <span class="font-mono text-xs text-accent">VERIFIED</span>
-                </div>
-                <div class="flex items-center justify-between p-3 rounded-xl bg-surfaceElevated border border-line">
-                  <div>
-                    <p class="text-sm font-medium text-ink">SCUBA Certification</p>
-                    <p class="text-xs text-muted">Underwater Fieldwork &amp; Reef Survey</p>
-                  </div>
-                  <span class="font-mono text-xs text-accent">ACTIVE</span>
-                </div>
+              <h3 class="text-sm font-mono uppercase tracking-wider text-accent">Certifications &amp; Links</h3>
+              <div class="space-y-3 text-sm">
+                <a href="https://www.linkedin.com/in/luke-kretschman" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3 rounded-xl bg-surfaceElevated border border-line hover:border-accent/50">
+                  <span class="font-medium text-ink">LinkedIn Profile</span>
+                  <span class="font-mono text-xs text-accent">↗</span>
+                </a>
+                <a href="https://arcg.is/n1HiT2" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3 rounded-xl bg-surfaceElevated border border-line hover:border-accent/50">
+                  <span class="font-medium text-ink">ArcGIS StoryMap Portfolio</span>
+                  <span class="font-mono text-xs text-accent">↗</span>
+                </a>
+                <a href="https://academics.skidmore.edu/blogs/ccred-3dmodel-aquarium/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3 rounded-xl bg-surfaceElevated border border-line hover:border-accent/50">
+                  <span class="font-medium text-ink">CCRED 3D Model Repository</span>
+                  <span class="font-mono text-xs text-accent">↗</span>
+                </a>
               </div>
             </div>
           </div>
@@ -397,79 +373,38 @@
             <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight">Spatial Analysis &amp; Mapping</h2>
           </div>
 
-          <!-- Filter Buttons -->
-          <div id="gis-filters" class="flex flex-wrap gap-2 no-print" role="group" aria-label="Filter GIS projects">
-            <button data-gis-filter="all" class="gis-filter-btn px-3.5 py-2 rounded-xl text-xs font-mono bg-accent text-canvas font-medium">All</button>
-            <button data-gis-filter="storymaps" class="gis-filter-btn px-3.5 py-2 rounded-xl text-xs font-mono bg-surface text-muted border border-line hover:text-ink">StoryMaps</button>
-            <button data-gis-filter="spatial" class="gis-filter-btn px-3.5 py-2 rounded-xl text-xs font-mono bg-surface text-muted border border-line hover:text-ink">Spatial Analysis</button>
-            <button data-gis-filter="remote-sensing" class="gis-filter-btn px-3.5 py-2 rounded-xl text-xs font-mono bg-surface text-muted border border-line hover:text-ink">Remote Sensing</button>
-          </div>
+          <a href="https://arcg.is/n1HiT2" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-accent text-canvas font-medium text-sm hover:opacity-90 no-print">
+            <span>Open Full ArcGIS Portfolio</span>
+            <span>↗</span>
+          </a>
         </div>
 
         <div id="gis-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <article data-category="remote-sensing" class="gis-card bg-surface border border-line rounded-2xl p-6 flex flex-col justify-between gap-4">
+          <article class="gis-card bg-surface border border-line rounded-2xl p-6 flex flex-col justify-between gap-4">
             <div class="space-y-2">
               <span class="font-mono text-xs text-accent">REMOTE SENSING</span>
               <h3 class="text-xl font-medium">Galveston Sea Level Inundation</h3>
               <p class="text-sm text-muted leading-relaxed">
-                Coastal elevation modeling and scenario comparison for storm surge and sea-level rise exposure. Drop in map screenshots, raster notes, or methodology links.
+                Multi-scenario 2100 sea-level inundation modeling from spatial elevation rasters.
               </p>
             </div>
-            <div class="text-xs font-mono text-muted border-t border-line pt-3">SLOT: GIS_GALVESTON_MEDIA</div>
+            <a href="https://arcg.is/n1HiT2" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-accent hover:underline border-t border-line pt-3">
+              View in ArcGIS StoryMap ↗
+            </a>
           </article>
 
-          <article data-category="spatial" class="gis-card bg-surface border border-line rounded-2xl p-6 flex flex-col justify-between gap-4">
+          <article class="gis-card bg-surface border border-line rounded-2xl p-6 flex flex-col justify-between gap-4">
             <div class="space-y-2">
               <span class="font-mono text-xs text-accent">SPATIAL ANALYSIS</span>
               <h3 class="text-xl font-medium">Cottonwood Canyon Avalanche Risk</h3>
               <p class="text-sm text-muted leading-relaxed">
-                Terrain slope, aspect, and runout-zone risk assessment. Replace with your DEM derivative layers and validation summary.
+                Terrain-based slope, aspect, and avalanche hazard modeling near Salt Lake City.
               </p>
             </div>
-            <div class="text-xs font-mono text-muted border-t border-line pt-3">SLOT: GIS_COTTONWOOD_MEDIA</div>
+            <a href="https://arcg.is/n1HiT2" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-accent hover:underline border-t border-line pt-3">
+              View in ArcGIS StoryMap ↗
+            </a>
           </article>
-
-          <article data-category="spatial" class="gis-card bg-surface border border-line rounded-2xl p-6 flex flex-col justify-between gap-4">
-            <div class="space-y-2">
-              <span class="font-mono text-xs text-accent">SPATIAL ANALYSIS</span>
-              <h3 class="text-xl font-medium">Cooling Center Walking Access</h3>
-              <p class="text-sm text-muted leading-relaxed">
-                Network service-area and equity analysis identifying heat-vulnerable neighborhoods outside walkable cooling-center buffers.
-              </p>
-            </div>
-            <div class="text-xs font-mono text-muted border-t border-line pt-3">SLOT: GIS_COOLING_MEDIA</div>
-          </article>
-
-          <article data-category="storymaps" class="gis-card bg-surface border border-line rounded-2xl p-6 flex flex-col justify-between gap-4">
-            <div class="space-y-2">
-              <span class="font-mono text-xs text-accent">STORYMAPS &amp; SUITABILITY</span>
-              <h3 class="text-xl font-medium">Proposed Buffalo Commons Land Suitability</h3>
-              <p class="text-sm text-muted leading-relaxed">
-                Multi-criteria land suitability modeling paired with narrative cartography. Link or embed your narrative deck in the slot below.
-              </p>
-            </div>
-            <div class="text-xs font-mono text-muted border-t border-line pt-3">SLOT: GIS_BUFFALO_MEDIA</div>
-          </article>
-        </div>
-
-        <!-- StoryMap Embed / Link Placeholder Slot -->
-        <div id="storymap-placeholder" class="bg-surface border border-dashed border-accent/50 rounded-2xl p-6 sm:p-8 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <p class="font-mono text-xs text-accent">EMBED SLOT: #storymap-placeholder</p>
-              <h3 class="text-lg font-medium mt-1">Interactive StoryMap Embed / Link Slot</h3>
-            </div>
-            <span class="px-3 py-1 rounded-full text-xs font-mono bg-surfaceElevated border border-line text-muted">
-              iframe / URL Ready
-            </span>
-          </div>
-          <p class="text-sm text-muted max-w-3xl">
-            Paste your StoryMap <code class="font-mono text-xs text-ink">&lt;iframe&gt;</code> embed inside this container (or swap in your direct share link) when publishing on WordPress or static hosting.
-          </p>
-          <div class="rounded-xl bg-[#14161a] border border-line h-56 flex flex-col items-center justify-center text-center p-6">
-            <p class="font-mono text-sm text-ink">StoryMap Container Placeholder</p>
-            <p class="text-xs text-muted mt-1">Drop your responsive iframe here for interactive narrative maps.</p>
-          </div>
         </div>
       </div>
     </section>
@@ -477,16 +412,17 @@
     <!-- 5. 3D MODELS SECTION -->
     <section id="models" class="py-20 border-b border-line">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-        <div class="max-w-3xl space-y-2">
-          <p class="font-mono text-xs uppercase tracking-widest text-accent">04 / 3D Models</p>
-          <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight">Coral Photogrammetry &amp; 3D Prints</h2>
-          <p class="text-muted text-sm sm:text-base">
-            Powered by Google’s <code class="font-mono text-xs text-ink">&lt;model-viewer&gt;</code> component. Assign your <code class="font-mono text-xs text-ink">.glb</code> or <code class="font-mono text-xs text-ink">.gltf</code> file paths to the <code class="font-mono text-xs text-ink">src</code> attributes below.
-          </p>
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div class="space-y-2">
+            <p class="font-mono text-xs uppercase tracking-widest text-accent">04 / 3D Models</p>
+            <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight">Coral Photogrammetry &amp; 3D Prints</h2>
+          </div>
+          <a href="https://academics.skidmore.edu/blogs/ccred-3dmodel-aquarium/" target="_blank" rel="noopener noreferrer" class="text-sm font-mono text-accent hover:underline">
+            Browse CCRED 3D Archive ↗
+          </a>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <!-- 3D Model Slot 1: Coral Skeleton -->
           <article class="bg-surface border border-line rounded-2xl p-6 space-y-4">
             <div class="flex items-center justify-between">
               <span class="font-mono text-xs text-accent">PHOTOGRAMMETRY (.GLB / .GLTF)</span>
@@ -499,24 +435,14 @@
               camera-controls
               auto-rotate
               shadow-intensity="1"
-              ar-modes="webxr scene-viewer quick-look"
             >
-              <!-- Fallback card rendered when src is empty or fails to load -->
               <div slot="poster" class="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-[#14161a] rounded-xl border border-line">
-                <svg class="w-12 h-12 text-accent/70 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" />
-                </svg>
                 <p class="font-medium text-ink text-sm">3D Coral Skeleton Placeholder</p>
                 <p class="font-mono text-xs text-muted mt-1">Set src="assets/coral-skeleton.glb"</p>
               </div>
             </model-viewer>
-            <div>
-              <h3 class="text-lg font-medium">Scanned Coral Skeleton #01</h3>
-              <p class="text-sm text-muted mt-1">Multi-view photogrammetry mesh slot. Include species ID, scale bar notes, and decimation stats.</p>
-            </div>
           </article>
 
-          <!-- 3D Model Slot 2: 3D-Printed Accessory -->
           <article class="bg-surface border border-line rounded-2xl p-6 space-y-4">
             <div class="flex items-center justify-between">
               <span class="font-mono text-xs text-accent">3D-PRINTED ACCESSORY (.GLB / .GLTF)</span>
@@ -529,186 +455,61 @@
               camera-controls
               auto-rotate
               shadow-intensity="1"
-              ar-modes="webxr scene-viewer quick-look"
             >
               <div slot="poster" class="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-[#14161a] rounded-xl border border-line">
-                <svg class="w-12 h-12 text-accent/70 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" />
-                </svg>
                 <p class="font-medium text-ink text-sm">3D-Printed Mount / Accessory Placeholder</p>
                 <p class="font-mono text-xs text-muted mt-1">Set src="assets/reef-mount.glb"</p>
               </div>
             </model-viewer>
-            <div>
-              <h3 class="text-lg font-medium">Field Rig / Reef Plug Accessory</h3>
-              <p class="text-sm text-muted mt-1">CAD-to-print hardware slot. Add filament/resin specs, tolerances, and deployment notes.</p>
-            </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 6. PHOTOGRAPHY PORTFOLIO SECTION -->
-    <section id="photography" class="py-20 border-b border-line">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div class="space-y-2">
-            <p class="font-mono text-xs uppercase tracking-widest text-accent">05 / Photography</p>
-            <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight">Selected Frames</h2>
-          </div>
-
-          <div id="photo-filters" class="flex flex-wrap gap-2 no-print" role="group" aria-label="Filter photography">
-            <button data-photo-filter="all" class="photo-filter-btn px-3.5 py-2 rounded-xl text-xs font-mono bg-accent text-canvas font-medium">All</button>
-            <button data-photo-filter="digital" class="photo-filter-btn px-3.5 py-2 rounded-xl text-xs font-mono bg-surface text-muted border border-line hover:text-ink">Digital &amp; Portraiture</button>
-            <button data-photo-filter="film" class="photo-filter-btn px-3.5 py-2 rounded-xl text-xs font-mono bg-surface text-muted border border-line hover:text-ink">Film &amp; Darkroom</button>
-            <button data-photo-filter="underwater" class="photo-filter-btn px-3.5 py-2 rounded-xl text-xs font-mono bg-surface text-muted border border-line hover:text-ink">Underwater &amp; Reef</button>
-          </div>
-        </div>
-
-        <div id="photo-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          <!-- Photo Card 1 -->
-          <button
-            type="button"
-            data-category="digital"
-            data-title="Coastal Portrait Study"
-            data-meta="Digital & Portraiture • Slot: PHOTO_01"
-            data-caption="Replace with your high-resolution portrait or editorial frame."
-            data-grad="from-sky-950 via-slate-900 to-zinc-900"
-            class="photo-card group text-left bg-surface border border-line rounded-2xl overflow-hidden hover:border-accent/50 transition-colors"
-          >
-            <div class="aspect-[4/3] w-full bg-gradient-to-br from-sky-950 via-slate-900 to-zinc-900 flex items-center justify-center p-6">
-              <svg class="w-16 h-16 text-accent/60 group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.25" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
-                <circle cx="12" cy="13" r="3" stroke-width="1.25" />
-              </svg>
-            </div>
-            <div class="p-4 flex items-center justify-between">
-              <div>
-                <h3 class="font-medium text-sm text-ink">Coastal Portrait Study</h3>
-                <p class="font-mono text-xs text-muted">Digital &amp; Portraiture</p>
-              </div>
-              <span class="font-mono text-xs text-accent">Inspect</span>
-            </div>
-          </button>
-
-          <!-- Photo Card 2 -->
-          <button
-            type="button"
-            data-category="film"
-            data-title="Silver Gelatin Print #04"
-            data-meta="Film & Darkroom • Slot: PHOTO_02"
-            data-caption="Maine Media College darkroom placeholder — add film stock, lens, and paper notes."
-            data-grad="from-zinc-800 via-neutral-900 to-black"
-            class="photo-card group text-left bg-surface border border-line rounded-2xl overflow-hidden hover:border-accent/50 transition-colors"
-          >
-            <div class="aspect-[4/3] w-full bg-gradient-to-br from-zinc-800 via-neutral-900 to-black flex items-center justify-center p-6">
-              <div class="w-24 h-16 border border-ink/30 rounded flex items-center justify-center font-mono text-xs text-muted group-hover:border-accent/60 transition-colors">
-                35mm / 120
-              </div>
-            </div>
-            <div class="p-4 flex items-center justify-between">
-              <div>
-                <h3 class="font-medium text-sm text-ink">Silver Gelatin Print #04</h3>
-                <p class="font-mono text-xs text-muted">Film &amp; Darkroom</p>
-              </div>
-              <span class="font-mono text-xs text-accent">Inspect</span>
-            </div>
-          </button>
-
-          <!-- Photo Card 3 -->
-          <button
-            type="button"
-            data-category="underwater"
-            data-title="Reef Transect Frame"
-            data-meta="Underwater & Reef • Slot: PHOTO_03"
-            data-caption="Underwater housing placeholder — add depth, strobe setup, and site metadata."
-            data-grad="from-cyan-950 via-teal-950 to-slate-950"
-            class="photo-card group text-left bg-surface border border-line rounded-2xl overflow-hidden hover:border-accent/50 transition-colors"
-          >
-            <div class="aspect-[4/3] w-full bg-gradient-to-br from-cyan-950 via-teal-950 to-slate-950 flex items-center justify-center p-6">
-              <svg class="w-16 h-16 text-accent/70 group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.25" d="M2 12c2.5-3 5.5-3 8 0s5.5 3 8 0 4-2 4-2M2 17c2.5-3 5.5-3 8 0s5.5 3 8 0 4-2 4-2" />
-              </svg>
-            </div>
-            <div class="p-4 flex items-center justify-between">
-              <div>
-                <h3 class="font-medium text-sm text-ink">Reef Transect Frame</h3>
-                <p class="font-mono text-xs text-muted">Underwater &amp; Reef</p>
-              </div>
-              <span class="font-mono text-xs text-accent">Inspect</span>
-            </div>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- 7. CONTACT & FOOTER -->
+    <!-- 6. CONTACT & FOOTER -->
     <section id="contact" class="py-20">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <div class="bg-surface border border-line rounded-2xl p-8 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
           <div class="space-y-2 max-w-2xl">
-            <p class="font-mono text-xs uppercase tracking-widest text-accent">06 / Contact</p>
+            <p class="font-mono text-xs uppercase tracking-widest text-accent">05 / Contact</p>
             <h2 class="text-3xl font-semibold tracking-tight">Collaborations, Fieldwork &amp; Inquiries</h2>
             <p class="text-sm text-muted">
-              Swap in your preferred email, ORCID, GitHub, or LinkedIn placeholders below before publishing.
+              Connect via email, LinkedIn, ArcGIS StoryMaps, or the CCRED 3D coral repository.
             </p>
           </div>
           <div class="flex flex-wrap gap-3 font-mono text-xs">
-            <a href="mailto:placeholder@example.edu" class="px-4 py-3 rounded-xl bg-accent text-canvas font-medium hover:opacity-90">
-              Email Placeholder
+            <a href="mailto:lukekretschman@gmail.com" class="px-4 py-3 rounded-xl bg-accent text-canvas font-medium hover:opacity-90">
+              Email Luke
             </a>
-            <a href="#top" class="px-4 py-3 rounded-xl bg-surfaceElevated border border-line text-ink hover:border-accent/50">
-              GitHub / ORCID Slot
+            <a href="https://www.linkedin.com/in/luke-kretschman" target="_blank" rel="noopener noreferrer" class="px-4 py-3 rounded-xl bg-surfaceElevated border border-line text-ink hover:border-accent/50">
+              LinkedIn ↗
+            </a>
+            <a href="https://arcg.is/n1HiT2" target="_blank" rel="noopener noreferrer" class="px-4 py-3 rounded-xl bg-surfaceElevated border border-line text-ink hover:border-accent/50">
+              ArcGIS ↗
+            </a>
+            <a href="https://academics.skidmore.edu/blogs/ccred-3dmodel-aquarium/" target="_blank" rel="noopener noreferrer" class="px-4 py-3 rounded-xl bg-surfaceElevated border border-line text-ink hover:border-accent/50">
+              CCRED ↗
             </a>
           </div>
         </div>
 
         <footer class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-muted pt-2">
-          <p>© <span id="year"></span> Luke Paul Kretschman. Modular portfolio template.</p>
-          <p class="font-mono">
-            WordPress Tip: Paste sections into a <span class="text-ink">Custom HTML</span> block or enqueue as a standalone page.
-          </p>
+          <p>© <span id="year"></span> Luke Paul Kretschman.</p>
+          <div class="flex flex-wrap gap-4 font-mono">
+            <a href="https://www.linkedin.com/in/luke-kretschman" target="_blank" rel="noopener noreferrer" class="hover:text-accent">LinkedIn</a>
+            <a href="https://arcg.is/n1HiT2" target="_blank" rel="noopener noreferrer" class="hover:text-accent">ArcGIS</a>
+            <a href="https://academics.skidmore.edu/blogs/ccred-3dmodel-aquarium/" target="_blank" rel="noopener noreferrer" class="hover:text-accent">CCRED</a>
+          </div>
         </footer>
       </div>
     </section>
   </main>
 
-  <!-- Photography Lightbox Modal -->
-  <div
-    id="lightbox-modal"
-    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="lightbox-title"
-  >
-    <div class="bg-surface border border-line rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl">
-      <div id="lightbox-frame" class="aspect-[16/10] w-full bg-gradient-to-br from-sky-950 via-slate-900 to-zinc-900 flex items-center justify-center p-8">
-        <span class="font-mono text-sm text-ink/80">Replace with high-resolution &lt;img&gt; in modal</span>
-      </div>
-      <div class="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <p id="lightbox-meta" class="font-mono text-xs text-accent"></p>
-          <h3 id="lightbox-title" class="text-lg font-medium text-ink mt-0.5"></h3>
-          <p id="lightbox-caption" class="text-sm text-muted mt-1"></p>
-        </div>
-        <button
-          id="lightbox-close"
-          type="button"
-          class="px-4 py-2 rounded-xl bg-surfaceElevated border border-line text-sm text-ink hover:border-accent/50 self-start sm:self-center"
-        >
-          Close
-        </button>
-      </div>
-    </div>
-  </div>
-
   <script>
     (function () {
-      // Dynamic footer year
       const yearEl = document.getElementById('year');
       if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-      // Mobile navigation toggle
       const menuBtn = document.getElementById('mobile-menu-btn');
       const mobileMenu = document.getElementById('mobile-menu');
       const openIcon = document.getElementById('menu-icon-open');
@@ -732,85 +533,7 @@
           });
         });
       }
-
-      // Generic filter helper for GIS & Photography grids
-      function setupFilter(buttonSelector, cardSelector, attrName, dataAttr) {
-        const buttons = document.querySelectorAll(buttonSelector);
-        const cards = document.querySelectorAll(cardSelector);
-
-        buttons.forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const filter = btn.getAttribute(attrName);
-
-            buttons.forEach((b) => {
-              b.className = b.className
-                .replace('bg-accent text-canvas font-medium', '')
-                .replace('bg-surface text-muted border border-line hover:text-ink', '')
-                .trim();
-              if (b === btn) {
-                b.classList.add('bg-accent', 'text-canvas', 'font-medium');
-              } else {
-                b.classList.add('bg-surface', 'text-muted', 'border', 'border-line', 'hover:text-ink');
-              }
-            });
-
-            cards.forEach((card) => {
-              const category = card.dataset[dataAttr];
-              const show = filter === 'all' || category === filter;
-              card.classList.toggle('hidden', !show);
-            });
-          });
-        });
-      }
-
-      setupFilter('.gis-filter-btn', '.gis-card', 'data-gis-filter', 'category');
-      setupFilter('.photo-filter-btn', '.photo-card', 'data-photo-filter', 'category');
-
-      // Photography Lightbox Modal
-      const modal = document.getElementById('lightbox-modal');
-      const modalFrame = document.getElementById('lightbox-frame');
-      const modalTitle = document.getElementById('lightbox-title');
-      const modalMeta = document.getElementById('lightbox-meta');
-      const modalCaption = document.getElementById('lightbox-caption');
-      const modalClose = document.getElementById('lightbox-close');
-
-      document.querySelectorAll('.photo-card').forEach((card) => {
-        card.addEventListener('click', () => {
-          modalTitle.textContent = card.dataset.title || '';
-          modalMeta.textContent = card.dataset.meta || '';
-          modalCaption.textContent = card.dataset.caption || '';
-          modalFrame.className = `aspect-[16/10] w-full bg-gradient-to-br ${card.dataset.grad || 'from-sky-950 via-slate-900 to-zinc-900'} flex items-center justify-center p-8`;
-          modal.classList.remove('hidden');
-          modal.classList.add('flex');
-        });
-      });
-
-      function closeModal() {
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-      }
-
-      if (modalClose) modalClose.addEventListener('click', closeModal);
-      if (modal) {
-        modal.addEventListener('click', (e) => {
-          if (e.target === modal) closeModal();
-        });
-      }
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
-          closeModal();
-        }
-      });
     })();
-
-    // Non-blocking notice for #resume-pdf placeholder
-    function handleResumePlaceholder(event) {
-      if (event.currentTarget.getAttribute('href') === '#resume-pdf') {
-        event.preventDefault();
-        const notice = document.getElementById('resume-notice');
-        if (notice) notice.classList.remove('hidden');
-      }
-    }
   </script>
 </body>
 </html>
