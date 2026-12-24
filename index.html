@@ -625,85 +625,90 @@
       </div>
     </section>
 
-    <!-- 7. POSTERS SECTION -->
+    <!-- 7. POSTERS SECTION (Equal-Sized Grid + PDF/Image Zoom Inspector) -->
     <section id="posters" class="py-20 border-b border-line">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         <div class="space-y-2 max-w-2xl">
           <p class="font-mono text-xs uppercase tracking-widest text-accent">06 / Posters</p>
           <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight">Research &amp; Conference Posters</h2>
           <p class="text-sm text-muted">
-            Click any poster to inspect it at full size without cropping.
+            Click any poster to open the full-size inspector and zoom in to read fine text.
           </p>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
-            <button
-              type="button"
-              data-poster-src="assets/poster-1-horizontal.pdf"
-              data-poster-title="Poster 01"
-              data-poster-meta="Conference Poster"
-              data-poster-caption=""
-              class="poster-card group text-left bg-surface border border-line rounded-2xl p-4 space-y-3 sm:col-span-2 hover:border-accent/50 transition-colors"
-            >
-              <div class="aspect-[16/10] w-full rounded-xl overflow-hidden border border-line bg-[#14161a] flex items-center justify-center">
-                <img src="assets/poster-1-horizontal.pdf" alt="Poster 01" class="w-full h-full object-contain" onerror="this.classList.add('hidden')" />
-              </div>
-              <div class="text-xs font-mono text-muted flex justify-between">
-                <span>POSTER 01</span>
-                <span class="text-accent group-hover:underline">Full Size ↗</span>
-              </div>
-            </button>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <button
+            type="button"
+            data-poster-src="assets/poster-1-horizontal.pdf"
+            data-poster-type="pdf"
+            data-poster-title="Poster 01"
+            data-poster-meta="Conference Poster • PDF"
+            data-poster-caption=""
+            class="poster-card group text-left bg-surface border border-line rounded-2xl p-4 space-y-3 hover:border-accent/50 transition-colors"
+          >
+            <div class="aspect-[4/3] w-full rounded-xl overflow-hidden border border-line bg-[#14161a] flex flex-col items-center justify-center p-4 text-center space-y-2">
+              <span class="font-mono text-xs px-2.5 py-1 rounded bg-accentSoft text-accent border border-accent/30">PDF</span>
+              <span class="text-xs text-muted">Click to inspect &amp; zoom</span>
+            </div>
+            <div class="text-xs font-mono text-muted flex justify-between">
+              <span>POSTER 01</span>
+              <span class="text-accent group-hover:underline">Inspect ↗</span>
+            </div>
+          </button>
 
-            <button
-              type="button"
-              data-poster-src="assets/poster-2-horizontal.pdf"
-              data-poster-title="Poster 02"
-              data-poster-meta="Conference Poster"
-              data-poster-caption=""
-              class="poster-card group text-left bg-surface border border-line rounded-2xl p-4 space-y-3 hover:border-accent/50 transition-colors"
-            >
-              <div class="aspect-[4/3] w-full rounded-xl overflow-hidden border border-line bg-[#14161a] flex items-center justify-center">
-                <img src="assets/poster-2-horizontal.pdf" alt="Poster 02" class="w-full h-full object-contain" onerror="this.classList.add('hidden')" />
-              </div>
-              <div class="text-xs font-mono text-muted flex justify-between">
-                <span>POSTER 02</span>
-                <span class="text-accent group-hover:underline">Full Size ↗</span>
-              </div>
-            </button>
+          <button
+            type="button"
+            data-poster-src="assets/poster-2-horizontal.pdf"
+            data-poster-type="pdf"
+            data-poster-title="Poster 02"
+            data-poster-meta="Conference Poster • PDF"
+            data-poster-caption=""
+            class="poster-card group text-left bg-surface border border-line rounded-2xl p-4 space-y-3 hover:border-accent/50 transition-colors"
+          >
+            <div class="aspect-[4/3] w-full rounded-xl overflow-hidden border border-line bg-[#14161a] flex flex-col items-center justify-center p-4 text-center space-y-2">
+              <span class="font-mono text-xs px-2.5 py-1 rounded bg-accentSoft text-accent border border-accent/30">PDF</span>
+              <span class="text-xs text-muted">Click to inspect &amp; zoom</span>
+            </div>
+            <div class="text-xs font-mono text-muted flex justify-between">
+              <span>POSTER 02</span>
+              <span class="text-accent group-hover:underline">Inspect ↗</span>
+            </div>
+          </button>
 
-            <button
-              type="button"
-              data-poster-src="assets/poster-3-horizontal.png"
-              data-poster-title="Poster 03"
-              data-poster-meta="Conference Poster"
-              data-poster-caption=""
-              class="poster-card group text-left bg-surface border border-line rounded-2xl p-4 space-y-3 hover:border-accent/50 transition-colors"
-            >
-              <div class="aspect-[4/3] w-full rounded-xl overflow-hidden border border-line bg-[#14161a] flex items-center justify-center">
-                <img src="assets/poster-3-horizontal.png" alt="Poster 03" class="w-full h-full object-contain" onerror="this.classList.add('hidden')" />
-              </div>
-              <div class="text-xs font-mono text-muted flex justify-between">
-                <span>POSTER 03</span>
-                <span class="text-accent group-hover:underline">Full Size ↗</span>
-              </div>
-            </button>
-          </div>
+          <button
+            type="button"
+            data-poster-src="assets/poster-3-horizontal.png"
+            data-poster-type="image"
+            data-poster-title="Poster 03"
+            data-poster-meta="Conference Poster • PNG"
+            data-poster-caption=""
+            class="poster-card group text-left bg-surface border border-line rounded-2xl p-4 space-y-3 hover:border-accent/50 transition-colors"
+          >
+            <div class="aspect-[4/3] w-full rounded-xl overflow-hidden border border-line bg-[#14161a] flex items-center justify-center">
+              <img src="assets/poster-3-horizontal.png" alt="Poster 03" class="w-full h-full object-contain" onerror="this.classList.add('hidden')" />
+            </div>
+            <div class="text-xs font-mono text-muted flex justify-between">
+              <span>POSTER 03</span>
+              <span class="text-accent group-hover:underline">Inspect ↗</span>
+            </div>
+          </button>
 
           <button
             type="button"
             data-poster-src="assets/poster-1-vertical.pdf"
+            data-poster-type="pdf"
             data-poster-title="Poster 04"
-            data-poster-meta="Conference Poster"
+            data-poster-meta="Conference Poster • PDF"
             data-poster-caption=""
-            class="poster-card group text-left lg:col-span-4 bg-surface border border-line rounded-2xl p-4 space-y-3 hover:border-accent/50 transition-colors"
+            class="poster-card group text-left bg-surface border border-line rounded-2xl p-4 space-y-3 hover:border-accent/50 transition-colors"
           >
-            <div class="aspect-[3/4] w-full rounded-xl overflow-hidden border border-line bg-[#14161a] flex items-center justify-center">
-              <img src="assets/poster-1-vertical.pdf" alt="Poster 04" class="w-full h-full object-contain" onerror="this.classList.add('hidden')" />
+            <div class="aspect-[4/3] w-full rounded-xl overflow-hidden border border-line bg-[#14161a] flex flex-col items-center justify-center p-4 text-center space-y-2">
+              <span class="font-mono text-xs px-2.5 py-1 rounded bg-accentSoft text-accent border border-accent/30">PDF</span>
+              <span class="text-xs text-muted">Click to inspect &amp; zoom</span>
             </div>
             <div class="text-xs font-mono text-muted flex justify-between">
               <span>POSTER 04</span>
-              <span class="text-accent group-hover:underline">Full Size ↗</span>
+              <span class="text-accent group-hover:underline">Inspect ↗</span>
             </div>
           </button>
         </div>
@@ -805,7 +810,7 @@
     </div>
   </div>
 
-  <!-- Full-Size Poster Inspection Modal -->
+  <!-- Full-Size Poster Inspection Modal (PDF + Image Zoom) -->
   <div
     id="poster-modal"
     class="fixed inset-0 z-50 hidden flex-col bg-black/90 backdrop-blur-sm p-4 sm:p-6"
@@ -820,11 +825,28 @@
       </div>
       <div class="flex flex-wrap items-center gap-2 font-mono text-xs">
         <button
-          id="poster-zoom-btn"
+          id="poster-zoom-out"
+          type="button"
+          class="px-3 py-2 rounded-xl bg-surface border border-line text-ink hover:border-accent/50"
+          aria-label="Zoom out"
+        >
+          −
+        </button>
+        <span id="poster-zoom-label" class="px-2 text-muted">100%</span>
+        <button
+          id="poster-zoom-in"
+          type="button"
+          class="px-3 py-2 rounded-xl bg-surface border border-line text-ink hover:border-accent/50"
+          aria-label="Zoom in"
+        >
+          +
+        </button>
+        <button
+          id="poster-zoom-reset"
           type="button"
           class="px-3.5 py-2 rounded-xl bg-surface border border-line text-ink hover:border-accent/50"
         >
-          Zoom 1:1
+          Fit
         </button>
         <a
           id="poster-raw-link"
@@ -983,7 +1005,7 @@
         });
       }
 
-      // Full-size poster modal
+      // Full-size poster modal (PDF + image zoom)
       const posterModal = document.getElementById('poster-modal');
       const posterCanvas = document.getElementById('poster-canvas');
       const posterScroll = document.getElementById('poster-scroll-area');
@@ -991,48 +1013,82 @@
       const posterMeta = document.getElementById('poster-modal-meta');
       const posterCaption = document.getElementById('poster-modal-caption');
       const posterRawLink = document.getElementById('poster-raw-link');
-      const posterZoomBtn = document.getElementById('poster-zoom-btn');
+      const posterZoomIn = document.getElementById('poster-zoom-in');
+      const posterZoomOut = document.getElementById('poster-zoom-out');
+      const posterZoomReset = document.getElementById('poster-zoom-reset');
+      const posterZoomLabel = document.getElementById('poster-zoom-label');
       const posterClose = document.getElementById('poster-modal-close');
 
-      let posterZoomed = false;
+      let posterZoom = 1;
       let currentPosterSrc = '';
+      let currentPosterType = 'image';
       let currentPosterTitle = '';
 
-      function renderPosterImage() {
-        posterScroll.classList.toggle('items-center', !posterZoomed);
-        posterScroll.classList.toggle('justify-center', !posterZoomed);
-        posterCanvas.className = posterZoomed ? 'inline-block' : 'w-full h-full flex items-center justify-center';
-        const imgClass = posterZoomed ? 'max-w-none h-auto block' : 'max-h-full max-w-full object-contain block';
-        posterCanvas.innerHTML = `<img src="${currentPosterSrc}" alt="${currentPosterTitle}" class="${imgClass}" />`;
-        posterZoomBtn.textContent = posterZoomed ? 'Fit Screen' : 'Zoom 1:1';
+      function renderPosterContent() {
+        const isZoomed = posterZoom > 1;
+        posterScroll.classList.toggle('items-center', !isZoomed);
+        posterScroll.classList.toggle('justify-center', !isZoomed);
+        posterZoomLabel.textContent = `${Math.round(posterZoom * 100)}%`;
+
+        if (currentPosterType === 'pdf') {
+          posterCanvas.className = 'w-full h-full flex items-start justify-center';
+          posterCanvas.innerHTML = `
+            <iframe
+              src="${currentPosterSrc}#zoom=page-fit"
+              title="${currentPosterTitle}"
+              class="w-full max-w-5xl h-[75vh] rounded-xl border border-line bg-[#14161a]"
+              style="transform: scale(${posterZoom}); transform-origin: top center;"
+            ></iframe>
+          `;
+        } else {
+          posterCanvas.className = isZoomed ? 'inline-block' : 'w-full h-full flex items-center justify-center';
+          const styleAttr = isZoomed
+            ? `style="transform: scale(${posterZoom}); transform-origin: top left;"`
+            : '';
+          const cls = isZoomed ? 'max-w-none h-auto block' : 'max-h-full max-w-full object-contain block';
+          posterCanvas.innerHTML = `<img src="${currentPosterSrc}" alt="${currentPosterTitle}" class="${cls}" ${styleAttr} />`;
+        }
       }
 
       document.querySelectorAll('.poster-card').forEach((card) => {
         card.addEventListener('click', () => {
           currentPosterSrc = card.dataset.posterSrc || '';
+          currentPosterType = card.dataset.posterType || 'image';
           currentPosterTitle = card.dataset.posterTitle || 'Poster';
           posterTitle.textContent = currentPosterTitle;
           posterMeta.textContent = card.dataset.posterMeta || '';
           posterCaption.textContent = card.dataset.posterCaption || '';
           posterRawLink.href = currentPosterSrc || '#';
-          posterZoomed = false;
-          renderPosterImage();
+          posterZoom = 1;
+          renderPosterContent();
           posterModal.classList.remove('hidden');
           posterModal.classList.add('flex');
         });
       });
 
-      if (posterZoomBtn) {
-        posterZoomBtn.addEventListener('click', () => {
-          posterZoomed = !posterZoomed;
-          renderPosterImage();
+      if (posterZoomIn) {
+        posterZoomIn.addEventListener('click', () => {
+          posterZoom = Math.min(3, Number((posterZoom + 0.25).toFixed(2)));
+          renderPosterContent();
+        });
+      }
+      if (posterZoomOut) {
+        posterZoomOut.addEventListener('click', () => {
+          posterZoom = Math.max(0.75, Number((posterZoom - 0.25).toFixed(2)));
+          renderPosterContent();
+        });
+      }
+      if (posterZoomReset) {
+        posterZoomReset.addEventListener('click', () => {
+          posterZoom = 1;
+          renderPosterContent();
         });
       }
 
       function closePosterModal() {
         posterModal.classList.add('hidden');
         posterModal.classList.remove('flex');
-        posterZoomed = false;
+        posterZoom = 1;
       }
 
       if (posterClose) posterClose.addEventListener('click', closePosterModal);
