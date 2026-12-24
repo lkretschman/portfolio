@@ -492,7 +492,7 @@
       </div>
     </section>
 
-    <!-- 6. PHOTOGRAPHY PORTFOLIO SECTION -->
+    <!-- 6. PHOTOGRAPHY PORTFOLIO SECTION (FILMSTRIP VIEWER) -->
     <section id="photography" class="py-20 border-b border-line">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
@@ -500,7 +500,7 @@
             <p class="font-mono text-xs uppercase tracking-widest text-accent">05 / Photography</p>
             <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight">Series Archive</h2>
             <p class="text-sm text-muted">
-              All series live directly on this site—click any card to inspect.
+              Click any series card to open a horizontal filmstrip viewer with keyboard and thumbnail navigation.
             </p>
           </div>
 
@@ -518,14 +518,17 @@
             type="button"
             data-category="dreamscapes"
             data-title="Dreamscapes"
-            data-meta="Series 01 • assets/photo-dreamscapes.jpg"
-            data-caption="Swap src in the card and lightbox for your Dreamscapes lead frame."
-            data-img="assets/photo-dreamscapes.jpg"
+            data-meta="Series 01 • Filmstrip"
             data-grad="from-indigo-950 via-slate-900 to-zinc-900"
+            data-frames='[
+              {"src":"assets/dreamscapes-01.jpg","caption":"Frame 01 — Add exposure, location, or composite notes."},
+              {"src":"assets/dreamscapes-02.jpg","caption":"Frame 02 — Add exposure, location, or composite notes."},
+              {"src":"assets/dreamscapes-03.jpg","caption":"Frame 03 — Add exposure, location, or composite notes."}
+            ]'
             class="photo-card group text-left bg-surface border border-line rounded-2xl overflow-hidden hover:border-accent/50 transition-colors"
           >
             <div class="aspect-[4/3] w-full bg-gradient-to-br from-indigo-950 via-slate-900 to-zinc-900 relative overflow-hidden">
-              <img src="assets/photo-dreamscapes.jpg" alt="Dreamscapes photography series" class="w-full h-full object-cover" onerror="this.classList.add('hidden')" />
+              <img src="assets/dreamscapes-01.jpg" alt="Dreamscapes photography series" class="w-full h-full object-cover" onerror="this.classList.add('hidden')" />
               <span class="font-mono text-xs text-accent/80 absolute inset-0 flex items-center justify-center pointer-events-none">01 / Dreamscapes</span>
             </div>
             <div class="p-4 flex items-center justify-between">
@@ -533,7 +536,7 @@
                 <h3 class="font-medium text-sm text-ink">Dreamscapes</h3>
                 <p class="font-mono text-xs text-muted">Series 01</p>
               </div>
-              <span class="font-mono text-xs text-accent">Inspect</span>
+              <span class="font-mono text-xs text-accent">Filmstrip</span>
             </div>
           </button>
 
@@ -541,14 +544,17 @@
             type="button"
             data-category="layers-of-care"
             data-title="Layers of Care"
-            data-meta="Series 02 • assets/photo-layers-of-care.jpg"
-            data-caption="Swap src in the card and lightbox for your Layers of Care lead frame."
-            data-img="assets/photo-layers-of-care.jpg"
+            data-meta="Series 02 • Filmstrip"
             data-grad="from-sky-950 via-slate-900 to-zinc-900"
+            data-frames='[
+              {"src":"assets/layers-of-care-01.jpg","caption":"Frame 01 — Add series notes."},
+              {"src":"assets/layers-of-care-02.jpg","caption":"Frame 02 — Add series notes."},
+              {"src":"assets/layers-of-care-03.jpg","caption":"Frame 03 — Add series notes."}
+            ]'
             class="photo-card group text-left bg-surface border border-line rounded-2xl overflow-hidden hover:border-accent/50 transition-colors"
           >
             <div class="aspect-[4/3] w-full bg-gradient-to-br from-sky-950 via-slate-900 to-zinc-900 relative overflow-hidden">
-              <img src="assets/photo-layers-of-care.jpg" alt="Layers of Care photography series" class="w-full h-full object-cover" onerror="this.classList.add('hidden')" />
+              <img src="assets/layers-of-care-01.jpg" alt="Layers of Care photography series" class="w-full h-full object-cover" onerror="this.classList.add('hidden')" />
               <span class="font-mono text-xs text-accent/80 absolute inset-0 flex items-center justify-center pointer-events-none">02 / Layers of Care</span>
             </div>
             <div class="p-4 flex items-center justify-between">
@@ -556,7 +562,7 @@
                 <h3 class="font-medium text-sm text-ink">Layers of Care</h3>
                 <p class="font-mono text-xs text-muted">Series 02</p>
               </div>
-              <span class="font-mono text-xs text-accent">Inspect</span>
+              <span class="font-mono text-xs text-accent">Filmstrip</span>
             </div>
           </button>
 
@@ -564,14 +570,17 @@
             type="button"
             data-category="refracted-space"
             data-title="Refracted Space"
-            data-meta="Series 03 • assets/photo-refracted-space.jpg"
-            data-caption="Swap src in the card and lightbox for your Refracted Space lead frame."
-            data-img="assets/photo-refracted-space.jpg"
+            data-meta="Series 03 • Filmstrip"
             data-grad="from-cyan-950 via-teal-950 to-slate-950"
+            data-frames='[
+              {"src":"assets/refracted-space-01.jpg","caption":"Frame 01 — Add gel or optics notes."},
+              {"src":"assets/refracted-space-02.jpg","caption":"Frame 02 — Add gel or optics notes."},
+              {"src":"assets/refracted-space-03.jpg","caption":"Frame 03 — Add gel or optics notes."}
+            ]'
             class="photo-card group text-left bg-surface border border-line rounded-2xl overflow-hidden hover:border-accent/50 transition-colors"
           >
             <div class="aspect-[4/3] w-full bg-gradient-to-br from-cyan-950 via-teal-950 to-slate-950 relative overflow-hidden">
-              <img src="assets/photo-refracted-space.jpg" alt="Refracted Space photography series" class="w-full h-full object-cover" onerror="this.classList.add('hidden')" />
+              <img src="assets/refracted-space-01.jpg" alt="Refracted Space photography series" class="w-full h-full object-cover" onerror="this.classList.add('hidden')" />
               <span class="font-mono text-xs text-accent/80 absolute inset-0 flex items-center justify-center pointer-events-none">03 / Refracted Space</span>
             </div>
             <div class="p-4 flex items-center justify-between">
@@ -579,7 +588,7 @@
                 <h3 class="font-medium text-sm text-ink">Refracted Space</h3>
                 <p class="font-mono text-xs text-muted">Series 03</p>
               </div>
-              <span class="font-mono text-xs text-accent">Inspect</span>
+              <span class="font-mono text-xs text-accent">Filmstrip</span>
             </div>
           </button>
 
@@ -587,14 +596,17 @@
             type="button"
             data-category="maine-media-darkroom"
             data-title="Maine Media Darkroom"
-            data-meta="Series 04 • assets/photo-maine-media-darkroom.jpg"
-            data-caption="Silver-gelatin and analog darkroom work from Maine Media."
-            data-img="assets/photo-maine-media-darkroom.jpg"
+            data-meta="Series 04 • Filmstrip"
             data-grad="from-zinc-800 via-neutral-900 to-black"
+            data-frames='[
+              {"src":"assets/darkroom-01.jpg","caption":"Frame 01 — Silver-gelatin print notes."},
+              {"src":"assets/darkroom-02.jpg","caption":"Frame 02 — Silver-gelatin print notes."},
+              {"src":"assets/darkroom-03.jpg","caption":"Frame 03 — Silver-gelatin print notes."}
+            ]'
             class="photo-card group text-left bg-surface border border-line rounded-2xl overflow-hidden hover:border-accent/50 transition-colors"
           >
             <div class="aspect-[4/3] w-full bg-gradient-to-br from-zinc-800 via-neutral-900 to-black relative overflow-hidden">
-              <img src="assets/photo-maine-media-darkroom.jpg" alt="Maine Media Darkroom photography series" class="w-full h-full object-cover" onerror="this.classList.add('hidden')" />
+              <img src="assets/darkroom-01.jpg" alt="Maine Media Darkroom photography series" class="w-full h-full object-cover" onerror="this.classList.add('hidden')" />
               <span class="font-mono text-xs text-muted absolute inset-0 flex items-center justify-center pointer-events-none">04 / Darkroom</span>
             </div>
             <div class="p-4 flex items-center justify-between">
@@ -602,70 +614,98 @@
                 <h3 class="font-medium text-sm text-ink">Maine Media Darkroom</h3>
                 <p class="font-mono text-xs text-muted">Series 04</p>
               </div>
-              <span class="font-mono text-xs text-accent">Inspect</span>
+              <span class="font-mono text-xs text-accent">Filmstrip</span>
             </div>
           </button>
         </div>
       </div>
     </section>
 
-    <!-- 7. POSTERS SECTION (3 Horizontal, 1 Vertical) -->
+    <!-- 7. POSTERS SECTION (3 Horizontal, 1 Vertical + Full-Size Modal) -->
     <section id="posters" class="py-20 border-b border-line">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         <div class="space-y-2 max-w-2xl">
           <p class="font-mono text-xs uppercase tracking-widest text-accent">06 / Posters</p>
           <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight">Research &amp; Conference Posters</h2>
           <p class="text-sm text-muted">
-            Three horizontal slots and one vertical slot. Drop your poster images into <code class="font-mono text-xs text-ink">assets/</code> and match the filenames below.
+            Three horizontal slots and one vertical slot. Click any poster to inspect it at full size without cropping.
           </p>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
-            <figure class="bg-surface border border-line rounded-2xl p-4 space-y-3 sm:col-span-2">
+            <button
+              type="button"
+              data-poster-src="assets/poster-1-horizontal.jpg"
+              data-poster-title="Poster 01 (Horizontal)"
+              data-poster-meta="HORIZONTAL • assets/poster-1-horizontal.jpg"
+              data-poster-caption="Add conference, co-authors, and abstract summary."
+              class="poster-card group text-left bg-surface border border-line rounded-2xl p-4 space-y-3 sm:col-span-2 hover:border-accent/50 transition-colors"
+            >
               <div class="aspect-[16/10] w-full rounded-xl overflow-hidden border border-line bg-[#14161a] flex items-center justify-center">
                 <img src="assets/poster-1-horizontal.jpg" alt="Poster 1 (Horizontal)" class="w-full h-full object-contain" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />
                 <span class="hidden font-mono text-xs text-muted">Slot 1 (Horizontal): assets/poster-1-horizontal.jpg</span>
               </div>
-              <figcaption class="text-xs font-mono text-muted flex justify-between">
+              <div class="text-xs font-mono text-muted flex justify-between">
                 <span>POSTER 01 • HORIZONTAL</span>
-                <span class="text-accent">assets/poster-1-horizontal.jpg</span>
-              </figcaption>
-            </figure>
+                <span class="text-accent group-hover:underline">Full Size ↗</span>
+              </div>
+            </button>
 
-            <figure class="bg-surface border border-line rounded-2xl p-4 space-y-3">
+            <button
+              type="button"
+              data-poster-src="assets/poster-2-horizontal.jpg"
+              data-poster-title="Poster 02 (Horizontal)"
+              data-poster-meta="HORIZONTAL • assets/poster-2-horizontal.jpg"
+              data-poster-caption="Add conference, co-authors, and abstract summary."
+              class="poster-card group text-left bg-surface border border-line rounded-2xl p-4 space-y-3 hover:border-accent/50 transition-colors"
+            >
               <div class="aspect-[4/3] w-full rounded-xl overflow-hidden border border-line bg-[#14161a] flex items-center justify-center">
                 <img src="assets/poster-2-horizontal.jpg" alt="Poster 2 (Horizontal)" class="w-full h-full object-contain" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />
                 <span class="hidden font-mono text-xs text-muted">Slot 2 (Horizontal): assets/poster-2-horizontal.jpg</span>
               </div>
-              <figcaption class="text-xs font-mono text-muted flex justify-between">
+              <div class="text-xs font-mono text-muted flex justify-between">
                 <span>POSTER 02 • HORIZONTAL</span>
-                <span class="text-accent">poster-2-horizontal.jpg</span>
-              </figcaption>
-            </figure>
+                <span class="text-accent group-hover:underline">Full Size ↗</span>
+              </div>
+            </button>
 
-            <figure class="bg-surface border border-line rounded-2xl p-4 space-y-3">
+            <button
+              type="button"
+              data-poster-src="assets/poster-3-horizontal.jpg"
+              data-poster-title="Poster 03 (Horizontal)"
+              data-poster-meta="HORIZONTAL • assets/poster-3-horizontal.jpg"
+              data-poster-caption="Add conference, co-authors, and abstract summary."
+              class="poster-card group text-left bg-surface border border-line rounded-2xl p-4 space-y-3 hover:border-accent/50 transition-colors"
+            >
               <div class="aspect-[4/3] w-full rounded-xl overflow-hidden border border-line bg-[#14161a] flex items-center justify-center">
                 <img src="assets/poster-3-horizontal.jpg" alt="Poster 3 (Horizontal)" class="w-full h-full object-contain" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />
                 <span class="hidden font-mono text-xs text-muted">Slot 3 (Horizontal): assets/poster-3-horizontal.jpg</span>
               </div>
-              <figcaption class="text-xs font-mono text-muted flex justify-between">
+              <div class="text-xs font-mono text-muted flex justify-between">
                 <span>POSTER 03 • HORIZONTAL</span>
-                <span class="text-accent">poster-3-horizontal.jpg</span>
-              </figcaption>
-            </figure>
+                <span class="text-accent group-hover:underline">Full Size ↗</span>
+              </div>
+            </button>
           </div>
 
-          <figure class="lg:col-span-4 bg-surface border border-line rounded-2xl p-4 space-y-3">
+          <button
+            type="button"
+            data-poster-src="assets/poster-4-vertical.jpg"
+            data-poster-title="Poster 04 (Vertical)"
+            data-poster-meta="VERTICAL • assets/poster-4-vertical.jpg"
+            data-poster-caption="Add conference, co-authors, and abstract summary."
+            class="poster-card group text-left lg:col-span-4 bg-surface border border-line rounded-2xl p-4 space-y-3 hover:border-accent/50 transition-colors"
+          >
             <div class="aspect-[3/4] w-full rounded-xl overflow-hidden border border-line bg-[#14161a] flex items-center justify-center">
               <img src="assets/poster-4-vertical.jpg" alt="Poster 4 (Vertical)" class="w-full h-full object-contain" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />
               <span class="hidden font-mono text-xs text-muted text-center px-3">Slot 4 (Vertical): assets/poster-4-vertical.jpg</span>
             </div>
-            <figcaption class="text-xs font-mono text-muted flex justify-between">
+            <div class="text-xs font-mono text-muted flex justify-between">
               <span>POSTER 04 • VERTICAL</span>
-              <span class="text-accent">poster-4-vertical.jpg</span>
-            </figcaption>
-          </figure>
+              <span class="text-accent group-hover:underline">Full Size ↗</span>
+            </div>
+          </button>
         </div>
       </div>
     </section>
@@ -678,7 +718,7 @@
             <p class="font-mono text-xs uppercase tracking-widest text-accent">07 / Contact</p>
             <h2 class="text-3xl font-semibold tracking-tight">Collaborations, Fieldwork &amp; Inquiries</h2>
             <p class="text-sm text-muted">
-              Connect via email (<span class="font-mono text-xs text-ink">lukekretschman@gmail.com</span>), LinkedIn, ArcGIS StoryMaps, or CCRED Lab Archives[cite: 4].
+              Connect via email (<span class="font-mono text-xs text-ink">lukekretschman@gmail.com</span>), LinkedIn, ArcGIS StoryMaps, or CCRED Lab Archives.
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-3 font-mono text-xs">
@@ -712,33 +752,107 @@
     </section>
   </main>
 
-  <!-- Photography Lightbox Modal -->
+  <!-- Photography Series Filmstrip Modal -->
   <div
     id="lightbox-modal"
-    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4"
     role="dialog"
     aria-modal="true"
     aria-labelledby="lightbox-title"
   >
-    <div class="bg-surface border border-line rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl">
-      <div id="lightbox-frame" class="aspect-[16/10] w-full bg-gradient-to-br from-sky-950 via-slate-900 to-zinc-900 flex items-center justify-center p-8">
-        <span class="font-mono text-sm text-ink/80">Replace with high-resolution &lt;img&gt; in modal</span>
+    <div class="bg-surface border border-line rounded-2xl max-w-4xl w-full overflow-hidden shadow-2xl">
+      <div class="relative aspect-[16/10] w-full bg-[#101216] overflow-hidden">
+        <div id="lightbox-frame" class="w-full h-full flex items-center justify-center"></div>
+
+        <button
+          id="filmstrip-prev"
+          type="button"
+          aria-label="Previous frame in series"
+          class="absolute left-3 top-1/2 -translate-y-1/2 px-3 py-2 rounded-xl bg-canvas/85 border border-line text-ink hover:border-accent font-mono text-xs"
+        >
+          ← Prev
+        </button>
+        <button
+          id="filmstrip-next"
+          type="button"
+          aria-label="Next frame in series"
+          class="absolute right-3 top-1/2 -translate-y-1/2 px-3 py-2 rounded-xl bg-canvas/85 border border-line text-ink hover:border-accent font-mono text-xs"
+        >
+          Next →
+        </button>
       </div>
-      <div class="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+
+      <div class="px-6 pt-5 pb-3 flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b border-line">
         <div>
-          <p id="lightbox-meta" class="font-mono text-xs text-accent"></p>
+          <div class="flex items-center gap-3">
+            <p id="lightbox-meta" class="font-mono text-xs text-accent"></p>
+            <span id="filmstrip-counter" class="font-mono text-xs text-muted"></span>
+          </div>
           <h3 id="lightbox-title" class="text-lg font-medium text-ink mt-0.5"></h3>
           <p id="lightbox-caption" class="text-sm text-muted mt-1"></p>
         </div>
         <button
           id="lightbox-close"
           type="button"
-          class="px-4 py-2 rounded-xl bg-surfaceElevated border border-line text-sm text-ink hover:border-accent/50 self-start sm:self-center"
+          class="px-4 py-2 rounded-xl bg-surfaceElevated border border-line text-sm text-ink hover:border-accent/50 self-start shrink-0"
+        >
+          Close
+        </button>
+      </div>
+
+      <div
+        id="filmstrip-track"
+        class="px-6 py-4 flex gap-3 overflow-x-auto snap-x snap-mandatory bg-[#14161a]"
+        aria-label="Series filmstrip"
+      ></div>
+    </div>
+  </div>
+
+  <!-- Full-Size Poster Inspection Modal -->
+  <div
+    id="poster-modal"
+    class="fixed inset-0 z-50 hidden flex-col bg-black/90 backdrop-blur-sm p-4 sm:p-6"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="poster-modal-title"
+  >
+    <div class="max-w-6xl w-full mx-auto flex items-center justify-between gap-4 pb-3 border-b border-line">
+      <div>
+        <p id="poster-modal-meta" class="font-mono text-xs text-accent"></p>
+        <h3 id="poster-modal-title" class="text-lg font-medium text-ink"></h3>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 font-mono text-xs">
+        <button
+          id="poster-zoom-btn"
+          type="button"
+          class="px-3.5 py-2 rounded-xl bg-surface border border-line text-ink hover:border-accent/50"
+        >
+          Zoom 1:1
+        </button>
+        <a
+          id="poster-raw-link"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-3.5 py-2 rounded-xl bg-accentSoft text-accent border border-accent/30 hover:bg-accent/20"
+        >
+          Open Raw File ↗
+        </a>
+        <button
+          id="poster-modal-close"
+          type="button"
+          class="px-4 py-2 rounded-xl bg-surfaceElevated border border-line text-ink hover:border-accent/50"
         >
           Close
         </button>
       </div>
     </div>
+
+    <div id="poster-scroll-area" class="flex-1 overflow-auto flex items-center justify-center py-6">
+      <div id="poster-canvas" class="w-full h-full flex items-center justify-center"></div>
+    </div>
+
+    <p id="poster-modal-caption" class="max-w-6xl w-full mx-auto text-sm text-muted pt-2"></p>
   </div>
 
   <script>
@@ -770,6 +884,7 @@
         });
       }
 
+      // Photography filter
       const buttons = document.querySelectorAll('.photo-filter-btn');
       const cards = document.querySelectorAll('.photo-card');
       buttons.forEach((btn) => {
@@ -786,44 +901,166 @@
         });
       });
 
+      // Filmstrip modal
       const modal = document.getElementById('lightbox-modal');
       const modalFrame = document.getElementById('lightbox-frame');
       const modalTitle = document.getElementById('lightbox-title');
       const modalMeta = document.getElementById('lightbox-meta');
       const modalCaption = document.getElementById('lightbox-caption');
       const modalClose = document.getElementById('lightbox-close');
+      const prevBtn = document.getElementById('filmstrip-prev');
+      const nextBtn = document.getElementById('filmstrip-next');
+      const counterEl = document.getElementById('filmstrip-counter');
+      const trackEl = document.getElementById('filmstrip-track');
+
+      let activeFrames = [];
+      let activeIndex = 0;
+      let activeGrad = 'from-sky-950 via-slate-900 to-zinc-900';
+
+      function renderFilmstrip() {
+        const current = activeFrames[activeIndex] || {};
+        modalFrame.className = `w-full h-full bg-gradient-to-br ${activeGrad} flex items-center justify-center overflow-hidden`;
+        modalFrame.innerHTML = current.src
+          ? `<img src="${current.src}" alt="${modalTitle.textContent} frame ${activeIndex + 1}" class="w-full h-full object-contain" onerror="this.outerHTML='<span class=\\'font-mono text-sm text-ink/80 p-8\\'>Missing ${current.src}</span>'" />`
+          : '<span class="font-mono text-sm text-ink/80 p-8">Add frame image path</span>';
+
+        modalCaption.textContent = current.caption || '';
+        counterEl.textContent = `${activeIndex + 1} / ${activeFrames.length}`;
+
+        trackEl.innerHTML = '';
+        activeFrames.forEach((frame, idx) => {
+          const thumb = document.createElement('button');
+          thumb.type = 'button';
+          thumb.className = `snap-start shrink-0 w-28 aspect-[4/3] rounded-lg overflow-hidden border transition-colors ${
+            idx === activeIndex ? 'border-accent ring-2 ring-accent/40' : 'border-line opacity-70 hover:opacity-100'
+          }`;
+          thumb.innerHTML = frame.src
+            ? `<img src="${frame.src}" alt="Frame ${idx + 1}" class="w-full h-full object-cover" onerror="this.outerHTML='<span class=\\'w-full h-full flex items-center justify-center font-mono text-[10px] text-muted bg-surface\\'>#${idx + 1}</span>'" />`
+            : `<span class="w-full h-full flex items-center justify-center font-mono text-[10px] text-muted bg-surface">#${idx + 1}</span>`;
+          thumb.addEventListener('click', () => {
+            activeIndex = idx;
+            renderFilmstrip();
+            thumb.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+          });
+          trackEl.appendChild(thumb);
+        });
+      }
+
+      function stepFrame(delta) {
+        if (!activeFrames.length) return;
+        activeIndex = (activeIndex + delta + activeFrames.length) % activeFrames.length;
+        renderFilmstrip();
+        const activeThumb = trackEl.children[activeIndex];
+        if (activeThumb) activeThumb.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
 
       cards.forEach((card) => {
         card.addEventListener('click', () => {
           modalTitle.textContent = card.dataset.title || '';
           modalMeta.textContent = card.dataset.meta || '';
-          modalCaption.textContent = card.dataset.caption || '';
-          modalFrame.className = `aspect-[16/10] w-full bg-gradient-to-br ${card.dataset.grad || 'from-sky-950 via-slate-900 to-zinc-900'} flex items-center justify-center overflow-hidden`;
-          modalFrame.innerHTML = card.dataset.img
-            ? `<img src="${card.dataset.img}" alt="${card.dataset.title || ''}" class="w-full h-full object-cover" onerror="this.outerHTML='<span class=\\'font-mono text-sm text-ink/80 p-8\\'>Add ${card.dataset.img} to display full frame</span>'" />`
-            : '<span class="font-mono text-sm text-ink/80 p-8">Add image path to display full frame</span>';
+          activeGrad = card.dataset.grad || 'from-sky-950 via-slate-900 to-zinc-900';
+          try {
+            activeFrames = JSON.parse(card.dataset.frames || '[]');
+          } catch (_) {
+            activeFrames = [];
+          }
+          if (!activeFrames.length && card.dataset.img) {
+            activeFrames = [{ src: card.dataset.img, caption: card.dataset.caption || '' }];
+          }
+          activeIndex = 0;
+          renderFilmstrip();
           modal.classList.remove('hidden');
           modal.classList.add('flex');
         });
       });
 
-      function closeModal() {
+      if (prevBtn) prevBtn.addEventListener('click', () => stepFrame(-1));
+      if (nextBtn) nextBtn.addEventListener('click', () => stepFrame(1));
+
+      function closeFilmstripModal() {
         modal.classList.add('hidden');
         modal.classList.remove('flex');
       }
 
-      if (modalClose) modalClose.addEventListener('click', closeModal);
+      if (modalClose) modalClose.addEventListener('click', closeFilmstripModal);
       if (modal) {
         modal.addEventListener('click', (e) => {
-          if (e.target === modal) closeModal();
+          if (e.target === modal) closeFilmstripModal();
         });
       }
+
+      // Full-size poster modal
+      const posterModal = document.getElementById('poster-modal');
+      const posterCanvas = document.getElementById('poster-canvas');
+      const posterScroll = document.getElementById('poster-scroll-area');
+      const posterTitle = document.getElementById('poster-modal-title');
+      const posterMeta = document.getElementById('poster-modal-meta');
+      const posterCaption = document.getElementById('poster-modal-caption');
+      const posterRawLink = document.getElementById('poster-raw-link');
+      const posterZoomBtn = document.getElementById('poster-zoom-btn');
+      const posterClose = document.getElementById('poster-modal-close');
+
+      let posterZoomed = false;
+      let currentPosterSrc = '';
+      let currentPosterTitle = '';
+
+      function renderPosterImage() {
+        posterScroll.classList.toggle('items-center', !posterZoomed);
+        posterScroll.classList.toggle('justify-center', !posterZoomed);
+        posterCanvas.className = posterZoomed ? 'inline-block' : 'w-full h-full flex items-center justify-center';
+        const imgClass = posterZoomed ? 'max-w-none h-auto block' : 'max-h-full max-w-full object-contain block';
+        posterCanvas.innerHTML = `<img src="${currentPosterSrc}" alt="${currentPosterTitle}" class="${imgClass}" onerror="this.outerHTML='<span class=\\'font-mono text-sm text-muted p-8\\'>Missing ${currentPosterSrc}</span>'" />`;
+        posterZoomBtn.textContent = posterZoomed ? 'Fit Screen' : 'Zoom 1:1';
+      }
+
+      document.querySelectorAll('.poster-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          currentPosterSrc = card.dataset.posterSrc || '';
+          currentPosterTitle = card.dataset.posterTitle || 'Poster';
+          posterTitle.textContent = currentPosterTitle;
+          posterMeta.textContent = card.dataset.posterMeta || '';
+          posterCaption.textContent = card.dataset.posterCaption || '';
+          posterRawLink.href = currentPosterSrc || '#';
+          posterZoomed = false;
+          renderPosterImage();
+          posterModal.classList.remove('hidden');
+          posterModal.classList.add('flex');
+        });
+      });
+
+      if (posterZoomBtn) {
+        posterZoomBtn.addEventListener('click', () => {
+          posterZoomed = !posterZoomed;
+          renderPosterImage();
+        });
+      }
+
+      function closePosterModal() {
+        posterModal.classList.add('hidden');
+        posterModal.classList.remove('flex');
+        posterZoomed = false;
+      }
+
+      if (posterClose) posterClose.addEventListener('click', closePosterModal);
+      if (posterModal) {
+        posterModal.addEventListener('click', (e) => {
+          if (e.target === posterModal) closePosterModal();
+        });
+      }
+
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
-          closeModal();
+        if (posterModal && !posterModal.classList.contains('hidden')) {
+          if (e.key === 'Escape') closePosterModal();
+          return;
+        }
+        if (modal && !modal.classList.contains('hidden')) {
+          if (e.key === 'Escape') closeFilmstripModal();
+          if (e.key === 'ArrowLeft') stepFrame(-1);
+          if (e.key === 'ArrowRight') stepFrame(1);
         }
       });
 
+      // Copy email fallback
       const copyBtn = document.getElementById('copy-email-btn');
       if (copyBtn && navigator.clipboard) {
         copyBtn.addEventListener('click', async () => {
@@ -833,7 +1070,7 @@
             copyBtn.textContent = 'Copied!';
             setTimeout(() => { copyBtn.textContent = prev; }, 1800);
           } catch (_) {
-            // Clipboard unavailable; mailto link remains functional.
+            // mailto link remains available
           }
         });
       }
