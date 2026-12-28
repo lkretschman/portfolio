@@ -31,24 +31,199 @@
     };
   </script>
 
-  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <!-- Curated Google Fonts: Inter, Plus Jakarta Sans, Space Grotesk, Fraunces, JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Google model-viewer web component for 3D .glb/.gltf embeds -->
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
 
   <style>
+    :root {
+      --bg: #0f1419;
+      --surface: #161d24;
+      --surface-elevated: #1e2731;
+      --ink: #e8eef5;
+      --muted: #98a6b5;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.15);
+      --line: rgba(232, 238, 245, 0.13);
+      --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+    }
+
+    /* Per-section color theory & typography themes */
+    body[data-theme="home"] {
+      --bg: #0d131a;
+      --surface: #141c26;
+      --surface-elevated: #1b2634;
+      --ink: #eaf0f6;
+      --muted: #96a5b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.16);
+      --line: rgba(234, 240, 246, 0.13);
+      --font-display: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    body[data-theme="about"] {
+      --bg: #111514;
+      --surface: #18201e;
+      --surface-elevated: #212b28;
+      --ink: #edf2ef;
+      --muted: #9fb0a8;
+      --accent: #6ee7b7;
+      --accent-soft: rgba(110, 231, 183, 0.15);
+      --line: rgba(237, 242, 239, 0.13);
+      --font-display: 'Fraunces', Georgia, serif;
+    }
+
+    body[data-theme="cv"] {
+      --bg: #121318;
+      --surface: #191b22;
+      --surface-elevated: #22252f;
+      --ink: #eceef2;
+      --muted: #9fa4b2;
+      --accent: #93c5fd;
+      --accent-soft: rgba(147, 197, 253, 0.15);
+      --line: rgba(236, 238, 242, 0.13);
+      --font-display: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    body[data-theme="gis"] {
+      --bg: #0b171b;
+      --surface: #112228;
+      --surface-elevated: #182e36;
+      --ink: #e4f2f5;
+      --muted: #8fb2ba;
+      --accent: #2dd4bf;
+      --accent-soft: rgba(45, 212, 191, 0.16);
+      --line: rgba(228, 242, 245, 0.14);
+      --font-display: 'Space Grotesk', 'Inter', sans-serif;
+    }
+
+    body[data-theme="models"] {
+      --bg: #0a0d16;
+      --surface: #111726;
+      --surface-elevated: #182136;
+      --ink: #e6ecff;
+      --muted: #8fa0cc;
+      --accent: #60a5fa;
+      --accent-soft: rgba(96, 165, 250, 0.18);
+      --line: rgba(147, 197, 253, 0.2);
+      --font-display: 'Space Grotesk', 'JetBrains Mono', monospace;
+    }
+
+    body[data-theme="research"] {
+      /* Bubblegum pink CCA research theme */
+      --bg: #1c1018;
+      --surface: #281622;
+      --surface-elevated: #361e2e;
+      --ink: #fdf2f8;
+      --muted: #dfb2cb;
+      --accent: #f472b6;
+      --accent-soft: rgba(244, 114, 182, 0.2);
+      --line: rgba(249, 168, 212, 0.22);
+      --font-display: 'Fraunces', Georgia, serif;
+    }
+
+    body[data-theme="photography"] {
+      /* Vibrant gallery palette */
+      --bg: #12101a;
+      --surface: #1b1726;
+      --surface-elevated: #262035;
+      --ink: #f8fafc;
+      --muted: #b8b2cc;
+      --accent: #fb7185;
+      --accent-soft: rgba(251, 113, 133, 0.18);
+      --line: rgba(248, 250, 252, 0.15);
+      --font-display: 'Space Grotesk', 'Inter', sans-serif;
+    }
+
+    body[data-theme="darkroom"] {
+      /* Safelight red, black, and silver-white darkroom theme */
+      --bg: #070708;
+      --surface: #111011;
+      --surface-elevated: #1b1718;
+      --ink: #f5f5f5;
+      --muted: #a39b9d;
+      --accent: #ef4444;
+      --accent-soft: rgba(239, 68, 68, 0.2);
+      --line: rgba(239, 68, 68, 0.28);
+      --font-display: 'JetBrains Mono', monospace;
+    }
+
+    body[data-theme="posters"] {
+      --bg: #16111c;
+      --surface: #22192b;
+      --surface-elevated: #2f233b;
+      --ink: #f7f2fc;
+      --muted: #c2b3d1;
+      --accent: #e879f9;
+      --accent-soft: rgba(232, 121, 249, 0.18);
+      --line: rgba(232, 121, 249, 0.2);
+      --font-display: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    body[data-theme="contact"] {
+      --bg: #101214;
+      --surface: #171a1e;
+      --surface-elevated: #20242a;
+      --ink: #eef1f4;
+      --muted: #9ea6b0;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --line: rgba(238, 241, 244, 0.13);
+      --font-display: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
     body {
-      background-color: #121212;
-      color: #e8eaed;
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
       overflow-x: hidden;
+      transition: background-color 240ms ease, color 240ms ease;
+    }
+
+    .theme-display {
+      font-family: var(--font-display);
+    }
+
+    .theme-surface {
+      background-color: var(--surface);
+      border-color: var(--line);
+    }
+
+    .theme-elevated {
+      background-color: var(--surface-elevated);
+      border-color: var(--line);
+    }
+
+    .theme-accent-text {
+      color: var(--accent);
+    }
+
+    .theme-accent-btn {
+      background-color: var(--accent);
+      color: #090b0e;
+    }
+
+    .theme-accent-soft {
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--line);
+    }
+
+    .theme-border {
+      border-color: var(--line);
+    }
+
+    .theme-muted {
+      color: var(--muted);
     }
 
     .glass-nav {
-      background: rgba(18, 18, 18, 0.84);
+      background: color-mix(in srgb, var(--bg) 86%, transparent);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
     }
@@ -56,7 +231,7 @@
     model-viewer {
       width: 100%;
       height: 290px;
-      background-color: #14161a;
+      background-color: #0d121c;
       border-radius: 0.75rem;
       --poster-color: transparent;
     }
@@ -72,406 +247,334 @@
     }
   </style>
 </head>
-<body class="bg-canvas text-ink antialiased selection:bg-accent/30 selection:text-white">
+<body data-theme="home" class="antialiased selection:bg-sky-400/30 selection:text-white">
 
   <!-- Sticky Top Navigation Bar -->
-  <header class="sticky top-0 z-40 glass-nav border-b border-line no-print">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      <a href="#top" class="flex items-center gap-2.5 font-medium tracking-tight text-ink hover:text-accent transition-colors">
-        <span class="inline-block w-2 h-2 rounded-full bg-accent"></span>
-        <span>Luke Kretschman</span>
-      </a>
-
-      <!-- Desktop Navigation -->
-      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-5 text-sm text-muted">
-        <a href="#about" class="hover:text-ink transition-colors">About</a>
-        <a href="#cv" class="hover:text-ink transition-colors">CV</a>
-        <a href="#gis" class="hover:text-ink transition-colors">GIS Portfolio</a>
-        <a href="#models" class="hover:text-ink transition-colors">3D Models</a>
-        <a href="#photography" class="hover:text-ink transition-colors">Photography</a>
-        <a href="#posters" class="hover:text-ink transition-colors">Posters</a>
-        <a href="https://www.linkedin.com/in/luke-kretschman" target="_blank" rel="noopener noreferrer" class="hover:text-accent transition-colors">
-          LinkedIn ↗
-        </a>
-        <a href="#contact" class="px-3.5 py-1.5 rounded-lg bg-accentSoft text-accent border border-accent/30 hover:bg-accent/20 transition-colors">
-          Contact
-        </a>
-      </nav>
-
-      <!-- Mobile Menu Toggle -->
-      <button
-        id="mobile-menu-btn"
-        type="button"
-        aria-expanded="false"
-        aria-controls="mobile-menu"
-        aria-label="Toggle navigation menu"
-        class="md:hidden p-2.5 rounded-lg border border-line text-ink hover:border-accent/50 transition-colors"
-      >
-        <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
-        <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M6 18L18 6M6 6l12 12" />
-        </svg>
+  <header class="sticky top-0 z-40 glass-nav border-b theme-border no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <button type="button" data-route="home" class="flex items-center gap-2.5 font-medium tracking-tight hover:opacity-85 transition-opacity">
+        <span class="inline-block w-2.5 h-2.5 rounded-full" style="background-color: var(--accent);"></span>
+        <span class="theme-display">Luke Kretschman</span>
       </button>
-    </div>
 
-    <!-- Mobile Dropdown Menu -->
-    <div id="mobile-menu" class="md:hidden hidden border-t border-line bg-surface px-4 py-3 space-y-1">
-      <a href="#about" class="mobile-link block px-3 py-2.5 rounded-lg text-sm text-muted hover:text-ink hover:bg-surfaceElevated">About</a>
-      <a href="#cv" class="mobile-link block px-3 py-2.5 rounded-lg text-sm text-muted hover:text-ink hover:bg-surfaceElevated">CV</a>
-      <a href="#gis" class="mobile-link block px-3 py-2.5 rounded-lg text-sm text-muted hover:text-ink hover:bg-surfaceElevated">GIS Portfolio</a>
-      <a href="#models" class="mobile-link block px-3 py-2.5 rounded-lg text-sm text-muted hover:text-ink hover:bg-surfaceElevated">3D Models</a>
-      <a href="#photography" class="mobile-link block px-3 py-2.5 rounded-lg text-sm text-muted hover:text-ink hover:bg-surfaceElevated">Photography</a>
-      <a href="#posters" class="mobile-link block px-3 py-2.5 rounded-lg text-sm text-muted hover:text-ink hover:bg-surfaceElevated">Posters</a>
-      <a href="https://www.linkedin.com/in/luke-kretschman" target="_blank" rel="noopener noreferrer" class="mobile-link block px-3 py-2.5 rounded-lg text-sm text-muted hover:text-accent hover:bg-surfaceElevated">LinkedIn ↗</a>
-      <a href="#contact" class="mobile-link block px-3 py-2.5 rounded-lg text-sm text-accent hover:bg-accentSoft">Contact</a>
+      <!-- Top-Right Section Dropdown + Home -->
+      <div class="flex items-center gap-3">
+        <button
+          type="button"
+          data-route="home"
+          class="hidden sm:inline-flex items-center px-3 py-1.5 rounded-lg border theme-border theme-surface text-xs font-mono hover:opacity-90 transition-opacity"
+        >
+          Homepage
+        </button>
+
+        <label for="section-switcher" class="sr-only">Jump to section</label>
+        <select
+          id="section-switcher"
+          aria-label="Jump to section"
+          class="px-3.5 py-2 rounded-xl border theme-border theme-elevated text-xs sm:text-sm font-mono focus:outline-none cursor-pointer"
+          style="color: var(--ink);"
+        >
+          <option value="home">Menu: Homepage</option>
+          <option value="about">About Me</option>
+          <option value="cv">CV &amp; Certifications</option>
+          <option value="gis">GIS Portfolio</option>
+          <option value="models">3D Models (Tech)</option>
+          <option value="research">CCA Research (Pink)</option>
+          <option value="photography">Photography Series</option>
+          <option value="darkroom">Darkroom (R / B / W)</option>
+          <option value="posters">Posters</option>
+          <option value="contact">Contact</option>
+        </select>
+      </div>
     </div>
   </header>
 
   <main id="top">
-    <!-- 1. HERO SECTION -->
-    <section class="relative pt-14 pb-20 sm:pt-20 sm:pb-28 border-b border-line">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-        <div class="lg:col-span-6 space-y-6">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface border border-line text-xs font-mono text-accent">
-            <span>Skidmore College Senior</span>
-            <span class="text-muted">•</span>
-            <span>Biology (Ecology) &amp; Environmental Science</span>
+    <!-- ==================== HOMEPAGE HUB ==================== -->
+    <section id="view-home" class="page-view py-14 sm:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-6 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full theme-surface border theme-border text-xs font-mono theme-accent-text">
+              <span>Skidmore College Senior</span>
+              <span class="theme-muted">•</span>
+              <span>Biology (Ecology) &amp; Environmental Science</span>
+            </div>
+
+            <h1 class="theme-display text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.08]">
+              Luke Kretschman
+            </h1>
+
+            <p class="text-lg sm:text-xl theme-accent-text font-medium">
+              Marine Data Scientist, GIS Analyst, 3D Coral Photogrammetry &amp; Photographer
+            </p>
+
+            <p class="text-base theme-muted leading-relaxed max-w-2xl">
+              Select a section below or use the top-right menu to enter dedicated workspaces—each styled with its own color theory and typography.
+            </p>
+
+            <div class="flex flex-wrap gap-3 pt-1">
+              <button type="button" data-route="research" class="px-5 py-3 rounded-xl theme-accent-btn font-medium text-sm hover:opacity-90 transition-opacity">
+                CCA Research
+              </button>
+              <button type="button" data-route="photography" class="px-5 py-3 rounded-xl theme-surface border theme-border font-medium text-sm hover:opacity-90 transition-opacity">
+                Photography
+              </button>
+              <a href="https://www.linkedin.com/in/luke-kretschman" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl theme-surface border theme-border theme-muted hover:opacity-90 text-sm">
+                LinkedIn ↗
+              </a>
+            </div>
           </div>
 
-          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.08] text-ink">
-            Luke Kretschman
-          </h1>
-
-          <p class="text-lg sm:text-xl text-accent font-medium">
-            Marine Data Scientist, GIS Analyst, 3D Coral Photogrammetry &amp; Photographer
-          </p>
-
-          <p class="text-base text-muted leading-relaxed max-w-2xl">
-            Bridging quantitative reef ecology, spatial analysis, 3D photogrammetry, and visual storytelling across CCRED coral research, ArcGIS StoryMaps, and analog/digital photography.
-          </p>
-
-          <div class="flex flex-wrap gap-3 pt-2 no-print">
-            <a href="https://arcg.is/n1HiT2" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-accent text-canvas font-medium text-sm hover:opacity-90 transition-opacity">
-              GIS Portfolio ↗
-            </a>
-            <a href="https://academics.skidmore.edu/blogs/ccred-3dmodel-aquarium/" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-surface text-ink border border-line hover:border-accent/50 font-medium text-sm transition-colors">
-              CCRED Lab Archives ↗
-            </a>
-            <a href="https://www.linkedin.com/in/luke-kretschman" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-surface text-muted hover:text-ink border border-line font-medium text-sm transition-colors">
-              LinkedIn ↗
-            </a>
-            <a href="#cv" class="px-5 py-3 rounded-xl bg-surface text-muted hover:text-ink border border-line font-medium text-sm transition-colors">
-              CV
-            </a>
+          <div class="lg:col-span-6">
+            <div class="theme-surface border theme-border rounded-2xl p-3 shadow-2xl">
+              <div class="relative aspect-[3/2] w-full rounded-xl overflow-hidden border theme-border bg-[#141920]">
+                <img src="assets/hero.jpg" alt="Luke Kretschman reef fieldwork portrait" class="w-full h-full object-cover" />
+              </div>
+            </div>
           </div>
         </div>
 
-        <!-- Hero Portrait / Reef Frame -->
-        <div class="lg:col-span-6">
-          <div class="bg-surface border border-line rounded-2xl p-3 shadow-2xl">
-            <div class="relative aspect-[3/2] w-full rounded-xl overflow-hidden border border-line bg-[#141920]">
-              <img
-                src="assets/hero.jpg"
-                alt="Luke Kretschman reef fieldwork portrait"
-                class="w-full h-full object-cover"
-              />
-            </div>
-          </div>
+        <!-- Section Menu Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <button type="button" data-route="about" class="text-left theme-surface border theme-border rounded-2xl p-6 space-y-2 hover:border-emerald-300/60 transition-colors">
+            <span class="font-mono text-xs text-emerald-300">01 • EDITORIAL</span>
+            <h2 class="theme-display text-xl font-semibold">About Me</h2>
+            <p class="text-sm theme-muted">Ecology background, leadership pillars, and core toolkit.</p>
+          </button>
+
+          <button type="button" data-route="cv" class="text-left theme-surface border theme-border rounded-2xl p-6 space-y-2 hover:border-blue-300/60 transition-colors">
+            <span class="font-mono text-xs text-blue-300">02 • ARCHIVE</span>
+            <h2 class="theme-display text-xl font-semibold">CV &amp; Certifications</h2>
+            <p class="text-sm theme-muted">Experience (including SGA Photographer), education, and PDF.</p>
+          </button>
+
+          <button type="button" data-route="gis" class="text-left theme-surface border theme-border rounded-2xl p-6 space-y-2 hover:border-teal-300/60 transition-colors">
+            <span class="font-mono text-xs text-teal-300">03 • OCEAN &amp; SPATIAL</span>
+            <h2 class="theme-display text-xl font-semibold">GIS Portfolio</h2>
+            <p class="text-sm theme-muted">ArcGIS StoryMaps and spatial restoration projects.</p>
+          </button>
+
+          <button type="button" data-route="models" class="text-left theme-surface border theme-border rounded-2xl p-6 space-y-2 hover:border-sky-400/60 transition-colors">
+            <span class="font-mono text-xs text-sky-400">04 • TECH</span>
+            <h2 class="theme-display text-xl font-semibold">3D Models</h2>
+            <p class="text-sm theme-muted">Inline LiDAR coral viewer, CCRED archive, and Sketchfab.</p>
+          </button>
+
+          <button type="button" data-route="research" class="text-left theme-surface border theme-border rounded-2xl p-6 space-y-2 hover:border-pink-400/60 transition-colors">
+            <span class="font-mono text-xs text-pink-400">05 • CCA BUBBLEGUM</span>
+            <h2 class="theme-display text-xl font-semibold">CCA Research</h2>
+            <p class="text-sm theme-muted">Coral reef conservation, CCRED lab work, and field notes.</p>
+          </button>
+
+          <button type="button" data-route="photography" class="text-left theme-surface border theme-border rounded-2xl p-6 space-y-2 hover:border-rose-400/60 transition-colors">
+            <span class="font-mono text-xs text-rose-400">06 • COLOR SERIES</span>
+            <h2 class="theme-display text-xl font-semibold">Photography</h2>
+            <p class="text-sm theme-muted">Dreamscapes, Layers of Care, and Refracted Space filmstrips.</p>
+          </button>
+
+          <button type="button" data-route="darkroom" class="text-left theme-surface border theme-border rounded-2xl p-6 space-y-2 hover:border-red-500/70 transition-colors">
+            <span class="font-mono text-xs text-red-500">07 • SAFELIGHT</span>
+            <h2 class="theme-display text-xl font-semibold">Maine Media Darkroom</h2>
+            <p class="text-sm theme-muted">Red, black, and silver-white analog darkroom filmstrip.</p>
+          </button>
+
+          <button type="button" data-route="posters" class="text-left theme-surface border theme-border rounded-2xl p-6 space-y-2 hover:border-fuchsia-400/60 transition-colors">
+            <span class="font-mono text-xs text-fuchsia-400">08 • PUBLICATIONS</span>
+            <h2 class="theme-display text-xl font-semibold">Posters &amp; Contact</h2>
+            <p class="text-sm theme-muted">Zoomable PDF/PNG research posters and direct contact.</p>
+          </button>
         </div>
       </div>
     </section>
 
-    <!-- 2. ABOUT ME SECTION -->
-    <section id="about" class="py-20 border-b border-line">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        <div class="max-w-3xl space-y-3">
-          <p class="font-mono text-xs uppercase tracking-widest text-accent">01 / About Me</p>
-          <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight">Ecology, Spatial Data &amp; Craft</h2>
-          <p class="text-muted leading-relaxed">
-            Senior at <strong class="text-ink font-medium">Skidmore College</strong> majoring in Biology (Ecology) &amp; Environmental Science (<span class="font-mono text-xs text-accent">3.89 GPA</span>). My work combines reef conservation research, reproducible GIS pipelines, 3D photogrammetry, and analog/digital photography.
-          </p>
+    <!-- ==================== 01. ABOUT ==================== -->
+    <section id="view-about" class="page-view hidden py-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div class="flex flex-wrap items-end justify-between gap-4 border-b theme-border pb-6">
+          <div class="space-y-2">
+            <p class="font-mono text-xs uppercase tracking-widest theme-accent-text">01 / About Me</p>
+            <h2 class="theme-display text-3xl sm:text-4xl font-semibold">Ecology, Spatial Data &amp; Craft</h2>
+          </div>
+          <button type="button" data-route="home" class="px-4 py-2 rounded-xl theme-accent-soft border text-xs font-mono">← Homepage</button>
         </div>
+
+        <p class="theme-muted leading-relaxed max-w-3xl">
+          Senior at <strong class="font-medium" style="color: var(--ink);">Skidmore College</strong> majoring in Biology (Ecology) &amp; Environmental Science (<span class="font-mono text-xs theme-accent-text">3.89 GPA</span>). My work combines reef conservation research, reproducible GIS pipelines, 3D photogrammetry, and analog/digital photography.
+        </p>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-          <article class="bg-surface border border-line rounded-2xl p-6 space-y-2.5 flex flex-col justify-between">
-            <div class="space-y-2.5">
-              <p class="font-mono text-xs text-accent">RESEARCH</p>
-              <h3 class="text-lg font-medium">CCRED / Coast to Corals</h3>
-              <p class="text-sm text-muted leading-relaxed">
-                Photogrammetry, CoralNet benthic classification, VR reef modules, and the 3D coral skeleton archive.
-              </p>
-            </div>
-            <a href="https://academics.skidmore.edu/blogs/ccred-3dmodel-aquarium/" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-accent hover:underline pt-2">
-              CCRED Lab Archives ↗
-            </a>
+          <article class="theme-surface border theme-border rounded-2xl p-6 space-y-2.5">
+            <p class="font-mono text-xs theme-accent-text">RESEARCH</p>
+            <h3 class="theme-display text-lg font-medium">CCRED / Coast to Corals</h3>
+            <p class="text-sm theme-muted">Photogrammetry, CoralNet benthic classification, VR reef modules, and 3D coral archive.</p>
           </article>
-
-          <article class="bg-surface border border-line rounded-2xl p-6 space-y-2.5">
-            <p class="font-mono text-xs text-accent">DIGITAL SCHOLARSHIP</p>
-            <h3 class="text-lg font-medium">LEDS VR Leadership</h3>
-            <p class="text-sm text-muted leading-relaxed">
-              Leading immersive virtual reality, Bootlebox AI pilot workflows, and spatial media initiatives.
-            </p>
+          <article class="theme-surface border theme-border rounded-2xl p-6 space-y-2.5">
+            <p class="font-mono text-xs theme-accent-text">DIGITAL SCHOLARSHIP</p>
+            <h3 class="theme-display text-lg font-medium">LEDS VR Leadership</h3>
+            <p class="text-sm theme-muted">Leading immersive virtual reality, Bootlebox AI pilot workflows, and spatial media.</p>
           </article>
-
-          <article class="bg-surface border border-line rounded-2xl p-6 space-y-2.5">
-            <p class="font-mono text-xs text-accent">WATERSHED ACTION</p>
-            <h3 class="text-lg font-medium">Gunpowder Riverkeeper</h3>
-            <p class="text-sm text-muted leading-relaxed">
-              230+ field hours of water quality and E. coli monitoring, volunteer coordination, and watershed outreach.
-            </p>
+          <article class="theme-surface border theme-border rounded-2xl p-6 space-y-2.5">
+            <p class="font-mono text-xs theme-accent-text">WATERSHED ACTION</p>
+            <h3 class="theme-display text-lg font-medium">Gunpowder Riverkeeper</h3>
+            <p class="text-sm theme-muted">230+ field hours of water quality and E. coli monitoring and volunteer coordination.</p>
           </article>
-
-          <article class="bg-surface border border-line rounded-2xl p-6 space-y-2.5">
-            <p class="font-mono text-xs text-accent">ANALOG CRAFT</p>
-            <h3 class="text-lg font-medium">Maine Media Fellowship</h3>
-            <p class="text-sm text-muted leading-relaxed">
-              Darkroom fellowship training in silver-gelatin printing, tonal control, and documentary visual editing.
-            </p>
+          <article class="theme-surface border theme-border rounded-2xl p-6 space-y-2.5">
+            <p class="font-mono text-xs theme-accent-text">ANALOG CRAFT</p>
+            <h3 class="theme-display text-lg font-medium">Maine Media Fellowship</h3>
+            <p class="text-sm theme-muted">Darkroom fellowship training in silver-gelatin printing and documentary editing.</p>
           </article>
         </div>
 
-        <!-- Skill Strip -->
-        <div class="bg-surface border border-line rounded-2xl p-5">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <span class="font-mono text-xs uppercase tracking-wider text-muted">Core Toolkit</span>
-            <div class="flex flex-wrap gap-2">
-              <span class="px-3 py-1 rounded-full text-xs font-mono bg-surfaceElevated border border-line text-ink">ArcGIS Pro &amp; QGIS</span>
-              <span class="px-3 py-1 rounded-full text-xs font-mono bg-surfaceElevated border border-line text-ink">Agisoft Metashape</span>
-              <span class="px-3 py-1 rounded-full text-xs font-mono bg-surfaceElevated border border-line text-ink">CoralNet &amp; CPCe</span>
-              <span class="px-3 py-1 rounded-full text-xs font-mono bg-surfaceElevated border border-line text-ink">LiDAR &amp; Photogrammetry</span>
-              <span class="px-3 py-1 rounded-full text-xs font-mono bg-surfaceElevated border border-line text-ink">JMP &amp; Excel</span>
-              <span class="px-3 py-1 rounded-full text-xs font-mono bg-surfaceElevated border border-line text-ink">LEDS VR / XR</span>
-              <span class="px-3 py-1 rounded-full text-xs font-mono bg-surfaceElevated border border-line text-ink">Darkroom &amp; UW Photo</span>
-            </div>
-          </div>
+        <div class="theme-surface border theme-border rounded-2xl p-5 flex flex-wrap gap-2">
+          <span class="px-3 py-1 rounded-full text-xs font-mono theme-elevated border theme-border">ArcGIS Pro &amp; QGIS</span>
+          <span class="px-3 py-1 rounded-full text-xs font-mono theme-elevated border theme-border">Agisoft Metashape</span>
+          <span class="px-3 py-1 rounded-full text-xs font-mono theme-elevated border theme-border">CoralNet &amp; CPCe</span>
+          <span class="px-3 py-1 rounded-full text-xs font-mono theme-elevated border theme-border">LiDAR &amp; Photogrammetry</span>
+          <span class="px-3 py-1 rounded-full text-xs font-mono theme-elevated border theme-border">JMP &amp; Excel</span>
+          <span class="px-3 py-1 rounded-full text-xs font-mono theme-elevated border theme-border">LEDS VR / XR</span>
+          <span class="px-3 py-1 rounded-full text-xs font-mono theme-elevated border theme-border">Darkroom &amp; UW Photo</span>
         </div>
       </div>
     </section>
 
-    <!-- 3. CV SECTION -->
-    <section id="cv" class="py-20 border-b border-line">
+    <!-- ==================== 02. CV ==================== -->
+    <section id="view-cv" class="page-view hidden py-16">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div class="flex flex-wrap items-end justify-between gap-4 border-b theme-border pb-6">
           <div class="space-y-2">
-            <p class="font-mono text-xs uppercase tracking-widest text-accent">02 / CV</p>
-            <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight">Curriculum Vitae</h2>
+            <p class="font-mono text-xs uppercase tracking-widest theme-accent-text">02 / Curriculum Vitae</p>
+            <h2 class="theme-display text-3xl sm:text-4xl font-semibold">Experience &amp; Certifications</h2>
           </div>
-          <a
-            id="cv-pdf"
-            href="assets/cv.pdf"
-            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-accentSoft text-accent border border-accent/40 hover:bg-accent/20 text-sm font-medium transition-colors no-print"
-          >
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-            </svg>
-            <span>Download CV PDF</span>
-          </a>
+          <div class="flex gap-3">
+            <a href="assets/cv.pdf" class="px-4 py-2 rounded-xl theme-accent-btn text-xs font-mono font-medium">Download CV PDF</a>
+            <button type="button" data-route="home" class="px-4 py-2 rounded-xl theme-accent-soft border text-xs font-mono">← Homepage</button>
+          </div>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div class="lg:col-span-7 space-y-6">
-            <div class="bg-surface border border-line rounded-2xl p-6 space-y-5">
-              <h3 class="text-sm font-mono uppercase tracking-wider text-accent">Experience</h3>
-              <div class="space-y-4">
-                <div class="border-l-2 border-accent/50 pl-4">
-                  <div class="flex flex-wrap justify-between gap-1">
-                    <h4 class="font-medium text-ink">Researcher &amp; Marine Educational Developer — CCRED Lab</h4>
-                    <span class="font-mono text-xs text-muted">Spring 2025 – Present</span>
-                  </div>
-                  <p class="text-sm text-muted mt-1">3D photogrammetry, CoralNet benthic classification, Meta Quest 3 reef modules, and CCRED Lab Archives maintenance.</p>
+            <div class="theme-surface border theme-border rounded-2xl p-6 space-y-4">
+              <h3 class="text-sm font-mono uppercase tracking-wider theme-accent-text">Experience</h3>
+              <div class="space-y-4 text-sm">
+                <div class="border-l-2 pl-4 theme-border">
+                  <div class="flex justify-between gap-2"><h4 class="font-medium">Researcher &amp; Marine Educational Developer — CCRED Lab</h4><span class="font-mono text-xs theme-muted">Spring 2025 – Present</span></div>
+                  <p class="theme-muted mt-1">3D photogrammetry, CoralNet benthic classification, Meta Quest 3 reef modules, and archive maintenance.</p>
                 </div>
-
-                <div class="border-l-2 border-line pl-4">
-                  <div class="flex flex-wrap justify-between gap-1">
-                    <h4 class="font-medium text-ink">Mixed Reality Consultant &amp; Project Lead — LEDS Lab</h4>
-                    <span class="font-mono text-xs text-muted">Jan 2026 – Present</span>
-                  </div>
-                  <p class="text-sm text-muted mt-1">Bootlebox AI pilot workflows, API integrations, and headset deployments (Meta Quest 3, VIVE Focus Vision, VIVE XR Elite).</p>
+                <div class="border-l-2 pl-4 theme-border">
+                  <div class="flex justify-between gap-2"><h4 class="font-medium">Mixed Reality Consultant &amp; Project Lead — LEDS Lab</h4><span class="font-mono text-xs theme-muted">Jan 2026 – Present</span></div>
+                  <p class="theme-muted mt-1">Bootlebox AI pilot workflows, API integrations, and XR headset deployments.</p>
                 </div>
-
-                <div class="border-l-2 border-line pl-4">
-                  <div class="flex flex-wrap justify-between gap-1">
-                    <h4 class="font-medium text-ink">Summer Environmental Monitoring Intern — Gunpowder RIVERKEEPER</h4>
-                    <span class="font-mono text-xs text-muted">Jul 2026 – Aug 2026</span>
-                  </div>
-                  <p class="text-sm text-muted mt-1">230+ field hours across &gt;12 sites, volunteer coordination, and co-authored 2026 watershed poster.</p>
+                <div class="border-l-2 pl-4 theme-border">
+                  <div class="flex justify-between gap-2"><h4 class="font-medium">Summer Environmental Monitoring Intern — Gunpowder RIVERKEEPER</h4><span class="font-mono text-xs theme-muted">Jul 2026 – Aug 2026</span></div>
+                  <p class="theme-muted mt-1">230+ field hours across &gt;12 sites, volunteer coordination, and watershed poster.</p>
                 </div>
-
-                <div class="border-l-2 border-line pl-4">
-                  <div class="flex flex-wrap justify-between gap-1">
-                    <h4 class="font-medium text-ink">SGA Photographer — Student Government Association, Skidmore College</h4>
-                    <span class="font-mono text-xs text-muted">Oct 2026 – Present</span>
-                  </div>
-                  <p class="text-sm text-muted mt-1">Event, club, and campus documentary photography with Lightroom and Photoshop editing.</p>
+                <div class="border-l-2 pl-4 theme-border">
+                  <div class="flex justify-between gap-2"><h4 class="font-medium">SGA Photographer — Skidmore College</h4><span class="font-mono text-xs theme-muted">Oct 2026 – Present</span></div>
+                  <p class="theme-muted mt-1">Event, club, and campus documentary photography with Lightroom and Photoshop.</p>
                 </div>
               </div>
             </div>
 
-            <div class="bg-surface border border-line rounded-2xl p-6 space-y-3">
-              <h3 class="text-sm font-mono uppercase tracking-wider text-accent">Education</h3>
-              <div class="flex flex-wrap justify-between gap-2">
-                <div>
-                  <h4 class="font-medium text-ink">Skidmore College — Saratoga Springs, NY</h4>
-                  <p class="text-sm text-muted">B.A. in Biology (Ecology) &amp; Environmental Science • May 2027</p>
-                </div>
-                <span class="font-mono text-sm text-accent">3.89 GPA</span>
+            <div class="theme-surface border theme-border rounded-2xl p-6 flex justify-between items-center">
+              <div>
+                <h3 class="font-medium">Skidmore College — Saratoga Springs, NY</h3>
+                <p class="text-sm theme-muted">B.A. in Biology (Ecology) &amp; Environmental Science • May 2027</p>
               </div>
+              <span class="font-mono text-sm theme-accent-text">3.89 GPA</span>
             </div>
           </div>
 
-          <div class="lg:col-span-5 space-y-6">
-            <div class="bg-surface border border-line rounded-2xl p-6 space-y-4">
-              <h3 class="text-sm font-mono uppercase tracking-wider text-accent">Certifications &amp; Links</h3>
-              <ul class="space-y-2.5 text-sm">
-                <li class="p-3 rounded-xl bg-surfaceElevated border border-line">
-                  <span class="font-medium text-ink block">Anthropic — AI Fluency: Framework &amp; Foundations</span>
-                  <span class="text-xs text-muted">Structured AI collaboration &amp; API workflows</span>
-                </li>
-                <li class="p-3 rounded-xl bg-surfaceElevated border border-line">
-                  <span class="font-medium text-ink block">RRN Coral Reef Management</span>
-                  <span class="text-xs text-muted">Resilience-based reef management &amp; conservation</span>
-                </li>
-                <li class="p-3 rounded-xl bg-surfaceElevated border border-line">
-                  <span class="font-medium text-ink block">NAUI Basic Open Water Scuba</span>
-                  <span class="text-xs text-muted">20+ logged dives (scientific, night, wreck)</span>
-                </li>
-              </ul>
-
-              <div class="space-y-2.5 text-sm pt-1">
-                <a href="https://www.linkedin.com/in/luke-kretschman" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3 rounded-xl bg-surfaceElevated border border-line hover:border-accent/50">
-                  <span class="font-medium text-ink">LinkedIn Profile</span>
-                  <span class="font-mono text-xs text-accent">↗</span>
-                </a>
-                <a href="https://arcg.is/n1HiT2" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3 rounded-xl bg-surfaceElevated border border-line hover:border-accent/50">
-                  <span class="font-medium text-ink">ArcGIS StoryMap Portfolio</span>
-                  <span class="font-mono text-xs text-accent">↗</span>
-                </a>
-                <a href="https://academics.skidmore.edu/blogs/ccred-3dmodel-aquarium/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3 rounded-xl bg-surfaceElevated border border-line hover:border-accent/50">
-                  <span class="font-medium text-ink">CCRED Lab Archives</span>
-                  <span class="font-mono text-xs text-accent">↗</span>
-                </a>
-              </div>
+          <div class="lg:col-span-5 theme-surface border theme-border rounded-2xl p-6 space-y-4">
+            <h3 class="text-sm font-mono uppercase tracking-wider theme-accent-text">Certifications &amp; Links</h3>
+            <ul class="space-y-2.5 text-sm">
+              <li class="p-3 rounded-xl theme-elevated border theme-border"><strong class="block">Anthropic — AI Fluency: Framework &amp; Foundations</strong><span class="text-xs theme-muted">Structured AI collaboration &amp; API workflows</span></li>
+              <li class="p-3 rounded-xl theme-elevated border theme-border"><strong class="block">RRN Coral Reef Management</strong><span class="text-xs theme-muted">Resilience-based reef management</span></li>
+              <li class="p-3 rounded-xl theme-elevated border theme-border"><strong class="block">NAUI Basic Open Water Scuba</strong><span class="text-xs theme-muted">20+ logged dives</span></li>
+            </ul>
+            <div class="space-y-2 text-sm pt-2">
+              <a href="https://www.linkedin.com/in/luke-kretschman" target="_blank" rel="noopener noreferrer" class="flex justify-between p-3 rounded-xl theme-elevated border theme-border"><span>LinkedIn Profile</span><span class="font-mono text-xs theme-accent-text">↗</span></a>
+              <a href="https://arcg.is/n1HiT2" target="_blank" rel="noopener noreferrer" class="flex justify-between p-3 rounded-xl theme-elevated border theme-border"><span>ArcGIS StoryMap Portfolio</span><span class="font-mono text-xs theme-accent-text">↗</span></a>
+              <a href="https://academics.skidmore.edu/blogs/ccred-3dmodel-aquarium/" target="_blank" rel="noopener noreferrer" class="flex justify-between p-3 rounded-xl theme-elevated border theme-border"><span>CCRED Lab Archives</span><span class="font-mono text-xs theme-accent-text">↗</span></a>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 4. GIS PORTFOLIO SECTION -->
-    <section id="gis" class="py-20 border-b border-line">
+    <!-- ==================== 03. GIS PORTFOLIO ==================== -->
+    <section id="view-gis" class="page-view hidden py-16">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="flex flex-wrap items-end justify-between gap-4 border-b theme-border pb-6">
           <div class="space-y-2">
-            <p class="font-mono text-xs uppercase tracking-widest text-accent">03 / GIS Portfolio</p>
-            <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight">Spatial Analysis &amp; Mapping</h2>
+            <p class="font-mono text-xs uppercase tracking-widest theme-accent-text">03 / GIS Portfolio</p>
+            <h2 class="theme-display text-3xl sm:text-4xl font-semibold">Spatial Analysis &amp; Mapping</h2>
           </div>
-
-          <a href="https://arcg.is/n1HiT2" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-accent text-canvas font-medium text-sm hover:opacity-90 no-print">
-            <span>Open Main GIS Portfolio</span>
-            <span>↗</span>
-          </a>
+          <div class="flex gap-3">
+            <a href="https://arcg.is/n1HiT2" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl theme-accent-btn text-xs font-mono font-medium">Main GIS Portfolio ↗</a>
+            <button type="button" data-route="home" class="px-4 py-2 rounded-xl theme-accent-soft border text-xs font-mono">← Homepage</button>
+          </div>
         </div>
 
-        <div id="gis-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <article class="gis-card bg-surface border border-line rounded-2xl p-6 flex flex-col justify-between gap-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <article class="theme-surface border theme-border rounded-2xl p-6 flex flex-col justify-between gap-4">
             <div class="space-y-2">
-              <span class="font-mono text-xs text-accent">ARCGIS STORYMAP</span>
-              <h3 class="text-xl font-medium">A Proposed Buffalo Commons Across the U.S Great Plains</h3>
-              <p class="text-sm text-muted leading-relaxed">
-                Multi-criteria land suitability modeling and narrative cartography examining ecological restoration across the Great Plains.
-              </p>
+              <span class="font-mono text-xs theme-accent-text">ARCGIS STORYMAP</span>
+              <h3 class="theme-display text-xl font-medium">A Proposed Buffalo Commons Across the U.S Great Plains</h3>
+              <p class="text-sm theme-muted">Multi-criteria land suitability modeling and narrative cartography examining ecological restoration.</p>
             </div>
-            <a href="https://storymaps.arcgis.com/stories/023e7d1a863a482193b2d046954d04ef" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-accent hover:underline border-t border-line pt-3">
-              Open StoryMap ↗
-            </a>
+            <a href="https://storymaps.arcgis.com/stories/023e7d1a863a482193b2d046954d04ef" target="_blank" rel="noopener noreferrer" class="text-xs font-mono theme-accent-text hover:underline border-t theme-border pt-3">Open StoryMap ↗</a>
           </article>
 
-          <article class="gis-card bg-surface border border-line rounded-2xl p-6 flex flex-col justify-between gap-4">
+          <article class="theme-surface border theme-border rounded-2xl p-6 flex flex-col justify-between gap-4">
             <div class="space-y-2">
-              <span class="font-mono text-xs text-accent">COLLABORATIVE STORYMAP</span>
-              <h3 class="text-xl font-medium">A Feeling of With - Human Nature</h3>
-              <p class="text-sm text-muted leading-relaxed">
-                Collaborative spatial storytelling exploring human–nature relationships, landscape perception, and ecological stewardship.
-              </p>
+              <span class="font-mono text-xs theme-accent-text">COLLABORATIVE STORYMAP</span>
+              <h3 class="theme-display text-xl font-medium">A Feeling of With - Human Nature</h3>
+              <p class="text-sm theme-muted">Collaborative spatial storytelling exploring human–nature relationships and stewardship.</p>
             </div>
-            <a href="https://storymaps.arcgis.com/stories/8d45c855b6c441a7a4e9054ff73143d1" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-accent hover:underline border-t border-line pt-3">
-              Open StoryMap ↗
-            </a>
+            <a href="https://storymaps.arcgis.com/stories/8d45c855b6c441a7a4e9054ff73143d1" target="_blank" rel="noopener noreferrer" class="text-xs font-mono theme-accent-text hover:underline border-t theme-border pt-3">Open StoryMap ↗</a>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 5. 3D MODELS SECTION -->
-    <section id="models" class="py-20 border-b border-line">
+    <!-- ==================== 04. 3D MODELS (TECH) ==================== -->
+    <section id="view-models" class="page-view hidden py-16">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div class="flex flex-wrap items-end justify-between gap-4 border-b theme-border pb-6">
           <div class="space-y-2">
-            <p class="font-mono text-xs uppercase tracking-widest text-accent">04 / 3D Models</p>
-            <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight">Photogrammetry &amp; LiDAR Models</h2>
-            <p class="text-sm text-muted max-w-2xl">
-              Explore the inline LiDAR coral model below, browse additional lab specimens on the CCRED 3D Model Archive, or open Sketchfab for the Bermuda coral reef model.
-            </p>
+            <p class="font-mono text-xs uppercase tracking-widest theme-accent-text">04 / 3D Models • Telemetry</p>
+            <h2 class="theme-display text-3xl sm:text-4xl font-semibold">Photogrammetry &amp; LiDAR</h2>
           </div>
-          <div class="flex flex-wrap gap-4 text-sm font-mono shrink-0">
-            <a href="https://academics.skidmore.edu/blogs/ccred-3dmodel-aquarium/auto-draft/" target="_blank" rel="noopener noreferrer" class="text-accent hover:underline">
-              CCRED 3D Model Archive ↗
-            </a>
-            <a href="https://sketchfab.com/lkretschman/models" target="_blank" rel="noopener noreferrer" class="text-muted hover:text-accent">
-              Sketchfab Models ↗
-            </a>
-          </div>
+          <button type="button" data-route="home" class="px-4 py-2 rounded-xl theme-accent-soft border text-xs font-mono">← Homepage</button>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <!-- Inline <model-viewer> for Coral LiDAR -->
-          <article class="bg-surface border border-line rounded-2xl p-6 space-y-4 flex flex-col justify-between">
+          <article class="theme-surface border theme-border rounded-2xl p-6 space-y-4 flex flex-col justify-between">
             <div class="space-y-4">
-              <div class="flex items-center justify-between">
-                <span class="font-mono text-xs text-accent">LIDAR SCAN</span>
-              </div>
-              <model-viewer
-                id="coral-species-model-viewer"
-                src="assets/coral-species-lidar.glb"
-                alt="3D LiDAR coral species model"
-                camera-controls
-                auto-rotate
-                shadow-intensity="1"
-              >
-                <div slot="poster" class="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-[#14161a] rounded-xl border border-line">
-                  <p class="font-medium text-ink text-sm">Coral Species Model (LiDAR)</p>
+              <span class="font-mono text-xs theme-accent-text">LIDAR SCAN</span>
+              <model-viewer id="coral-species-model-viewer" src="assets/coral-species-lidar.glb" alt="3D LiDAR coral species model" camera-controls auto-rotate shadow-intensity="1">
+                <div slot="poster" class="w-full h-full flex items-center justify-center p-6 text-center bg-[#0d121c] rounded-xl border theme-border">
+                  <p class="font-mono text-sm">Coral Species Model (LiDAR)</p>
                 </div>
               </model-viewer>
-              <div>
-                <h3 class="text-lg font-medium">Coral Species Model (LiDAR)</h3>
-                <p class="text-sm text-muted mt-1">
-                  Interactive 3D LiDAR-captured coral specimen with orbit and zoom controls.
-                </p>
-              </div>
+              <p class="text-sm theme-muted">Interactive 3D LiDAR-captured coral specimen with orbit and zoom controls.</p>
             </div>
-            <a href="https://academics.skidmore.edu/blogs/ccred-3dmodel-aquarium/auto-draft/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-between px-4 py-2.5 rounded-xl bg-surfaceElevated border border-line hover:border-accent/50 text-sm font-medium text-ink">
+            <a href="https://academics.skidmore.edu/blogs/ccred-3dmodel-aquarium/auto-draft/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-4 py-2.5 rounded-xl theme-elevated border text-sm font-mono">
               <span>Browse More Coral Models on CCRED</span>
-              <span class="text-accent">↗</span>
+              <span class="theme-accent-text">↗</span>
             </a>
           </article>
 
-          <!-- Sketchfab Reference for Bermuda Coral Reef Model -->
-          <article class="bg-surface border border-line rounded-2xl p-6 flex flex-col justify-between gap-5">
-            <div class="space-y-4">
-              <div class="flex items-center justify-between">
-                <span class="font-mono text-xs text-accent">SKETCHFAB ARCHIVE</span>
-              </div>
-              <div class="rounded-xl bg-[#14161a] border border-line p-6 space-y-3">
-                <p class="font-medium text-ink text-lg">Bermuda Coral Reef Model</p>
-                <p class="text-sm text-muted leading-relaxed">
-                  Photogrammetric Bermuda reef reconstruction (Agisoft Metashape) is hosted externally on my Sketchfab account alongside additional scans.
-                </p>
+          <article class="theme-surface border theme-border rounded-2xl p-6 flex flex-col justify-between gap-5">
+            <div class="space-y-3">
+              <span class="font-mono text-xs theme-accent-text">SKETCHFAB ARCHIVE</span>
+              <div class="rounded-xl bg-[#0d121c] border theme-border p-6 space-y-2">
+                <h3 class="theme-display text-lg font-medium">Bermuda Coral Reef Model</h3>
+                <p class="text-sm theme-muted">Photogrammetric Bermuda reef reconstruction (Agisoft Metashape) hosted externally on Sketchfab.</p>
               </div>
             </div>
-            <a href="https://sketchfab.com/lkretschman/models" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-between px-4 py-2.5 rounded-xl bg-accentSoft text-accent border border-accent/30 hover:bg-accent/20 text-sm font-medium">
+            <a href="https://sketchfab.com/lkretschman/models" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-4 py-2.5 rounded-xl theme-accent-soft border text-sm font-mono">
               <span>Open Sketchfab Models (Bermuda Reef)</span>
               <span>↗</span>
             </a>
@@ -480,34 +583,58 @@
       </div>
     </section>
 
-    <!-- 6. PHOTOGRAPHY PORTFOLIO SECTION (FILMSTRIP VIEWER) -->
-    <section id="photography" class="py-20 border-b border-line">
+    <!-- ==================== 05. CCA RESEARCH (BUBBLEGUM PINK) ==================== -->
+    <section id="view-research" class="page-view hidden py-16">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="flex flex-wrap items-end justify-between gap-4 border-b theme-border pb-6">
           <div class="space-y-2">
-            <p class="font-mono text-xs uppercase tracking-widest text-accent">05 / Photography</p>
-            <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight">Series Archive</h2>
-            <p class="text-sm text-muted">
-              Click any series card to open a horizontal filmstrip viewer with keyboard and thumbnail navigation.
-            </p>
+            <p class="font-mono text-xs uppercase tracking-widest theme-accent-text">05 / CCA Research</p>
+            <h2 class="theme-display text-3xl sm:text-4xl font-semibold">Crustose Coralline Algae &amp; Reef Ecology</h2>
           </div>
+          <button type="button" data-route="home" class="px-4 py-2 rounded-xl theme-accent-soft border text-xs font-mono">← Homepage</button>
+        </div>
 
-          <div id="photo-filters" class="flex flex-wrap gap-2 no-print" role="group" aria-label="Filter photography series">
-            <button data-photo-filter="all" class="photo-filter-btn px-3.5 py-2 rounded-xl text-xs font-mono bg-accent text-canvas font-medium">All</button>
-            <button data-photo-filter="dreamscapes" class="photo-filter-btn px-3.5 py-2 rounded-xl text-xs font-mono bg-surface text-muted border border-line hover:text-ink">Dreamscapes</button>
-            <button data-photo-filter="layers-of-care" class="photo-filter-btn px-3.5 py-2 rounded-xl text-xs font-mono bg-surface text-muted border border-line hover:text-ink">Layers of Care</button>
-            <button data-photo-filter="refracted-space" class="photo-filter-btn px-3.5 py-2 rounded-xl text-xs font-mono bg-surface text-muted border border-line hover:text-ink">Refracted Space</button>
-            <button data-photo-filter="maine-media-darkroom" class="photo-filter-btn px-3.5 py-2 rounded-xl text-xs font-mono bg-surface text-muted border border-line hover:text-ink">Maine Media Darkroom</button>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <article class="theme-surface border theme-border rounded-2xl p-6 space-y-2">
+            <span class="font-mono text-xs theme-accent-text">CALCIFICATION</span>
+            <h3 class="theme-display text-xl font-medium">CCA Recruitment &amp; Grazing</h3>
+            <p class="text-sm theme-muted">Examining parrotfish bioerosion, turf algae competition, and settlement cues across Florida Keys &amp; Bermuda reefs.</p>
+          </article>
+          <article class="theme-surface border theme-border rounded-2xl p-6 space-y-2">
+            <span class="font-mono text-xs theme-accent-text">BENTHIC AI</span>
+            <h3 class="theme-display text-xl font-medium">CoralNet Classification</h3>
+            <p class="text-sm theme-muted">High-resolution quadrat annotation workflows pairing quantitative ecology with 3D photogrammetry.</p>
+          </article>
+          <article class="theme-surface border theme-border rounded-2xl p-6 space-y-2">
+            <span class="font-mono text-xs theme-accent-text">ARCHIVES</span>
+            <h3 class="theme-display text-xl font-medium">CCRED Lab Repository</h3>
+            <p class="text-sm theme-muted">Reference specimens, VR reef modules, and educational outreach.</p>
+            <a href="https://academics.skidmore.edu/blogs/ccred-3dmodel-aquarium/" target="_blank" rel="noopener noreferrer" class="inline-block text-xs font-mono theme-accent-text hover:underline pt-2">Visit CCRED Lab Archives ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 06. PHOTOGRAPHY (COLORFUL SERIES) ==================== -->
+    <section id="view-photography" class="page-view hidden py-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div class="flex flex-wrap items-end justify-between gap-4 border-b theme-border pb-6">
+          <div class="space-y-2">
+            <p class="font-mono text-xs uppercase tracking-widest theme-accent-text">06 / Photography</p>
+            <h2 class="theme-display text-3xl sm:text-4xl font-semibold">Color Series Filmstrips</h2>
+          </div>
+          <div class="flex gap-3">
+            <button type="button" data-route="darkroom" class="px-4 py-2 rounded-xl theme-elevated border theme-border text-xs font-mono">Darkroom (R/B/W) →</button>
+            <button type="button" data-route="home" class="px-4 py-2 rounded-xl theme-accent-soft border text-xs font-mono">← Homepage</button>
           </div>
         </div>
 
-        <div id="photo-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
           <button
             type="button"
-            data-category="dreamscapes"
             data-title="Dreamscapes"
             data-meta="Series 01"
-            data-grad="from-indigo-950 via-slate-900 to-zinc-900"
+            data-grad="from-fuchsia-950 via-rose-950 to-slate-950"
             data-frames='[
               {"src":"assets/dreamscapes-01.jpg","caption":"Dreamscapes 01"},
               {"src":"assets/dreamscapes-02.jpg","caption":"Dreamscapes 02"},
@@ -518,26 +645,22 @@
               {"src":"assets/dreamscapes-07.jpg","caption":"Dreamscapes 07"},
               {"src":"assets/dreamscapes-08.jpg","caption":"Dreamscapes 08"}
             ]'
-            class="photo-card group text-left bg-surface border border-line rounded-2xl overflow-hidden hover:border-accent/50 transition-colors"
+            class="filmstrip-card text-left theme-surface border theme-border rounded-2xl overflow-hidden hover:border-pink-400/70 transition-colors"
           >
-            <div class="aspect-[4/3] w-full bg-gradient-to-br from-indigo-950 via-slate-900 to-zinc-900 relative overflow-hidden">
-              <img src="assets/dreamscapes-01.jpg" alt="Dreamscapes photography series" class="w-full h-full object-cover" onerror="this.classList.add('hidden')" />
+            <div class="aspect-[4/3] w-full bg-gradient-to-br from-fuchsia-950 via-rose-950 to-slate-950 overflow-hidden">
+              <img src="assets/dreamscapes-01.jpg" alt="Dreamscapes" class="w-full h-full object-cover" onerror="this.classList.add('hidden')" />
             </div>
-            <div class="p-4 flex items-center justify-between">
-              <div>
-                <h3 class="font-medium text-sm text-ink">Dreamscapes</h3>
-                <p class="font-mono text-xs text-muted">Series 01 • 8 frames</p>
-              </div>
-              <span class="font-mono text-xs text-accent">View</span>
+            <div class="p-4 flex justify-between items-center">
+              <div><h3 class="theme-display font-medium">Dreamscapes</h3><p class="font-mono text-xs theme-muted">8 frames</p></div>
+              <span class="font-mono text-xs theme-accent-text">Filmstrip</span>
             </div>
           </button>
 
-         <button
+          <button
             type="button"
-            data-category="layers-of-care"
             data-title="Layers of Care"
             data-meta="Series 02"
-            data-grad="from-sky-950 via-slate-900 to-zinc-900"
+            data-grad="from-amber-950 via-orange-950 to-rose-950"
             data-frames='[
               {"src":"assets/layers-of-care-01.jpg","caption":"Layers of Care 01"},
               {"src":"assets/layers-of-care-02.jpg","caption":"Layers of Care 02"},
@@ -556,25 +679,22 @@
               {"src":"assets/layers-of-care-15.jpg","caption":"Layers of Care 15"},
               {"src":"assets/layers-of-care-16.jpeg","caption":"Layers of Care 16"}
             ]'
-            class="photo-card group text-left bg-surface border border-line rounded-2xl overflow-hidden hover:border-accent/50 transition-colors"
+            class="filmstrip-card text-left theme-surface border theme-border rounded-2xl overflow-hidden hover:border-amber-300/70 transition-colors"
           >
-            <div class="aspect-[4/3] w-full bg-gradient-to-br from-sky-950 via-slate-900 to-zinc-900 relative overflow-hidden">
-              <img src="assets/layers-of-care-01.jpg" alt="Layers of Care photography series" class="w-full h-full object-cover" onerror="this.classList.add('hidden')" />
+            <div class="aspect-[4/3] w-full bg-gradient-to-br from-amber-950 via-orange-950 to-rose-950 overflow-hidden">
+              <img src="assets/layers-of-care-01.jpg" alt="Layers of Care" class="w-full h-full object-cover" onerror="this.classList.add('hidden')" />
             </div>
-            <div class="p-4 flex items-center justify-between">
-              <div>
-                <h3 class="font-medium text-sm text-ink">Layers of Care</h3>
-                <p class="font-mono text-xs text-muted">Series 02 • 16 frames</p>
-              </div>
-              <span class="font-mono text-xs text-accent">View</span>
+            <div class="p-4 flex justify-between items-center">
+              <div><h3 class="theme-display font-medium">Layers of Care</h3><p class="font-mono text-xs theme-muted">16 frames</p></div>
+              <span class="font-mono text-xs theme-accent-text">Filmstrip</span>
             </div>
           </button>
+
           <button
             type="button"
-            data-category="refracted-space"
             data-title="Refracted Space"
             data-meta="Series 03"
-            data-grad="from-cyan-950 via-teal-950 to-slate-950"
+            data-grad="from-cyan-950 via-indigo-950 to-fuchsia-950"
             data-frames='[
               {"src":"assets/refracted-space-01.jpg","caption":"Refracted Space 01"},
               {"src":"assets/refracted-space-02.jpg","caption":"Refracted Space 02"},
@@ -595,338 +715,177 @@
               {"src":"assets/refracted-space-17.jpg","caption":"Refracted Space 17"},
               {"src":"assets/refracted-space-18.jpg","caption":"Refracted Space 18"}
             ]'
-            class="photo-card group text-left bg-surface border border-line rounded-2xl overflow-hidden hover:border-accent/50 transition-colors"
+            class="filmstrip-card text-left theme-surface border theme-border rounded-2xl overflow-hidden hover:border-cyan-300/70 transition-colors"
           >
-            <div class="aspect-[4/3] w-full bg-gradient-to-br from-cyan-950 via-teal-950 to-slate-950 relative overflow-hidden">
-              <img src="assets/refracted-space-01.jpg" alt="Refracted Space photography series" class="w-full h-full object-cover" onerror="this.classList.add('hidden')" />
+            <div class="aspect-[4/3] w-full bg-gradient-to-br from-cyan-950 via-indigo-950 to-fuchsia-950 overflow-hidden">
+              <img src="assets/refracted-space-01.jpg" alt="Refracted Space" class="w-full h-full object-cover" onerror="this.classList.add('hidden')" />
             </div>
-            <div class="p-4 flex items-center justify-between">
-              <div>
-                <h3 class="font-medium text-sm text-ink">Refracted Space</h3>
-                <p class="font-mono text-xs text-muted">Series 03 • 18 frames</p>
-              </div>
-              <span class="font-mono text-xs text-accent">View</span>
-            </div>
-          </button>
-
-          <button
-            type="button"
-            data-category="maine-media-darkroom"
-            data-title="Maine Media Darkroom"
-            data-meta="Series 04"
-            data-grad="from-zinc-800 via-neutral-900 to-black"
-            data-frames='[
-              {"src":"assets/darkroom-01.jpg","caption":"Maine Media Darkroom 01"},
-              {"src":"assets/darkroom-02.jpg","caption":"Maine Media Darkroom 02"},
-              {"src":"assets/darkroom-03.jpg","caption":"Maine Media Darkroom 03"}
-            ]'
-            class="photo-card group text-left bg-surface border border-line rounded-2xl overflow-hidden hover:border-accent/50 transition-colors"
-          >
-            <div class="aspect-[4/3] w-full bg-gradient-to-br from-zinc-800 via-neutral-900 to-black relative overflow-hidden">
-              <img src="assets/darkroom-01.jpg" alt="Maine Media Darkroom photography series" class="w-full h-full object-cover" onerror="this.classList.add('hidden')" />
-            </div>
-            <div class="p-4 flex items-center justify-between">
-              <div>
-                <h3 class="font-medium text-sm text-ink">Maine Media Darkroom</h3>
-                <p class="font-mono text-xs text-muted">Series 04</p>
-              </div>
-              <span class="font-mono text-xs text-accent">View</span>
+            <div class="p-4 flex justify-between items-center">
+              <div><h3 class="theme-display font-medium">Refracted Space</h3><p class="font-mono text-xs theme-muted">18 frames</p></div>
+              <span class="font-mono text-xs theme-accent-text">Filmstrip</span>
             </div>
           </button>
         </div>
       </div>
     </section>
 
-    <!-- 7. POSTERS SECTION (Equal-Sized Grid + PDF/Image Zoom Inspector) -->
-    <section id="posters" class="py-20 border-b border-line">
+    <!-- ==================== 07. MAINE MEDIA DARKROOM (RED / BLACK / WHITE) ==================== -->
+    <section id="view-darkroom" class="page-view hidden py-16">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-        <div class="space-y-2 max-w-2xl">
-          <p class="font-mono text-xs uppercase tracking-widest text-accent">06 / Posters</p>
-          <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight">Research &amp; Conference Posters</h2>
-          <p class="text-sm text-muted">
-            Click any poster to open the full-size inspector and zoom in to read fine text.
-          </p>
+        <div class="flex flex-wrap items-end justify-between gap-4 border-b theme-border pb-6">
+          <div class="space-y-2">
+            <p class="font-mono text-xs uppercase tracking-widest theme-accent-text">07 / Safelight Lab</p>
+            <h2 class="theme-display text-3xl sm:text-4xl font-semibold">Maine Media Darkroom</h2>
+          </div>
+          <button type="button" data-route="home" class="px-4 py-2 rounded-xl theme-accent-soft border text-xs font-mono">← Homepage</button>
+        </div>
+
+        <button
+          type="button"
+          data-title="Maine Media Darkroom"
+          data-meta="Silver Gelatin • Red / Black / White"
+          data-grad="from-red-950 via-zinc-950 to-black"
+          data-frames='[
+            {"src":"assets/darkroom-01.jpg","caption":"Darkroom Print 01"},
+            {"src":"assets/darkroom-02.jpg","caption":"Darkroom Print 02"},
+            {"src":"assets/darkroom-03.jpg","caption":"Darkroom Print 03"}
+          ]'
+          class="filmstrip-card w-full max-w-2xl text-left theme-surface border theme-border rounded-2xl overflow-hidden hover:border-red-500 transition-colors"
+        >
+          <div class="aspect-[16/10] w-full bg-gradient-to-br from-red-950 via-zinc-950 to-black overflow-hidden">
+            <img src="assets/darkroom-01.jpg" alt="Maine Media Darkroom" class="w-full h-full object-cover grayscale contrast-125" onerror="this.classList.add('hidden')" />
+          </div>
+          <div class="p-5 flex justify-between items-center">
+            <div><h3 class="theme-display text-lg font-medium">Open Darkroom Filmstrip</h3><p class="font-mono text-xs theme-muted">Analog prints</p></div>
+            <span class="font-mono text-xs theme-accent-text">Inspect →</span>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 08. POSTERS ==================== -->
+    <section id="view-posters" class="page-view hidden py-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div class="flex flex-wrap items-end justify-between gap-4 border-b theme-border pb-6">
+          <div class="space-y-2">
+            <p class="font-mono text-xs uppercase tracking-widest theme-accent-text">08 / Posters</p>
+            <h2 class="theme-display text-3xl sm:text-4xl font-semibold">Research &amp; Conference Posters</h2>
+          </div>
+          <button type="button" data-route="home" class="px-4 py-2 rounded-xl theme-accent-soft border text-xs font-mono">← Homepage</button>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <button
-            type="button"
-            data-poster-src="assets/poster-1-horizontal.pdf"
-            data-poster-type="pdf"
-            data-poster-title="Poster 01"
-            data-poster-meta="Conference Poster • PDF"
-            data-poster-caption=""
-            class="poster-card group text-left bg-surface border border-line rounded-2xl p-4 space-y-3 hover:border-accent/50 transition-colors"
-          >
-            <div class="aspect-[4/3] w-full rounded-xl overflow-hidden border border-line bg-[#14161a]">
-              <img src="assets/poster-1-thumb.jpg" alt="Poster 01 thumbnail" class="w-full h-full object-cover" />
-            </div>
-            <div class="text-xs font-mono text-muted flex justify-between">
-              <span>POSTER 01</span>
-              <span class="text-accent group-hover:underline">Inspect ↗</span>
-            </div>
+          <button type="button" data-poster-src="assets/poster-1-horizontal.pdf" data-poster-type="pdf" data-poster-title="Poster 01" data-poster-meta="Conference Poster • PDF" class="poster-card text-left theme-surface border theme-border rounded-2xl p-4 space-y-3 hover:border-fuchsia-400/70">
+            <div class="aspect-[4/3] w-full rounded-xl overflow-hidden border theme-border bg-[#120d17]"><img src="assets/poster-1-thumb.jpg" alt="Poster 01 thumbnail" class="w-full h-full object-cover" /></div>
+            <div class="text-xs font-mono flex justify-between"><span>POSTER 01</span><span class="theme-accent-text">Inspect ↗</span></div>
           </button>
 
-          <button
-            type="button"
-            data-poster-src="assets/poster-2-horizontal.pdf"
-            data-poster-type="pdf"
-            data-poster-title="Poster 02"
-            data-poster-meta="Conference Poster • PDF"
-            data-poster-caption=""
-            class="poster-card group text-left bg-surface border border-line rounded-2xl p-4 space-y-3 hover:border-accent/50 transition-colors"
-          >
-            <div class="aspect-[4/3] w-full rounded-xl overflow-hidden border border-line bg-[#14161a]">
-              <img src="assets/poster-2-thumb.jpg" alt="Poster 02 thumbnail" class="w-full h-full object-cover" />
-            </div>
-            <div class="text-xs font-mono text-muted flex justify-between">
-              <span>POSTER 02</span>
-              <span class="text-accent group-hover:underline">Inspect ↗</span>
-            </div>
+          <button type="button" data-poster-src="assets/poster-2-horizontal.pdf" data-poster-type="pdf" data-poster-title="Poster 02" data-poster-meta="Conference Poster • PDF" class="poster-card text-left theme-surface border theme-border rounded-2xl p-4 space-y-3 hover:border-fuchsia-400/70">
+            <div class="aspect-[4/3] w-full rounded-xl overflow-hidden border theme-border bg-[#120d17]"><img src="assets/poster-2-thumb.jpg" alt="Poster 02 thumbnail" class="w-full h-full object-cover" /></div>
+            <div class="text-xs font-mono flex justify-between"><span>POSTER 02</span><span class="theme-accent-text">Inspect ↗</span></div>
           </button>
 
-          <button
-            type="button"
-            data-poster-src="assets/poster-3-horizontal.png"
-            data-poster-type="image"
-            data-poster-title="Poster 03"
-            data-poster-meta="Conference Poster • PNG"
-            data-poster-caption=""
-            class="poster-card group text-left bg-surface border border-line rounded-2xl p-4 space-y-3 hover:border-accent/50 transition-colors"
-          >
-            <div class="aspect-[4/3] w-full rounded-xl overflow-hidden border border-line bg-[#14161a]">
-              <img src="assets/poster-3-horizontal.png" alt="Poster 03" class="w-full h-full object-cover" />
-            </div>
-            <div class="text-xs font-mono text-muted flex justify-between">
-              <span>POSTER 03</span>
-              <span class="text-accent group-hover:underline">Inspect ↗</span>
-            </div>
+          <button type="button" data-poster-src="assets/poster-3-horizontal.png" data-poster-type="image" data-poster-title="Poster 03" data-poster-meta="Conference Poster • PNG" class="poster-card text-left theme-surface border theme-border rounded-2xl p-4 space-y-3 hover:border-fuchsia-400/70">
+            <div class="aspect-[4/3] w-full rounded-xl overflow-hidden border theme-border bg-[#120d17]"><img src="assets/poster-3-horizontal.png" alt="Poster 03" class="w-full h-full object-cover" /></div>
+            <div class="text-xs font-mono flex justify-between"><span>POSTER 03</span><span class="theme-accent-text">Inspect ↗</span></div>
           </button>
 
-          <button
-            type="button"
-            data-poster-src="assets/poster-1-vertical.pdf"
-            data-poster-type="pdf"
-            data-poster-title="Poster 04"
-            data-poster-meta="Conference Poster • PDF"
-            data-poster-caption=""
-            class="poster-card group text-left bg-surface border border-line rounded-2xl p-4 space-y-3 hover:border-accent/50 transition-colors"
-          >
-            <div class="aspect-[4/3] w-full rounded-xl overflow-hidden border border-line bg-[#14161a]">
-              <img src="assets/poster-4-thumb.jpg" alt="Poster 04 thumbnail" class="w-full h-full object-cover" />
-            </div>
-            <div class="text-xs font-mono text-muted flex justify-between">
-              <span>POSTER 04</span>
-              <span class="text-accent group-hover:underline">Inspect ↗</span>
-            </div>
+          <button type="button" data-poster-src="assets/poster-1-vertical.pdf" data-poster-type="pdf" data-poster-title="Poster 04" data-poster-meta="Conference Poster • PDF" class="poster-card text-left theme-surface border theme-border rounded-2xl p-4 space-y-3 hover:border-fuchsia-400/70">
+            <div class="aspect-[4/3] w-full rounded-xl overflow-hidden border theme-border bg-[#120d17]"><img src="assets/poster-4-thumb.jpg" alt="Poster 04 thumbnail" class="w-full h-full object-cover" /></div>
+            <div class="text-xs font-mono flex justify-between"><span>POSTER 04</span><span class="theme-accent-text">Inspect ↗</span></div>
           </button>
         </div>
       </div>
     </section>
 
-    <!-- 8. CONTACT & FOOTER -->
-    <section id="contact" class="py-20">
+    <!-- ==================== 09. CONTACT ==================== -->
+    <section id="view-contact" class="page-view hidden py-16">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-        <div class="bg-surface border border-line rounded-2xl p-8 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-          <div class="space-y-2 max-w-2xl">
-            <p class="font-mono text-xs uppercase tracking-widest text-accent">07 / Contact</p>
-            <h2 class="text-3xl font-semibold tracking-tight">Collaborations, Fieldwork &amp; Inquiries</h2>
-            <p class="text-sm text-muted">
-              Connect via email (<span class="font-mono text-xs text-ink">lukekretschman@gmail.com</span>), LinkedIn, ArcGIS StoryMaps, or CCRED Lab Archives.
-            </p>
+        <div class="flex flex-wrap items-end justify-between gap-4 border-b theme-border pb-6">
+          <div class="space-y-2">
+            <p class="font-mono text-xs uppercase tracking-widest theme-accent-text">09 / Contact</p>
+            <h2 class="theme-display text-3xl sm:text-4xl font-semibold">Collaborations &amp; Inquiries</h2>
           </div>
-          <div class="flex flex-wrap items-center gap-3 font-mono text-xs">
-            <button id="copy-email-btn" type="button" class="px-4 py-3 rounded-xl bg-accent text-canvas font-medium hover:opacity-90">
-              Copy Email
-            </button>
-            <a href="https://www.linkedin.com/in/luke-kretschman" target="_blank" rel="noopener noreferrer" class="px-4 py-3 rounded-xl bg-surfaceElevated border border-line text-ink hover:border-accent/50">
-              LinkedIn ↗
-            </a>
-            <a href="https://arcg.is/n1HiT2" target="_blank" rel="noopener noreferrer" class="px-4 py-3 rounded-xl bg-surfaceElevated border border-line text-ink hover:border-accent/50">
-              GIS Portfolio ↗
-            </a>
-            <a href="https://academics.skidmore.edu/blogs/ccred-3dmodel-aquarium/" target="_blank" rel="noopener noreferrer" class="px-4 py-3 rounded-xl bg-surfaceElevated border border-line text-ink hover:border-accent/50">
-              CCRED Lab Archives ↗
-            </a>
-          </div>
+          <button type="button" data-route="home" class="px-4 py-2 rounded-xl theme-accent-soft border text-xs font-mono">← Homepage</button>
         </div>
 
-        <footer class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-muted pt-2">
-          <p>© <span id="year"></span> Luke Kretschman.</p>
-          <div class="flex flex-wrap gap-4 font-mono">
-            <a href="https://www.linkedin.com/in/luke-kretschman" target="_blank" rel="noopener noreferrer" class="hover:text-accent">LinkedIn</a>
-            <a href="https://arcg.is/n1HiT2" target="_blank" rel="noopener noreferrer" class="hover:text-accent">GIS Portfolio</a>
-            <a href="https://academics.skidmore.edu/blogs/ccred-3dmodel-aquarium/" target="_blank" rel="noopener noreferrer" class="hover:text-accent">CCRED Lab Archives</a>
+        <div class="theme-surface border theme-border rounded-2xl p-8 flex flex-wrap items-center justify-between gap-6">
+          <p class="text-sm theme-muted">Email: <span class="font-mono" style="color: var(--ink);">lukekretschman@gmail.com</span></p>
+          <div class="flex flex-wrap gap-3 font-mono text-xs">
+            <button id="copy-email-btn" type="button" class="px-4 py-3 rounded-xl theme-accent-btn font-medium">Copy Email</button>
+            <a href="https://www.linkedin.com/in/luke-kretschman" target="_blank" rel="noopener noreferrer" class="px-4 py-3 rounded-xl theme-elevated border">LinkedIn ↗</a>
+            <a href="https://arcg.is/n1HiT2" target="_blank" rel="noopener noreferrer" class="px-4 py-3 rounded-xl theme-elevated border">GIS Portfolio ↗</a>
+            <a href="https://academics.skidmore.edu/blogs/ccred-3dmodel-aquarium/" target="_blank" rel="noopener noreferrer" class="px-4 py-3 rounded-xl theme-elevated border">CCRED Lab Archives ↗</a>
           </div>
-        </footer>
+        </div>
       </div>
     </section>
   </main>
 
-  <!-- Photography Series Filmstrip Modal -->
-  <div
-    id="lightbox-modal"
-    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="lightbox-title"
-  >
-    <div class="bg-surface border border-line rounded-2xl max-w-4xl w-full overflow-hidden shadow-2xl">
-      <div class="relative aspect-[16/10] w-full bg-[#101216] overflow-hidden">
+  <footer class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-xs theme-muted flex justify-between border-t theme-border">
+    <p>© <span id="year"></span> Luke Kretschman.</p>
+    <button type="button" data-route="home" class="font-mono theme-accent-text hover:underline">Back to Menu</button>
+  </footer>
+
+  <!-- Filmstrip Modal -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4" role="dialog" aria-modal="true">
+    <div class="theme-surface border rounded-2xl max-w-4xl w-full overflow-hidden shadow-2xl">
+      <div class="relative aspect-[16/10] w-full bg-black overflow-hidden">
         <div id="lightbox-frame" class="w-full h-full flex items-center justify-center"></div>
-
-        <button
-          id="filmstrip-prev"
-          type="button"
-          aria-label="Previous frame in series"
-          class="absolute left-3 top-1/2 -translate-y-1/2 px-3 py-2 rounded-xl bg-canvas/85 border border-line text-ink hover:border-accent font-mono text-xs"
-        >
-          ← Prev
-        </button>
-        <button
-          id="filmstrip-next"
-          type="button"
-          aria-label="Next frame in series"
-          class="absolute right-3 top-1/2 -translate-y-1/2 px-3 py-2 rounded-xl bg-canvas/85 border border-line text-ink hover:border-accent font-mono text-xs"
-        >
-          Next →
-        </button>
+        <button id="filmstrip-prev" type="button" class="absolute left-3 top-1/2 -translate-y-1/2 px-3 py-2 rounded-xl theme-elevated border text-xs font-mono">← Prev</button>
+        <button id="filmstrip-next" type="button" class="absolute right-3 top-1/2 -translate-y-1/2 px-3 py-2 rounded-xl theme-elevated border text-xs font-mono">Next →</button>
       </div>
-
-      <div class="px-6 pt-5 pb-3 flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b border-line">
+      <div class="px-6 py-4 flex justify-between items-start gap-4 border-b theme-border">
         <div>
-          <div class="flex items-center gap-3">
-            <p id="lightbox-meta" class="font-mono text-xs text-accent"></p>
-            <span id="filmstrip-counter" class="font-mono text-xs text-muted"></span>
-          </div>
-          <h3 id="lightbox-title" class="text-lg font-medium text-ink mt-0.5"></h3>
-          <p id="lightbox-caption" class="text-sm text-muted mt-1"></p>
+          <div class="flex gap-3 font-mono text-xs"><span id="lightbox-meta" class="theme-accent-text"></span><span id="filmstrip-counter" class="theme-muted"></span></div>
+          <h3 id="lightbox-title" class="theme-display text-lg font-medium mt-0.5"></h3>
+          <p id="lightbox-caption" class="text-sm theme-muted mt-1"></p>
         </div>
-        <button
-          id="lightbox-close"
-          type="button"
-          class="px-4 py-2 rounded-xl bg-surfaceElevated border border-line text-sm text-ink hover:border-accent/50 self-start shrink-0"
-        >
-          Close
-        </button>
+        <button id="lightbox-close" type="button" class="px-4 py-2 rounded-xl theme-elevated border text-sm">Close</button>
       </div>
-
-      <div
-        id="filmstrip-track"
-        class="px-6 py-4 flex gap-3 overflow-x-auto snap-x snap-mandatory bg-[#14161a]"
-        aria-label="Series filmstrip"
-      ></div>
+      <div id="filmstrip-track" class="px-6 py-4 flex gap-3 overflow-x-auto snap-x snap-mandatory bg-black/50"></div>
     </div>
   </div>
 
-  <!-- Full-Size Poster Inspection Modal (PDF + Image Zoom) -->
-  <div
-    id="poster-modal"
-    class="fixed inset-0 z-50 hidden flex-col bg-black/90 backdrop-blur-sm p-4 sm:p-6"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="poster-modal-title"
-  >
-    <div class="max-w-6xl w-full mx-auto flex items-center justify-between gap-4 pb-3 border-b border-line">
-      <div>
-        <p id="poster-modal-meta" class="font-mono text-xs text-accent"></p>
-        <h3 id="poster-modal-title" class="text-lg font-medium text-ink"></h3>
-      </div>
-      <div class="flex flex-wrap items-center gap-2 font-mono text-xs">
-        <button
-          id="poster-zoom-out"
-          type="button"
-          class="px-3 py-2 rounded-xl bg-surface border border-line text-ink hover:border-accent/50"
-          aria-label="Zoom out"
-        >
-          −
-        </button>
-        <span id="poster-zoom-label" class="px-2 text-muted">100%</span>
-        <button
-          id="poster-zoom-in"
-          type="button"
-          class="px-3 py-2 rounded-xl bg-surface border border-line text-ink hover:border-accent/50"
-          aria-label="Zoom in"
-        >
-          +
-        </button>
-        <button
-          id="poster-zoom-reset"
-          type="button"
-          class="px-3.5 py-2 rounded-xl bg-surface border border-line text-ink hover:border-accent/50"
-        >
-          Fit
-        </button>
-        <a
-          id="poster-raw-link"
-          href="#"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="px-3.5 py-2 rounded-xl bg-accentSoft text-accent border border-accent/30 hover:bg-accent/20"
-        >
-          Open Raw File ↗
-        </a>
-        <button
-          id="poster-modal-close"
-          type="button"
-          class="px-4 py-2 rounded-xl bg-surfaceElevated border border-line text-ink hover:border-accent/50"
-        >
-          Close
-        </button>
+  <!-- Poster Zoom Modal -->
+  <div id="poster-modal" class="fixed inset-0 z-50 hidden flex-col bg-black/90 backdrop-blur-sm p-4 sm:p-6" role="dialog" aria-modal="true">
+    <div class="max-w-6xl w-full mx-auto flex items-center justify-between gap-4 pb-3 border-b theme-border">
+      <div><p id="poster-modal-meta" class="font-mono text-xs theme-accent-text"></p><h3 id="poster-modal-title" class="theme-display text-lg font-medium"></h3></div>
+      <div class="flex items-center gap-2 font-mono text-xs">
+        <button id="poster-zoom-out" type="button" class="px-3 py-2 rounded-xl theme-elevated border">−</button>
+        <span id="poster-zoom-label" class="px-2 theme-muted">100%</span>
+        <button id="poster-zoom-in" type="button" class="px-3 py-2 rounded-xl theme-elevated border">+</button>
+        <button id="poster-zoom-reset" type="button" class="px-3.5 py-2 rounded-xl theme-elevated border">Fit</button>
+        <a id="poster-raw-link" href="#" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl theme-accent-soft border">Open Raw File ↗</a>
+        <button id="poster-modal-close" type="button" class="px-4 py-2 rounded-xl theme-elevated border">Close</button>
       </div>
     </div>
-
     <div id="poster-scroll-area" class="flex-1 overflow-auto flex items-center justify-center py-6">
       <div id="poster-canvas" class="w-full h-full flex items-center justify-center"></div>
     </div>
-
-    <p id="poster-modal-caption" class="max-w-6xl w-full mx-auto text-sm text-muted pt-2"></p>
   </div>
 
   <script>
     (function () {
-      const yearEl = document.getElementById('year');
-      if (yearEl) yearEl.textContent = new Date().getFullYear();
+      document.getElementById('year').textContent = new Date().getFullYear();
 
-      const menuBtn = document.getElementById('mobile-menu-btn');
-      const mobileMenu = document.getElementById('mobile-menu');
-      const openIcon = document.getElementById('menu-icon-open');
-      const closeIcon = document.getElementById('menu-icon-close');
+      const switcher = document.getElementById('section-switcher');
+      const views = document.querySelectorAll('.page-view');
 
-      if (menuBtn && mobileMenu) {
-        menuBtn.addEventListener('click', () => {
-          const isOpen = !mobileMenu.classList.contains('hidden');
-          mobileMenu.classList.toggle('hidden', isOpen);
-          menuBtn.setAttribute('aria-expanded', String(!isOpen));
-          openIcon.classList.toggle('hidden', !isOpen);
-          closeIcon.classList.toggle('hidden', isOpen);
-        });
-
-        mobileMenu.querySelectorAll('.mobile-link').forEach((link) => {
-          link.addEventListener('click', () => {
-            mobileMenu.classList.add('hidden');
-            menuBtn.setAttribute('aria-expanded', 'false');
-            openIcon.classList.remove('hidden');
-            closeIcon.classList.add('hidden');
-          });
-        });
+      function setRoute(route) {
+        const target = document.getElementById(`view-${route}`) ? route : 'home';
+        views.forEach((v) => v.classList.add('hidden'));
+        document.getElementById(`view-${target}`).classList.remove('hidden');
+        document.body.setAttribute('data-theme', target);
+        if (switcher) switcher.value = target;
+        window.scrollTo({ top: 0, behavior: 'instant' });
       }
 
-      // Photography filter
-      const buttons = document.querySelectorAll('.photo-filter-btn');
-      const cards = document.querySelectorAll('.photo-card');
-      buttons.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const filter = btn.getAttribute('data-photo-filter');
-          buttons.forEach((b) => {
-            b.className = 'photo-filter-btn px-3.5 py-2 rounded-xl text-xs font-mono bg-surface text-muted border border-line hover:text-ink';
-          });
-          btn.className = 'photo-filter-btn px-3.5 py-2 rounded-xl text-xs font-mono bg-accent text-canvas font-medium';
-          cards.forEach((card) => {
-            const show = filter === 'all' || card.dataset.category === filter;
-            card.classList.toggle('hidden', !show);
-          });
-        });
+      if (switcher) {
+        switcher.addEventListener('change', (e) => setRoute(e.target.value));
+      }
+      document.querySelectorAll('[data-route]').forEach((btn) => {
+        btn.addEventListener('click', () => setRoute(btn.dataset.route));
       });
 
       // Filmstrip modal
@@ -935,41 +894,25 @@
       const modalTitle = document.getElementById('lightbox-title');
       const modalMeta = document.getElementById('lightbox-meta');
       const modalCaption = document.getElementById('lightbox-caption');
-      const modalClose = document.getElementById('lightbox-close');
-      const prevBtn = document.getElementById('filmstrip-prev');
-      const nextBtn = document.getElementById('filmstrip-next');
       const counterEl = document.getElementById('filmstrip-counter');
       const trackEl = document.getElementById('filmstrip-track');
-
       let activeFrames = [];
       let activeIndex = 0;
-      let activeGrad = 'from-sky-950 via-slate-900 to-zinc-900';
+      let activeGrad = 'from-fuchsia-950 via-rose-950 to-slate-950';
 
       function renderFilmstrip() {
         const current = activeFrames[activeIndex] || {};
         modalFrame.className = `w-full h-full bg-gradient-to-br ${activeGrad} flex items-center justify-center overflow-hidden`;
-        modalFrame.innerHTML = current.src
-          ? `<img src="${current.src}" alt="${modalTitle.textContent} frame ${activeIndex + 1}" class="w-full h-full object-contain" />`
-          : '';
-
+        modalFrame.innerHTML = current.src ? `<img src="${current.src}" alt="" class="w-full h-full object-contain" />` : '';
         modalCaption.textContent = current.caption || '';
         counterEl.textContent = `${activeIndex + 1} / ${activeFrames.length}`;
-
         trackEl.innerHTML = '';
         activeFrames.forEach((frame, idx) => {
           const thumb = document.createElement('button');
           thumb.type = 'button';
-          thumb.className = `snap-start shrink-0 w-28 aspect-[4/3] rounded-lg overflow-hidden border transition-colors ${
-            idx === activeIndex ? 'border-accent ring-2 ring-accent/40' : 'border-line opacity-70 hover:opacity-100'
-          }`;
-          thumb.innerHTML = frame.src
-            ? `<img src="${frame.src}" alt="Frame ${idx + 1}" class="w-full h-full object-cover" />`
-            : '';
-          thumb.addEventListener('click', () => {
-            activeIndex = idx;
-            renderFilmstrip();
-            thumb.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-          });
+          thumb.className = `snap-start shrink-0 w-28 aspect-[4/3] rounded-lg overflow-hidden border ${idx === activeIndex ? 'ring-2 ring-white/60 border-white' : 'opacity-65 hover:opacity-100 border-white/20'}`;
+          thumb.innerHTML = `<img src="${frame.src}" alt="" class="w-full h-full object-cover" />`;
+          thumb.addEventListener('click', () => { activeIndex = idx; renderFilmstrip(); });
           trackEl.appendChild(thumb);
         });
       }
@@ -978,20 +921,14 @@
         if (!activeFrames.length) return;
         activeIndex = (activeIndex + delta + activeFrames.length) % activeFrames.length;
         renderFilmstrip();
-        const activeThumb = trackEl.children[activeIndex];
-        if (activeThumb) activeThumb.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
       }
 
-      cards.forEach((card) => {
+      document.querySelectorAll('.filmstrip-card').forEach((card) => {
         card.addEventListener('click', () => {
           modalTitle.textContent = card.dataset.title || '';
           modalMeta.textContent = card.dataset.meta || '';
-          activeGrad = card.dataset.grad || 'from-sky-950 via-slate-900 to-zinc-900';
-          try {
-            activeFrames = JSON.parse(card.dataset.frames || '[]');
-          } catch (_) {
-            activeFrames = [];
-          }
+          activeGrad = card.dataset.grad || activeGrad;
+          activeFrames = JSON.parse(card.dataset.frames || '[]');
           activeIndex = 0;
           renderFilmstrip();
           modal.classList.remove('hidden');
@@ -999,127 +936,58 @@
         });
       });
 
-      if (prevBtn) prevBtn.addEventListener('click', () => stepFrame(-1));
-      if (nextBtn) nextBtn.addEventListener('click', () => stepFrame(1));
+      document.getElementById('filmstrip-prev').addEventListener('click', () => stepFrame(-1));
+      document.getElementById('filmstrip-next').addEventListener('click', () => stepFrame(1));
+      document.getElementById('lightbox-close').addEventListener('click', () => { modal.classList.add('hidden'); modal.classList.remove('flex'); });
 
-      function closeFilmstripModal() {
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-      }
-
-      if (modalClose) modalClose.addEventListener('click', closeFilmstripModal);
-      if (modal) {
-        modal.addEventListener('click', (e) => {
-          if (e.target === modal) closeFilmstripModal();
-        });
-      }
-
-      // Full-size poster modal (PDF + image zoom)
+      // Poster modal
       const posterModal = document.getElementById('poster-modal');
       const posterCanvas = document.getElementById('poster-canvas');
       const posterScroll = document.getElementById('poster-scroll-area');
-      const posterTitle = document.getElementById('poster-modal-title');
-      const posterMeta = document.getElementById('poster-modal-meta');
-      const posterCaption = document.getElementById('poster-modal-caption');
-      const posterRawLink = document.getElementById('poster-raw-link');
-      const posterZoomIn = document.getElementById('poster-zoom-in');
-      const posterZoomOut = document.getElementById('poster-zoom-out');
-      const posterZoomReset = document.getElementById('poster-zoom-reset');
-      const posterZoomLabel = document.getElementById('poster-zoom-label');
-      const posterClose = document.getElementById('poster-modal-close');
+      const posterLabel = document.getElementById('poster-zoom-label');
+      let posterZoom = 1, posterSrc = '', posterType = 'image', posterTitle = '';
 
-      let posterZoom = 1;
-      let currentPosterSrc = '';
-      let currentPosterType = 'image';
-      let currentPosterTitle = '';
-
-      function renderPosterContent() {
-        const isZoomed = posterZoom > 1;
-        posterScroll.classList.toggle('items-center', !isZoomed);
-        posterScroll.classList.toggle('justify-center', !isZoomed);
-        posterZoomLabel.textContent = `${Math.round(posterZoom * 100)}%`;
-
-        if (currentPosterType === 'pdf') {
-          posterCanvas.className = 'w-full h-full flex items-start justify-center';
-          posterCanvas.innerHTML = `
-            <iframe
-              src="${currentPosterSrc}#zoom=page-fit"
-              title="${currentPosterTitle}"
-              class="w-full max-w-5xl h-[75vh] rounded-xl border border-line bg-[#14161a]"
-              style="transform: scale(${posterZoom}); transform-origin: top center;"
-            ></iframe>
-          `;
+      function renderPoster() {
+        const zoomed = posterZoom > 1;
+        posterScroll.classList.toggle('items-center', !zoomed);
+        posterScroll.classList.toggle('justify-center', !zoomed);
+        posterLabel.textContent = `${Math.round(posterZoom * 100)}%`;
+        if (posterType === 'pdf') {
+          posterCanvas.innerHTML = `<iframe src="${posterSrc}#zoom=page-fit" title="${posterTitle}" class="w-full max-w-5xl h-[75vh] rounded-xl border theme-border bg-[#14161a]" style="transform:scale(${posterZoom});transform-origin:top center;"></iframe>`;
         } else {
-          posterCanvas.className = isZoomed ? 'inline-block' : 'w-full h-full flex items-center justify-center';
-          const styleAttr = isZoomed
-            ? `style="transform: scale(${posterZoom}); transform-origin: top left;"`
-            : '';
-          const cls = isZoomed ? 'max-w-none h-auto block' : 'max-h-full max-w-full object-contain block';
-          posterCanvas.innerHTML = `<img src="${currentPosterSrc}" alt="${currentPosterTitle}" class="${cls}" ${styleAttr} />`;
+          posterCanvas.innerHTML = `<img src="${posterSrc}" alt="${posterTitle}" class="${zoomed ? 'max-w-none h-auto' : 'max-h-full max-w-full object-contain'}" style="${zoomed ? `transform:scale(${posterZoom});transform-origin:top left;` : ''}" />`;
         }
       }
 
       document.querySelectorAll('.poster-card').forEach((card) => {
         card.addEventListener('click', () => {
-          currentPosterSrc = card.dataset.posterSrc || '';
-          currentPosterType = card.dataset.posterType || 'image';
-          currentPosterTitle = card.dataset.posterTitle || 'Poster';
-          posterTitle.textContent = currentPosterTitle;
-          posterMeta.textContent = card.dataset.posterMeta || '';
-          posterCaption.textContent = card.dataset.posterCaption || '';
-          posterRawLink.href = currentPosterSrc || '#';
+          posterSrc = card.dataset.posterSrc;
+          posterType = card.dataset.posterType || 'image';
+          posterTitle = card.dataset.posterTitle || 'Poster';
+          document.getElementById('poster-modal-title').textContent = posterTitle;
+          document.getElementById('poster-modal-meta').textContent = card.dataset.posterMeta || '';
+          document.getElementById('poster-raw-link').href = posterSrc;
           posterZoom = 1;
-          renderPosterContent();
+          renderPoster();
           posterModal.classList.remove('hidden');
           posterModal.classList.add('flex');
         });
       });
 
-      if (posterZoomIn) {
-        posterZoomIn.addEventListener('click', () => {
-          posterZoom = Math.min(3, Number((posterZoom + 0.25).toFixed(2)));
-          renderPosterContent();
-        });
-      }
-      if (posterZoomOut) {
-        posterZoomOut.addEventListener('click', () => {
-          posterZoom = Math.max(0.75, Number((posterZoom - 0.25).toFixed(2)));
-          renderPosterContent();
-        });
-      }
-      if (posterZoomReset) {
-        posterZoomReset.addEventListener('click', () => {
-          posterZoom = 1;
-          renderPosterContent();
-        });
-      }
-
-      function closePosterModal() {
-        posterModal.classList.add('hidden');
-        posterModal.classList.remove('flex');
-        posterZoom = 1;
-      }
-
-      if (posterClose) posterClose.addEventListener('click', closePosterModal);
-      if (posterModal) {
-        posterModal.addEventListener('click', (e) => {
-          if (e.target === posterModal) closePosterModal();
-        });
-      }
+      document.getElementById('poster-zoom-in').addEventListener('click', () => { posterZoom = Math.min(3, +(posterZoom + 0.25).toFixed(2)); renderPoster(); });
+      document.getElementById('poster-zoom-out').addEventListener('click', () => { posterZoom = Math.max(0.75, +(posterZoom - 0.25).toFixed(2)); renderPoster(); });
+      document.getElementById('poster-zoom-reset').addEventListener('click', () => { posterZoom = 1; renderPoster(); });
+      document.getElementById('poster-modal-close').addEventListener('click', () => { posterModal.classList.add('hidden'); posterModal.classList.remove('flex'); });
 
       document.addEventListener('keydown', (e) => {
-        if (posterModal && !posterModal.classList.contains('hidden')) {
-          if (e.key === 'Escape') closePosterModal();
-          return;
-        }
-        if (modal && !modal.classList.contains('hidden')) {
-          if (e.key === 'Escape') closeFilmstripModal();
+        if (!posterModal.classList.contains('hidden') && e.key === 'Escape') { posterModal.classList.add('hidden'); posterModal.classList.remove('flex'); }
+        if (!modal.classList.contains('hidden')) {
+          if (e.key === 'Escape') { modal.classList.add('hidden'); modal.classList.remove('flex'); }
           if (e.key === 'ArrowLeft') stepFrame(-1);
           if (e.key === 'ArrowRight') stepFrame(1);
         }
       });
 
-      // Copy email
       const copyBtn = document.getElementById('copy-email-btn');
       if (copyBtn && navigator.clipboard) {
         copyBtn.addEventListener('click', async () => {
@@ -1128,9 +996,7 @@
             const prev = copyBtn.textContent;
             copyBtn.textContent = 'Copied!';
             setTimeout(() => { copyBtn.textContent = prev; }, 1800);
-          } catch (_) {
-            // Clipboard unavailable
-          }
+          } catch (_) {}
         });
       }
     })();
