@@ -7,29 +7,6 @@
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            canvas: '#121212',
-            surface: '#1b1b1e',
-            surfaceElevated: '#232328',
-            ink: '#e8eaed',
-            muted: '#9aa0a6',
-            accent: '#38bdf8',
-            accentSoft: 'rgba(56, 189, 248, 0.14)',
-            line: 'rgba(232, 234, 237, 0.12)'
-          },
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace']
-          }
-        }
-      }
-    };
-  </script>
 
   <!-- Curated Google Fonts: Inter, Plus Jakarta Sans, Space Grotesk, Fraunces, JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -40,225 +17,79 @@
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
 
   <style>
-    :root {
-      --bg: #0f1419;
-      --surface: #161d24;
-      --surface-elevated: #1e2731;
-      --ink: #e8eef5;
-      --muted: #98a6b5;
-      --accent: #38bdf8;
-      --accent-soft: rgba(56, 189, 248, 0.15);
-      --line: rgba(232, 238, 245, 0.13);
-      --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
-      --font-body: 'Inter', system-ui, sans-serif;
-    }
-
-    /* Per-section color theory & typography themes */
-    body[data-theme="home"] {
-      --bg: #0d131a;
-      --surface: #141c26;
-      --surface-elevated: #1b2634;
-      --ink: #eaf0f6;
-      --muted: #96a5b8;
-      --accent: #38bdf8;
-      --accent-soft: rgba(56, 189, 248, 0.16);
-      --line: rgba(234, 240, 246, 0.13);
-      --font-display: 'Plus Jakarta Sans', 'Inter', sans-serif;
-    }
-
-    body[data-theme="about"] {
-      --bg: #111514;
-      --surface: #18201e;
-      --surface-elevated: #212b28;
-      --ink: #edf2ef;
-      --muted: #9fb0a8;
-      --accent: #6ee7b7;
-      --accent-soft: rgba(110, 231, 183, 0.15);
-      --line: rgba(237, 242, 239, 0.13);
-      --font-display: 'Fraunces', Georgia, serif;
-    }
-
-    body[data-theme="cv"] {
-      --bg: #121318;
-      --surface: #191b22;
-      --surface-elevated: #22252f;
-      --ink: #eceef2;
-      --muted: #9fa4b2;
-      --accent: #93c5fd;
-      --accent-soft: rgba(147, 197, 253, 0.15);
-      --line: rgba(236, 238, 242, 0.13);
-      --font-display: 'Plus Jakarta Sans', 'Inter', sans-serif;
-    }
-
-    body[data-theme="gis"] {
-      --bg: #0b171b;
-      --surface: #112228;
-      --surface-elevated: #182e36;
-      --ink: #e4f2f5;
-      --muted: #8fb2ba;
-      --accent: #2dd4bf;
-      --accent-soft: rgba(45, 212, 191, 0.16);
-      --line: rgba(228, 242, 245, 0.14);
-      --font-display: 'Space Grotesk', 'Inter', sans-serif;
-    }
-
-    body[data-theme="models"] {
-      --bg: #0a0d16;
-      --surface: #111726;
-      --surface-elevated: #182136;
-      --ink: #e6ecff;
-      --muted: #8fa0cc;
-      --accent: #60a5fa;
-      --accent-soft: rgba(96, 165, 250, 0.18);
-      --line: rgba(147, 197, 253, 0.2);
-      --font-display: 'Space Grotesk', 'JetBrains Mono', monospace;
-    }
-
-    body[data-theme="research"] {
-      /* Bubblegum pink CCA research theme */
-      --bg: #1c1018;
-      --surface: #281622;
-      --surface-elevated: #361e2e;
-      --ink: #fdf2f8;
-      --muted: #dfb2cb;
-      --accent: #f472b6;
-      --accent-soft: rgba(244, 114, 182, 0.2);
-      --line: rgba(249, 168, 212, 0.22);
-      --font-display: 'Fraunces', Georgia, serif;
-    }
-
-    body[data-theme="photography"] {
-      /* Vibrant gallery palette */
-      --bg: #12101a;
-      --surface: #1b1726;
-      --surface-elevated: #262035;
-      --ink: #f8fafc;
-      --muted: #b8b2cc;
-      --accent: #fb7185;
-      --accent-soft: rgba(251, 113, 133, 0.18);
-      --line: rgba(248, 250, 252, 0.15);
-      --font-display: 'Space Grotesk', 'Inter', sans-serif;
-    }
-
-    body[data-theme="darkroom"] {
-      /* Safelight red, black, and silver-white darkroom theme */
-      --bg: #070708;
-      --surface: #111011;
-      --surface-elevated: #1b1718;
-      --ink: #f5f5f5;
-      --muted: #a39b9d;
-      --accent: #ef4444;
-      --accent-soft: rgba(239, 68, 68, 0.2);
-      --line: rgba(239, 68, 68, 0.28);
-      --font-display: 'JetBrains Mono', monospace;
-    }
-
-    body[data-theme="posters"] {
-      --bg: #16111c;
-      --surface: #22192b;
-      --surface-elevated: #2f233b;
-      --ink: #f7f2fc;
-      --muted: #c2b3d1;
-      --accent: #e879f9;
-      --accent-soft: rgba(232, 121, 249, 0.18);
-      --line: rgba(232, 121, 249, 0.2);
-      --font-display: 'Plus Jakarta Sans', 'Inter', sans-serif;
-    }
-
-    body[data-theme="contact"] {
-      --bg: #101214;
-      --surface: #171a1e;
-      --surface-elevated: #20242a;
-      --ink: #eef1f4;
-      --muted: #9ea6b0;
-      --accent: #38bdf8;
-      --accent-soft: rgba(56, 189, 248, 0.14);
-      --line: rgba(238, 241, 244, 0.13);
-      --font-display: 'Plus Jakarta Sans', 'Inter', sans-serif;
-    }
+    /* Explicit section palettes (no Tailwind cascade fights) */
+    body[data-theme="home"]        { --bg:#0d131a; --card:#141d28; --border:#25384d; --accent:#38bdf8; --text:#eaf2f8; --muted:#97acc0; --font:'Plus Jakarta Sans',sans-serif; }
+    body[data-theme="about"]       { --bg:#0f1714; --card:#182420; --border:#2d4a3e; --accent:#34d399; --text:#eef7f3; --muted:#9dbab0; --font:'Fraunces',Georgia,serif; }
+    body[data-theme="cv"]          { --bg:#16130f; --card:#231e18; --border:#4d402f; --accent:#fbbf24; --text:#faf6ef; --muted:#c4b6a1; --font:'Plus Jakarta Sans',sans-serif; }
+    body[data-theme="gis"]         { --bg:#061a21; --card:#0c2934; --border:#14566e; --accent:#22d3ee; --text:#e3f8fc; --muted:#86c2d4; --font:'Space Grotesk',sans-serif; }
+    body[data-theme="models"]      { --bg:#060a14; --card:#0e172a; --border:#2563eb; --accent:#60a5fa; --text:#e8f0ff; --muted:#8ea8db; --font:'JetBrains Mono',monospace; }
+    body[data-theme="research"]    { --bg:#260d1e; --card:#3b142e; --border:#f472b6; --accent:#ff85c8; --text:#fff1f8; --muted:#f2b6d8; --font:'Fraunces',Georgia,serif; }
+    body[data-theme="photography"] { --bg:#140e26; --card:#22183f; --border:#a855f7; --accent:#f472b6; --text:#faf5ff; --muted:#cbb8e8; --font:'Space Grotesk',sans-serif; }
+    body[data-theme="darkroom"]    { --bg:#050505; --card:#0e0c0c; --border:#dc2626; --accent:#ef4444; --text:#ffffff; --muted:#d4d4d8; --font:'JetBrains Mono',monospace; }
+    body[data-theme="posters"]     { --bg:#1a1026; --card:#2a1a3d; --border:#c084fc; --accent:#e879f9; --text:#f9f3ff; --muted:#c8b4e3; --font:'Plus Jakarta Sans',sans-serif; }
+    body[data-theme="contact"]     { --bg:#0e1216; --card:#171e24; --border:#38bdf8; --accent:#7dd3fc; --text:#f1f5f9; --muted:#94a3b8; --font:'Plus Jakarta Sans',sans-serif; }
 
     body {
-      background-color: var(--bg);
-      color: var(--ink);
-      font-family: var(--font-body);
+      background:
+        radial-gradient(circle at 85% 0%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 46%),
+        radial-gradient(circle at 10% 90%, color-mix(in srgb, var(--border) 28%, transparent), transparent 42%),
+        var(--bg) !important;
+      color: var(--text) !important;
+      font-family: 'Inter', system-ui, sans-serif;
+      min-height: 100vh;
       overflow-x: hidden;
-      transition: background-color 240ms ease, color 240ms ease;
+      transition: background 280ms ease, color 220ms ease;
     }
 
-    .theme-display {
-      font-family: var(--font-display);
-    }
-
-    .theme-surface {
-      background-color: var(--surface);
-      border-color: var(--line);
-    }
-
-    .theme-elevated {
-      background-color: var(--surface-elevated);
-      border-color: var(--line);
-    }
-
-    .theme-accent-text {
-      color: var(--accent);
-    }
-
-    .theme-accent-btn {
-      background-color: var(--accent);
-      color: #090b0e;
-    }
-
-    .theme-accent-soft {
-      background-color: var(--accent-soft);
-      color: var(--accent);
-      border-color: var(--line);
-    }
-
-    .theme-border {
-      border-color: var(--line);
-    }
-
-    .theme-muted {
-      color: var(--muted);
-    }
-
-    .glass-nav {
-      background: color-mix(in srgb, var(--bg) 86%, transparent);
+    header.glass-nav {
+      background: color-mix(in srgb, var(--card) 92%, black) !important;
+      border-bottom: 1px solid var(--border) !important;
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
     }
 
+    .theme-display { font-family: var(--font) !important; }
+    .theme-surface, .theme-elevated { background-color: var(--card) !important; border-color: var(--border) !important; }
+    .theme-accent-text { color: var(--accent) !important; }
+    .theme-accent-btn { background-color: var(--accent) !important; color: #09090b !important; }
+    .theme-accent-soft {
+      background-color: color-mix(in srgb, var(--accent) 18%, transparent) !important;
+      color: var(--accent) !important;
+      border-color: var(--border) !important;
+    }
+    .theme-border { border-color: var(--border) !important; }
+    .theme-muted { color: var(--muted) !important; }
+
     model-viewer {
       width: 100%;
       height: 290px;
-      background-color: #0d121c;
+      background-color: #0b111e;
       border-radius: 0.75rem;
       --poster-color: transparent;
     }
 
     @media print {
-      .no-print {
-        display: none !important;
-      }
-      body {
-        background: #ffffff !important;
-        color: #111111 !important;
-      }
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; color: #111111 !important; }
     }
   </style>
 </head>
-<body data-theme="home" class="antialiased selection:bg-sky-400/30 selection:text-white">
+<body data-theme="home" class="antialiased">
 
   <!-- Sticky Top Navigation Bar -->
-  <header class="sticky top-0 z-40 glass-nav border-b theme-border no-print">
+  <header class="sticky top-0 z-40 glass-nav no-print">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
       <button type="button" data-route="home" class="flex items-center gap-2.5 font-medium tracking-tight hover:opacity-85 transition-opacity">
         <span class="inline-block w-2.5 h-2.5 rounded-full" style="background-color: var(--accent);"></span>
-        <span class="theme-display">Luke Kretschman</span>
+        <span class="theme-display text-base sm:text-lg">Luke Kretschman</span>
       </button>
 
-      <!-- Top-Right Section Dropdown + Home -->
-      <div class="flex items-center gap-3">
+      <!-- Active Theme Badge + Top-Right Section Dropdown -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <span id="theme-badge" class="hidden md:inline-flex items-center px-2.5 py-1 rounded-full border theme-accent-soft text-[11px] font-mono">
+          Ocean Slate
+        </span>
+
         <button
           type="button"
           data-route="home"
@@ -272,7 +103,7 @@
           id="section-switcher"
           aria-label="Jump to section"
           class="px-3.5 py-2 rounded-xl border theme-border theme-elevated text-xs sm:text-sm font-mono focus:outline-none cursor-pointer"
-          style="color: var(--ink);"
+          style="color: var(--text);"
         >
           <option value="home">Menu: Homepage</option>
           <option value="about">About Me</option>
@@ -310,7 +141,7 @@
             </p>
 
             <p class="text-base theme-muted leading-relaxed max-w-2xl">
-              Select a section below or use the top-right menu to enter dedicated workspaces—each styled with its own color theory and typography.
+              Select a section below or use the top-right menu to enter dedicated workspaces—each styled with its own color palette and typography.
             </p>
 
             <div class="flex flex-wrap gap-3 pt-1">
@@ -337,50 +168,50 @@
 
         <!-- Section Menu Grid -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          <button type="button" data-route="about" class="text-left theme-surface border theme-border rounded-2xl p-6 space-y-2 hover:border-emerald-300/60 transition-colors">
-            <span class="font-mono text-xs text-emerald-300">01 • EDITORIAL</span>
+          <button type="button" data-route="about" class="text-left theme-surface border theme-border rounded-2xl p-6 space-y-2 hover:scale-[1.01] transition-transform">
+            <span class="font-mono text-xs text-emerald-400">01 • FOREST SAGE</span>
             <h2 class="theme-display text-xl font-semibold">About Me</h2>
             <p class="text-sm theme-muted">Ecology background, leadership pillars, and core toolkit.</p>
           </button>
 
-          <button type="button" data-route="cv" class="text-left theme-surface border theme-border rounded-2xl p-6 space-y-2 hover:border-blue-300/60 transition-colors">
-            <span class="font-mono text-xs text-blue-300">02 • ARCHIVE</span>
+          <button type="button" data-route="cv" class="text-left theme-surface border theme-border rounded-2xl p-6 space-y-2 hover:scale-[1.01] transition-transform">
+            <span class="font-mono text-xs text-amber-400">02 • ARCHIVE</span>
             <h2 class="theme-display text-xl font-semibold">CV &amp; Certifications</h2>
             <p class="text-sm theme-muted">Experience (including SGA Photographer), education, and PDF.</p>
           </button>
 
-          <button type="button" data-route="gis" class="text-left theme-surface border theme-border rounded-2xl p-6 space-y-2 hover:border-teal-300/60 transition-colors">
-            <span class="font-mono text-xs text-teal-300">03 • OCEAN &amp; SPATIAL</span>
+          <button type="button" data-route="gis" class="text-left theme-surface border theme-border rounded-2xl p-6 space-y-2 hover:scale-[1.01] transition-transform">
+            <span class="font-mono text-xs text-cyan-400">03 • OCEAN &amp; SPATIAL</span>
             <h2 class="theme-display text-xl font-semibold">GIS Portfolio</h2>
             <p class="text-sm theme-muted">ArcGIS StoryMaps and spatial restoration projects.</p>
           </button>
 
-          <button type="button" data-route="models" class="text-left theme-surface border theme-border rounded-2xl p-6 space-y-2 hover:border-sky-400/60 transition-colors">
-            <span class="font-mono text-xs text-sky-400">04 • TECH</span>
+          <button type="button" data-route="models" class="text-left theme-surface border theme-border rounded-2xl p-6 space-y-2 hover:scale-[1.01] transition-transform">
+            <span class="font-mono text-xs text-blue-400">04 • TELEMETRY</span>
             <h2 class="theme-display text-xl font-semibold">3D Models</h2>
             <p class="text-sm theme-muted">Inline LiDAR coral viewer, CCRED archive, and Sketchfab.</p>
           </button>
 
-          <button type="button" data-route="research" class="text-left theme-surface border theme-border rounded-2xl p-6 space-y-2 hover:border-pink-400/60 transition-colors">
-            <span class="font-mono text-xs text-pink-400">05 • CCA BUBBLEGUM</span>
+          <button type="button" data-route="research" class="text-left theme-surface border theme-border rounded-2xl p-6 space-y-2 hover:scale-[1.01] transition-transform">
+            <span class="font-mono text-xs text-pink-400">05 • BUBBLEGUM CCA</span>
             <h2 class="theme-display text-xl font-semibold">CCA Research</h2>
             <p class="text-sm theme-muted">Coral reef conservation, CCRED lab work, and field notes.</p>
           </button>
 
-          <button type="button" data-route="photography" class="text-left theme-surface border theme-border rounded-2xl p-6 space-y-2 hover:border-rose-400/60 transition-colors">
-            <span class="font-mono text-xs text-rose-400">06 • COLOR SERIES</span>
+          <button type="button" data-route="photography" class="text-left theme-surface border theme-border rounded-2xl p-6 space-y-2 hover:scale-[1.01] transition-transform">
+            <span class="font-mono text-xs text-fuchsia-400">06 • COLOR SERIES</span>
             <h2 class="theme-display text-xl font-semibold">Photography</h2>
             <p class="text-sm theme-muted">Dreamscapes, Layers of Care, and Refracted Space filmstrips.</p>
           </button>
 
-          <button type="button" data-route="darkroom" class="text-left theme-surface border theme-border rounded-2xl p-6 space-y-2 hover:border-red-500/70 transition-colors">
-            <span class="font-mono text-xs text-red-500">07 • SAFELIGHT</span>
+          <button type="button" data-route="darkroom" class="text-left theme-surface border theme-border rounded-2xl p-6 space-y-2 hover:scale-[1.01] transition-transform">
+            <span class="font-mono text-xs text-red-500">07 • SAFELIGHT R/B/W</span>
             <h2 class="theme-display text-xl font-semibold">Maine Media Darkroom</h2>
             <p class="text-sm theme-muted">Red, black, and silver-white analog darkroom filmstrip.</p>
           </button>
 
-          <button type="button" data-route="posters" class="text-left theme-surface border theme-border rounded-2xl p-6 space-y-2 hover:border-fuchsia-400/60 transition-colors">
-            <span class="font-mono text-xs text-fuchsia-400">08 • PUBLICATIONS</span>
+          <button type="button" data-route="posters" class="text-left theme-surface border theme-border rounded-2xl p-6 space-y-2 hover:scale-[1.01] transition-transform">
+            <span class="font-mono text-xs text-purple-300">08 • PUBLICATIONS</span>
             <h2 class="theme-display text-xl font-semibold">Posters &amp; Contact</h2>
             <p class="text-sm theme-muted">Zoomable PDF/PNG research posters and direct contact.</p>
           </button>
@@ -400,7 +231,7 @@
         </div>
 
         <p class="theme-muted leading-relaxed max-w-3xl">
-          Senior at <strong class="font-medium" style="color: var(--ink);">Skidmore College</strong> majoring in Biology (Ecology) &amp; Environmental Science (<span class="font-mono text-xs theme-accent-text">3.89 GPA</span>). My work combines reef conservation research, reproducible GIS pipelines, 3D photogrammetry, and analog/digital photography.
+          Senior at <strong class="font-medium" style="color: var(--text);">Skidmore College</strong> majoring in Biology (Ecology) &amp; Environmental Science (<span class="font-mono text-xs theme-accent-text">3.89 GPA</span>). My work combines reef conservation research, reproducible GIS pipelines, 3D photogrammetry, and analog/digital photography.
         </p>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -645,7 +476,7 @@
               {"src":"assets/dreamscapes-07.jpg","caption":"Dreamscapes 07"},
               {"src":"assets/dreamscapes-08.jpg","caption":"Dreamscapes 08"}
             ]'
-            class="filmstrip-card text-left theme-surface border theme-border rounded-2xl overflow-hidden hover:border-pink-400/70 transition-colors"
+            class="filmstrip-card text-left theme-surface border theme-border rounded-2xl overflow-hidden"
           >
             <div class="aspect-[4/3] w-full bg-gradient-to-br from-fuchsia-950 via-rose-950 to-slate-950 overflow-hidden">
               <img src="assets/dreamscapes-01.jpg" alt="Dreamscapes" class="w-full h-full object-cover" onerror="this.classList.add('hidden')" />
@@ -679,7 +510,7 @@
               {"src":"assets/layers-of-care-15.jpg","caption":"Layers of Care 15"},
               {"src":"assets/layers-of-care-16.jpeg","caption":"Layers of Care 16"}
             ]'
-            class="filmstrip-card text-left theme-surface border theme-border rounded-2xl overflow-hidden hover:border-amber-300/70 transition-colors"
+            class="filmstrip-card text-left theme-surface border theme-border rounded-2xl overflow-hidden"
           >
             <div class="aspect-[4/3] w-full bg-gradient-to-br from-amber-950 via-orange-950 to-rose-950 overflow-hidden">
               <img src="assets/layers-of-care-01.jpg" alt="Layers of Care" class="w-full h-full object-cover" onerror="this.classList.add('hidden')" />
@@ -715,7 +546,7 @@
               {"src":"assets/refracted-space-17.jpg","caption":"Refracted Space 17"},
               {"src":"assets/refracted-space-18.jpg","caption":"Refracted Space 18"}
             ]'
-            class="filmstrip-card text-left theme-surface border theme-border rounded-2xl overflow-hidden hover:border-cyan-300/70 transition-colors"
+            class="filmstrip-card text-left theme-surface border theme-border rounded-2xl overflow-hidden"
           >
             <div class="aspect-[4/3] w-full bg-gradient-to-br from-cyan-950 via-indigo-950 to-fuchsia-950 overflow-hidden">
               <img src="assets/refracted-space-01.jpg" alt="Refracted Space" class="w-full h-full object-cover" onerror="this.classList.add('hidden')" />
@@ -750,7 +581,7 @@
             {"src":"assets/darkroom-02.jpg","caption":"Darkroom Print 02"},
             {"src":"assets/darkroom-03.jpg","caption":"Darkroom Print 03"}
           ]'
-          class="filmstrip-card w-full max-w-2xl text-left theme-surface border theme-border rounded-2xl overflow-hidden hover:border-red-500 transition-colors"
+          class="filmstrip-card w-full max-w-2xl text-left theme-surface border theme-border rounded-2xl overflow-hidden"
         >
           <div class="aspect-[16/10] w-full bg-gradient-to-br from-red-950 via-zinc-950 to-black overflow-hidden">
             <img src="assets/darkroom-01.jpg" alt="Maine Media Darkroom" class="w-full h-full object-cover grayscale contrast-125" onerror="this.classList.add('hidden')" />
@@ -775,22 +606,22 @@
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <button type="button" data-poster-src="assets/poster-1-horizontal.pdf" data-poster-type="pdf" data-poster-title="Poster 01" data-poster-meta="Conference Poster • PDF" class="poster-card text-left theme-surface border theme-border rounded-2xl p-4 space-y-3 hover:border-fuchsia-400/70">
+          <button type="button" data-poster-src="assets/poster-1-horizontal.pdf" data-poster-type="pdf" data-poster-title="Poster 01" data-poster-meta="Conference Poster • PDF" class="poster-card text-left theme-surface border theme-border rounded-2xl p-4 space-y-3">
             <div class="aspect-[4/3] w-full rounded-xl overflow-hidden border theme-border bg-[#120d17]"><img src="assets/poster-1-thumb.jpg" alt="Poster 01 thumbnail" class="w-full h-full object-cover" /></div>
             <div class="text-xs font-mono flex justify-between"><span>POSTER 01</span><span class="theme-accent-text">Inspect ↗</span></div>
           </button>
 
-          <button type="button" data-poster-src="assets/poster-2-horizontal.pdf" data-poster-type="pdf" data-poster-title="Poster 02" data-poster-meta="Conference Poster • PDF" class="poster-card text-left theme-surface border theme-border rounded-2xl p-4 space-y-3 hover:border-fuchsia-400/70">
+          <button type="button" data-poster-src="assets/poster-2-horizontal.pdf" data-poster-type="pdf" data-poster-title="Poster 02" data-poster-meta="Conference Poster • PDF" class="poster-card text-left theme-surface border theme-border rounded-2xl p-4 space-y-3">
             <div class="aspect-[4/3] w-full rounded-xl overflow-hidden border theme-border bg-[#120d17]"><img src="assets/poster-2-thumb.jpg" alt="Poster 02 thumbnail" class="w-full h-full object-cover" /></div>
             <div class="text-xs font-mono flex justify-between"><span>POSTER 02</span><span class="theme-accent-text">Inspect ↗</span></div>
           </button>
 
-          <button type="button" data-poster-src="assets/poster-3-horizontal.png" data-poster-type="image" data-poster-title="Poster 03" data-poster-meta="Conference Poster • PNG" class="poster-card text-left theme-surface border theme-border rounded-2xl p-4 space-y-3 hover:border-fuchsia-400/70">
+          <button type="button" data-poster-src="assets/poster-3-horizontal.png" data-poster-type="image" data-poster-title="Poster 03" data-poster-meta="Conference Poster • PNG" class="poster-card text-left theme-surface border theme-border rounded-2xl p-4 space-y-3">
             <div class="aspect-[4/3] w-full rounded-xl overflow-hidden border theme-border bg-[#120d17]"><img src="assets/poster-3-horizontal.png" alt="Poster 03" class="w-full h-full object-cover" /></div>
             <div class="text-xs font-mono flex justify-between"><span>POSTER 03</span><span class="theme-accent-text">Inspect ↗</span></div>
           </button>
 
-          <button type="button" data-poster-src="assets/poster-1-vertical.pdf" data-poster-type="pdf" data-poster-title="Poster 04" data-poster-meta="Conference Poster • PDF" class="poster-card text-left theme-surface border theme-border rounded-2xl p-4 space-y-3 hover:border-fuchsia-400/70">
+          <button type="button" data-poster-src="assets/poster-1-vertical.pdf" data-poster-type="pdf" data-poster-title="Poster 04" data-poster-meta="Conference Poster • PDF" class="poster-card text-left theme-surface border theme-border rounded-2xl p-4 space-y-3">
             <div class="aspect-[4/3] w-full rounded-xl overflow-hidden border theme-border bg-[#120d17]"><img src="assets/poster-4-thumb.jpg" alt="Poster 04 thumbnail" class="w-full h-full object-cover" /></div>
             <div class="text-xs font-mono flex justify-between"><span>POSTER 04</span><span class="theme-accent-text">Inspect ↗</span></div>
           </button>
@@ -810,7 +641,7 @@
         </div>
 
         <div class="theme-surface border theme-border rounded-2xl p-8 flex flex-wrap items-center justify-between gap-6">
-          <p class="text-sm theme-muted">Email: <span class="font-mono" style="color: var(--ink);">lukekretschman@gmail.com</span></p>
+          <p class="text-sm theme-muted">Email: <span class="font-mono" style="color: var(--text);">lukekretschman@gmail.com</span></p>
           <div class="flex flex-wrap gap-3 font-mono text-xs">
             <button id="copy-email-btn" type="button" class="px-4 py-3 rounded-xl theme-accent-btn font-medium">Copy Email</button>
             <a href="https://www.linkedin.com/in/luke-kretschman" target="_blank" rel="noopener noreferrer" class="px-4 py-3 rounded-xl theme-elevated border">LinkedIn ↗</a>
@@ -870,7 +701,20 @@
       document.getElementById('year').textContent = new Date().getFullYear();
 
       const switcher = document.getElementById('section-switcher');
+      const badge = document.getElementById('theme-badge');
       const views = document.querySelectorAll('.page-view');
+      const themeNames = {
+        home: 'Ocean Slate',
+        about: 'Forest Sage',
+        cv: 'Editorial Amber',
+        gis: 'Deep Reef GIS',
+        models: 'Cyber Telemetry',
+        research: 'Bubblegum CCA',
+        photography: 'Gallery Color',
+        darkroom: 'Safelight R/B/W',
+        posters: 'Fuchsia Gallery',
+        contact: 'Slate'
+      };
 
       function setRoute(route) {
         const target = document.getElementById(`view-${route}`) ? route : 'home';
@@ -878,6 +722,7 @@
         document.getElementById(`view-${target}`).classList.remove('hidden');
         document.body.setAttribute('data-theme', target);
         if (switcher) switcher.value = target;
+        if (badge) badge.textContent = themeNames[target] || 'Theme';
         window.scrollTo({ top: 0, behavior: 'instant' });
       }
 
