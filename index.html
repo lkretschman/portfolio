@@ -17,17 +17,14 @@
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
 
   <style>
-    /* Explicit section palettes (no Tailwind cascade fights) */
+    /* Explicit section palettes (6 sections + darkroom modal mode) */
     body[data-theme="home"]        { --bg:#0d131a; --card:#141d28; --border:#25384d; --accent:#38bdf8; --text:#eaf2f8; --muted:#97acc0; --font:'Plus Jakarta Sans',sans-serif; }
-    body[data-theme="about"]       { --bg:#0f1714; --card:#182420; --border:#2d4a3e; --accent:#34d399; --text:#eef7f3; --muted:#9dbab0; --font:'Fraunces',Georgia,serif; }
     body[data-theme="cv"]          { --bg:#16130f; --card:#231e18; --border:#4d402f; --accent:#fbbf24; --text:#faf6ef; --muted:#c4b6a1; --font:'Plus Jakarta Sans',sans-serif; }
     body[data-theme="gis"]         { --bg:#061a21; --card:#0c2934; --border:#14566e; --accent:#22d3ee; --text:#e3f8fc; --muted:#86c2d4; --font:'Space Grotesk',sans-serif; }
     body[data-theme="models"]      { --bg:#060a14; --card:#0e172a; --border:#2563eb; --accent:#60a5fa; --text:#e8f0ff; --muted:#8ea8db; --font:'JetBrains Mono',monospace; }
     body[data-theme="research"]    { --bg:#260d1e; --card:#3b142e; --border:#f472b6; --accent:#ff85c8; --text:#fff1f8; --muted:#f2b6d8; --font:'Fraunces',Georgia,serif; }
     body[data-theme="photography"] { --bg:#140e26; --card:#22183f; --border:#a855f7; --accent:#f472b6; --text:#faf5ff; --muted:#cbb8e8; --font:'Space Grotesk',sans-serif; }
     body[data-theme="darkroom"]    { --bg:#050505; --card:#0e0c0c; --border:#dc2626; --accent:#ef4444; --text:#ffffff; --muted:#d4d4d8; --font:'JetBrains Mono',monospace; }
-    body[data-theme="posters"]     { --bg:#1a1026; --card:#2a1a3d; --border:#c084fc; --accent:#e879f9; --text:#f9f3ff; --muted:#c8b4e3; --font:'Plus Jakarta Sans',sans-serif; }
-    body[data-theme="contact"]     { --bg:#0e1216; --card:#171e24; --border:#38bdf8; --accent:#7dd3fc; --text:#f1f5f9; --muted:#94a3b8; --font:'Plus Jakarta Sans',sans-serif; }
 
     body {
       background:
@@ -84,12 +81,8 @@
         <span class="theme-display text-base sm:text-lg">Luke Kretschman</span>
       </button>
 
-      <!-- Active Theme Badge + Top-Right Section Dropdown -->
+      <!-- Top-Right Section Dropdown + Home -->
       <div class="flex items-center gap-2.5 sm:gap-3">
-        <span id="theme-badge" class="hidden md:inline-flex items-center px-2.5 py-1 rounded-full border theme-accent-soft text-[11px] font-mono">
-          Ocean Slate
-        </span>
-
         <button
           type="button"
           data-route="home"
@@ -106,22 +99,18 @@
           style="color: var(--text);"
         >
           <option value="home">Menu: Homepage</option>
-          <option value="about">About Me</option>
           <option value="cv">CV &amp; Certifications</option>
           <option value="gis">GIS Portfolio</option>
-          <option value="models">3D Models (Tech)</option>
-          <option value="research">CCA Research (Pink)</option>
-          <option value="photography">Photography Series</option>
-          <option value="darkroom">Darkroom (R / B / W)</option>
-          <option value="posters">Posters</option>
-          <option value="contact">Contact</option>
+          <option value="models">3D Models</option>
+          <option value="research">CCA Research &amp; Posters</option>
+          <option value="photography">Photography</option>
         </select>
       </div>
     </div>
   </header>
 
   <main id="top">
-    <!-- ==================== HOMEPAGE HUB ==================== -->
+    <!-- ==================== 1. HOMEPAGE (WITH ABOUT ME) ==================== -->
     <section id="view-home" class="page-view py-14 sm:py-20">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
@@ -140,13 +129,17 @@
               Marine Data Scientist, GIS Analyst, 3D Coral Photogrammetry &amp; Photographer
             </p>
 
-            <p class="text-base theme-muted leading-relaxed max-w-2xl">
-              Select a section below or use the top-right menu to enter dedicated workspaces—each styled with its own color palette and typography.
-            </p>
+            <!-- About Me integrated directly on the Homepage -->
+            <div class="space-y-3 text-base theme-muted leading-relaxed max-w-2xl">
+              <p class="font-mono text-xs uppercase tracking-widest theme-accent-text">About Me</p>
+              <p>
+                Senior at <strong class="font-medium" style="color: var(--text);">Skidmore College</strong> majoring in Biology (Ecology) &amp; Environmental Science (<span class="font-mono text-xs theme-accent-text">3.89 GPA</span>). My work combines reef conservation research, reproducible GIS pipelines, 3D photogrammetry, and analog/digital photography.
+              </p>
+            </div>
 
             <div class="flex flex-wrap gap-3 pt-1">
               <button type="button" data-route="research" class="px-5 py-3 rounded-xl theme-accent-btn font-medium text-sm hover:opacity-90 transition-opacity">
-                CCA Research
+                CCA Research &amp; Posters
               </button>
               <button type="button" data-route="photography" class="px-5 py-3 rounded-xl theme-surface border theme-border font-medium text-sm hover:opacity-90 transition-opacity">
                 Photography
@@ -166,98 +159,55 @@
           </div>
         </div>
 
-        <!-- Section Menu Grid -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          <button type="button" data-route="about" class="text-left theme-surface border theme-border rounded-2xl p-6 space-y-2 hover:scale-[1.01] transition-transform">
-            <span class="font-mono text-xs text-emerald-400">01 • FOREST SAGE</span>
-            <h2 class="theme-display text-xl font-semibold">About Me</h2>
-            <p class="text-sm theme-muted">Ecology background, leadership pillars, and core toolkit.</p>
+        <!-- Section Menu Grid (5 destination sections) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <button type="button" data-route="cv" class="text-left theme-surface border theme-border rounded-2xl p-5 space-y-2 hover:scale-[1.01] transition-transform">
+            <h2 class="theme-display text-lg font-semibold">CV &amp; Certifications</h2>
+            <p class="text-xs theme-muted">Experience, education, and PDF.</p>
           </button>
 
-          <button type="button" data-route="cv" class="text-left theme-surface border theme-border rounded-2xl p-6 space-y-2 hover:scale-[1.01] transition-transform">
-            <span class="font-mono text-xs text-amber-400">02 • ARCHIVE</span>
-            <h2 class="theme-display text-xl font-semibold">CV &amp; Certifications</h2>
-            <p class="text-sm theme-muted">Experience (including SGA Photographer), education, and PDF.</p>
+          <button type="button" data-route="gis" class="text-left theme-surface border theme-border rounded-2xl p-5 space-y-2 hover:scale-[1.01] transition-transform">
+            <h2 class="theme-display text-lg font-semibold">GIS Portfolio</h2>
+            <p class="text-xs theme-muted">StoryMaps and spatial projects.</p>
           </button>
 
-          <button type="button" data-route="gis" class="text-left theme-surface border theme-border rounded-2xl p-6 space-y-2 hover:scale-[1.01] transition-transform">
-            <span class="font-mono text-xs text-cyan-400">03 • OCEAN &amp; SPATIAL</span>
-            <h2 class="theme-display text-xl font-semibold">GIS Portfolio</h2>
-            <p class="text-sm theme-muted">ArcGIS StoryMaps and spatial restoration projects.</p>
+          <button type="button" data-route="models" class="text-left theme-surface border theme-border rounded-2xl p-5 space-y-2 hover:scale-[1.01] transition-transform">
+            <h2 class="theme-display text-lg font-semibold">3D Models</h2>
+            <p class="text-xs theme-muted">LiDAR viewer &amp; Sketchfab.</p>
           </button>
 
-          <button type="button" data-route="models" class="text-left theme-surface border theme-border rounded-2xl p-6 space-y-2 hover:scale-[1.01] transition-transform">
-            <span class="font-mono text-xs text-blue-400">04 • TELEMETRY</span>
-            <h2 class="theme-display text-xl font-semibold">3D Models</h2>
-            <p class="text-sm theme-muted">Inline LiDAR coral viewer, CCRED archive, and Sketchfab.</p>
+          <button type="button" data-route="research" class="text-left theme-surface border theme-border rounded-2xl p-5 space-y-2 hover:scale-[1.01] transition-transform">
+            <h2 class="theme-display text-lg font-semibold">Posters</h2>
+            <p class="text-xs theme-muted">CCA research &amp; conference posters.</p>
           </button>
 
-          <button type="button" data-route="research" class="text-left theme-surface border theme-border rounded-2xl p-6 space-y-2 hover:scale-[1.01] transition-transform">
-            <span class="font-mono text-xs text-pink-400">05 • BUBBLEGUM CCA</span>
-            <h2 class="theme-display text-xl font-semibold">CCA Research</h2>
-            <p class="text-sm theme-muted">Coral reef conservation, CCRED lab work, and field notes.</p>
-          </button>
-
-          <button type="button" data-route="photography" class="text-left theme-surface border theme-border rounded-2xl p-6 space-y-2 hover:scale-[1.01] transition-transform">
-            <span class="font-mono text-xs text-fuchsia-400">06 • COLOR SERIES</span>
-            <h2 class="theme-display text-xl font-semibold">Photography</h2>
-            <p class="text-sm theme-muted">Dreamscapes, Layers of Care, and Refracted Space filmstrips.</p>
-          </button>
-
-          <button type="button" data-route="darkroom" class="text-left theme-surface border theme-border rounded-2xl p-6 space-y-2 hover:scale-[1.01] transition-transform">
-            <span class="font-mono text-xs text-red-500">07 • SAFELIGHT R/B/W</span>
-            <h2 class="theme-display text-xl font-semibold">Maine Media Darkroom</h2>
-            <p class="text-sm theme-muted">Red, black, and silver-white analog darkroom filmstrip.</p>
-          </button>
-
-          <button type="button" data-route="posters" class="text-left theme-surface border theme-border rounded-2xl p-6 space-y-2 hover:scale-[1.01] transition-transform">
-            <span class="font-mono text-xs text-purple-300">08 • PUBLICATIONS</span>
-            <h2 class="theme-display text-xl font-semibold">Posters &amp; Contact</h2>
-            <p class="text-sm theme-muted">Zoomable PDF/PNG research posters and direct contact.</p>
+          <button type="button" data-route="photography" class="text-left theme-surface border theme-border rounded-2xl p-5 space-y-2 hover:scale-[1.01] transition-transform">
+            <h2 class="theme-display text-lg font-semibold">Photography</h2>
+            <p class="text-xs theme-muted">Series &amp; Maine Media Darkroom.</p>
           </button>
         </div>
-      </div>
-    </section>
 
-    <!-- ==================== 01. ABOUT ==================== -->
-    <section id="view-about" class="page-view hidden py-16">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-        <div class="flex flex-wrap items-end justify-between gap-4 border-b theme-border pb-6">
-          <div class="space-y-2">
-            <p class="font-mono text-xs uppercase tracking-widest theme-accent-text">01 / About Me</p>
-            <h2 class="theme-display text-3xl sm:text-4xl font-semibold">Ecology, Spatial Data &amp; Craft</h2>
-          </div>
-          <button type="button" data-route="home" class="px-4 py-2 rounded-xl theme-accent-soft border text-xs font-mono">← Homepage</button>
-        </div>
-
-        <p class="theme-muted leading-relaxed max-w-3xl">
-          Senior at <strong class="font-medium" style="color: var(--text);">Skidmore College</strong> majoring in Biology (Ecology) &amp; Environmental Science (<span class="font-mono text-xs theme-accent-text">3.89 GPA</span>). My work combines reef conservation research, reproducible GIS pipelines, 3D photogrammetry, and analog/digital photography.
-        </p>
-
+        <!-- About Highlights & Toolkit -->
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-          <article class="theme-surface border theme-border rounded-2xl p-6 space-y-2.5">
-            <p class="font-mono text-xs theme-accent-text">RESEARCH</p>
-            <h3 class="theme-display text-lg font-medium">CCRED / Coast to Corals</h3>
-            <p class="text-sm theme-muted">Photogrammetry, CoralNet benthic classification, VR reef modules, and 3D coral archive.</p>
+          <article class="theme-surface border theme-border rounded-2xl p-5 space-y-2">
+            <h3 class="theme-display text-base font-medium">CCRED / Coast to Corals</h3>
+            <p class="text-xs theme-muted">Photogrammetry, CoralNet benthic classification, VR reef modules, and 3D coral archive.</p>
           </article>
-          <article class="theme-surface border theme-border rounded-2xl p-6 space-y-2.5">
-            <p class="font-mono text-xs theme-accent-text">DIGITAL SCHOLARSHIP</p>
-            <h3 class="theme-display text-lg font-medium">LEDS VR Leadership</h3>
-            <p class="text-sm theme-muted">Leading immersive virtual reality, Bootlebox AI pilot workflows, and spatial media.</p>
+          <article class="theme-surface border theme-border rounded-2xl p-5 space-y-2">
+            <h3 class="theme-display text-base font-medium">LEDS VR Leadership</h3>
+            <p class="text-xs theme-muted">Leading immersive virtual reality, Bootlebox AI pilot workflows, and spatial media.</p>
           </article>
-          <article class="theme-surface border theme-border rounded-2xl p-6 space-y-2.5">
-            <p class="font-mono text-xs theme-accent-text">WATERSHED ACTION</p>
-            <h3 class="theme-display text-lg font-medium">Gunpowder Riverkeeper</h3>
-            <p class="text-sm theme-muted">230+ field hours of water quality and E. coli monitoring and volunteer coordination.</p>
+          <article class="theme-surface border theme-border rounded-2xl p-5 space-y-2">
+            <h3 class="theme-display text-base font-medium">Gunpowder Riverkeeper</h3>
+            <p class="text-xs theme-muted">230+ field hours of water quality and E. coli monitoring and volunteer coordination.</p>
           </article>
-          <article class="theme-surface border theme-border rounded-2xl p-6 space-y-2.5">
-            <p class="font-mono text-xs theme-accent-text">ANALOG CRAFT</p>
-            <h3 class="theme-display text-lg font-medium">Maine Media Fellowship</h3>
-            <p class="text-sm theme-muted">Darkroom fellowship training in silver-gelatin printing and documentary editing.</p>
+          <article class="theme-surface border theme-border rounded-2xl p-5 space-y-2">
+            <h3 class="theme-display text-base font-medium">Maine Media Fellowship</h3>
+            <p class="text-xs theme-muted">Darkroom fellowship training in silver-gelatin printing and documentary editing.</p>
           </article>
         </div>
 
-        <div class="theme-surface border theme-border rounded-2xl p-5 flex flex-wrap gap-2">
+        <div class="theme-surface border theme-border rounded-2xl p-4 flex flex-wrap gap-2">
           <span class="px-3 py-1 rounded-full text-xs font-mono theme-elevated border theme-border">ArcGIS Pro &amp; QGIS</span>
           <span class="px-3 py-1 rounded-full text-xs font-mono theme-elevated border theme-border">Agisoft Metashape</span>
           <span class="px-3 py-1 rounded-full text-xs font-mono theme-elevated border theme-border">CoralNet &amp; CPCe</span>
@@ -269,12 +219,12 @@
       </div>
     </section>
 
-    <!-- ==================== 02. CV ==================== -->
+    <!-- ==================== 2. CV ==================== -->
     <section id="view-cv" class="page-view hidden py-16">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         <div class="flex flex-wrap items-end justify-between gap-4 border-b theme-border pb-6">
           <div class="space-y-2">
-            <p class="font-mono text-xs uppercase tracking-widest theme-accent-text">02 / Curriculum Vitae</p>
+            <p class="font-mono text-xs uppercase tracking-widest theme-accent-text">Curriculum Vitae</p>
             <h2 class="theme-display text-3xl sm:text-4xl font-semibold">Experience &amp; Certifications</h2>
           </div>
           <div class="flex gap-3">
@@ -333,12 +283,12 @@
       </div>
     </section>
 
-    <!-- ==================== 03. GIS PORTFOLIO ==================== -->
+    <!-- ==================== 3. GIS PORTFOLIO ==================== -->
     <section id="view-gis" class="page-view hidden py-16">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         <div class="flex flex-wrap items-end justify-between gap-4 border-b theme-border pb-6">
           <div class="space-y-2">
-            <p class="font-mono text-xs uppercase tracking-widest theme-accent-text">03 / GIS Portfolio</p>
+            <p class="font-mono text-xs uppercase tracking-widest theme-accent-text">GIS Portfolio</p>
             <h2 class="theme-display text-3xl sm:text-4xl font-semibold">Spatial Analysis &amp; Mapping</h2>
           </div>
           <div class="flex gap-3">
@@ -369,12 +319,12 @@
       </div>
     </section>
 
-    <!-- ==================== 04. 3D MODELS (TECH) ==================== -->
+    <!-- ==================== 4. 3D MODELS ==================== -->
     <section id="view-models" class="page-view hidden py-16">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         <div class="flex flex-wrap items-end justify-between gap-4 border-b theme-border pb-6">
           <div class="space-y-2">
-            <p class="font-mono text-xs uppercase tracking-widest theme-accent-text">04 / 3D Models • Telemetry</p>
+            <p class="font-mono text-xs uppercase tracking-widest theme-accent-text">3D Models</p>
             <h2 class="theme-display text-3xl sm:text-4xl font-semibold">Photogrammetry &amp; LiDAR</h2>
           </div>
           <button type="button" data-route="home" class="px-4 py-2 rounded-xl theme-accent-soft border text-xs font-mono">← Homepage</button>
@@ -414,13 +364,13 @@
       </div>
     </section>
 
-    <!-- ==================== 05. CCA RESEARCH (BUBBLEGUM PINK) ==================== -->
+    <!-- ==================== 5. CCA RESEARCH & POSTERS (COMBINED) ==================== -->
     <section id="view-research" class="page-view hidden py-16">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         <div class="flex flex-wrap items-end justify-between gap-4 border-b theme-border pb-6">
           <div class="space-y-2">
-            <p class="font-mono text-xs uppercase tracking-widest theme-accent-text">05 / CCA Research</p>
-            <h2 class="theme-display text-3xl sm:text-4xl font-semibold">Crustose Coralline Algae &amp; Reef Ecology</h2>
+            <p class="font-mono text-xs uppercase tracking-widest theme-accent-text">CCA Research &amp; Posters</p>
+            <h2 class="theme-display text-3xl sm:text-4xl font-semibold">Crustose Coralline Algae Research &amp; Posters</h2>
           </div>
           <button type="button" data-route="home" class="px-4 py-2 rounded-xl theme-accent-soft border text-xs font-mono">← Homepage</button>
         </div>
@@ -443,21 +393,43 @@
             <a href="https://academics.skidmore.edu/blogs/ccred-3dmodel-aquarium/" target="_blank" rel="noopener noreferrer" class="inline-block text-xs font-mono theme-accent-text hover:underline pt-2">Visit CCRED Lab Archives ↗</a>
           </article>
         </div>
+
+        <div class="space-y-5">
+          <h3 class="theme-display text-2xl font-semibold">Posters</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <button type="button" data-poster-src="assets/poster-1-horizontal.pdf" data-poster-type="pdf" data-poster-title="Poster 01" data-poster-meta="Conference Poster • PDF" class="poster-card text-left theme-surface border theme-border rounded-2xl p-4 space-y-3">
+              <div class="aspect-[4/3] w-full rounded-xl overflow-hidden border theme-border bg-[#120d17]"><img src="assets/poster-1-thumb.jpg" alt="Poster 01 thumbnail" class="w-full h-full object-cover" /></div>
+              <div class="text-xs font-mono flex justify-between"><span>POSTER 01</span><span class="theme-accent-text">Inspect ↗</span></div>
+            </button>
+
+            <button type="button" data-poster-src="assets/poster-2-horizontal.pdf" data-poster-type="pdf" data-poster-title="Poster 02" data-poster-meta="Conference Poster • PDF" class="poster-card text-left theme-surface border theme-border rounded-2xl p-4 space-y-3">
+              <div class="aspect-[4/3] w-full rounded-xl overflow-hidden border theme-border bg-[#120d17]"><img src="assets/poster-2-thumb.jpg" alt="Poster 02 thumbnail" class="w-full h-full object-cover" /></div>
+              <div class="text-xs font-mono flex justify-between"><span>POSTER 02</span><span class="theme-accent-text">Inspect ↗</span></div>
+            </button>
+
+            <button type="button" data-poster-src="assets/poster-3-horizontal.png" data-poster-type="image" data-poster-title="Poster 03" data-poster-meta="Conference Poster • PNG" class="poster-card text-left theme-surface border theme-border rounded-2xl p-4 space-y-3">
+              <div class="aspect-[4/3] w-full rounded-xl overflow-hidden border theme-border bg-[#120d17]"><img src="assets/poster-3-horizontal.png" alt="Poster 03" class="w-full h-full object-cover" /></div>
+              <div class="text-xs font-mono flex justify-between"><span>POSTER 03</span><span class="theme-accent-text">Inspect ↗</span></div>
+            </button>
+
+            <button type="button" data-poster-src="assets/poster-1-vertical.pdf" data-poster-type="pdf" data-poster-title="Poster 04" data-poster-meta="Conference Poster • PDF" class="poster-card text-left theme-surface border theme-border rounded-2xl p-4 space-y-3">
+              <div class="aspect-[4/3] w-full rounded-xl overflow-hidden border theme-border bg-[#120d17]"><img src="assets/poster-4-thumb.jpg" alt="Poster 04 thumbnail" class="w-full h-full object-cover" /></div>
+              <div class="text-xs font-mono flex justify-between"><span>POSTER 04</span><span class="theme-accent-text">Inspect ↗</span></div>
+            </button>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- ==================== 06. PHOTOGRAPHY (COLORFUL SERIES) ==================== -->
+    <!-- ==================== 6. PHOTOGRAPHY (WITH MAINE MEDIA DARKROOM SUBSECTION) ==================== -->
     <section id="view-photography" class="page-view hidden py-16">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         <div class="flex flex-wrap items-end justify-between gap-4 border-b theme-border pb-6">
           <div class="space-y-2">
-            <p class="font-mono text-xs uppercase tracking-widest theme-accent-text">06 / Photography</p>
-            <h2 class="theme-display text-3xl sm:text-4xl font-semibold">Color Series Filmstrips</h2>
+            <p class="font-mono text-xs uppercase tracking-widest theme-accent-text">Photography</p>
+            <h2 class="theme-display text-3xl sm:text-4xl font-semibold">Series Filmstrips</h2>
           </div>
-          <div class="flex gap-3">
-            <button type="button" data-route="darkroom" class="px-4 py-2 rounded-xl theme-elevated border theme-border text-xs font-mono">Darkroom (R/B/W) →</button>
-            <button type="button" data-route="home" class="px-4 py-2 rounded-xl theme-accent-soft border text-xs font-mono">← Homepage</button>
-          </div>
+          <button type="button" data-route="home" class="px-4 py-2 rounded-xl theme-accent-soft border text-xs font-mono">← Homepage</button>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -557,103 +529,50 @@
             </div>
           </button>
         </div>
-      </div>
-    </section>
 
-    <!-- ==================== 07. MAINE MEDIA DARKROOM (RED / BLACK / WHITE) ==================== -->
-    <section id="view-darkroom" class="page-view hidden py-16">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-        <div class="flex flex-wrap items-end justify-between gap-4 border-b theme-border pb-6">
-          <div class="space-y-2">
-            <p class="font-mono text-xs uppercase tracking-widest theme-accent-text">07 / Safelight Lab</p>
-            <h2 class="theme-display text-3xl sm:text-4xl font-semibold">Maine Media Darkroom</h2>
+        <!-- Subsection: Maine Media Darkroom -->
+        <div class="theme-surface border theme-border rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+          <div class="space-y-1.5">
+            <h3 class="theme-display text-2xl font-semibold">Analog Darkroom Subsection</h3>
+            <p class="text-sm theme-muted">Silver-gelatin prints inspected in a safelight red, black, and white filmstrip.</p>
           </div>
-          <button type="button" data-route="home" class="px-4 py-2 rounded-xl theme-accent-soft border text-xs font-mono">← Homepage</button>
-        </div>
-
-        <button
-          type="button"
-          data-title="Maine Media Darkroom"
-          data-meta="Silver Gelatin • Red / Black / White"
-          data-grad="from-red-950 via-zinc-950 to-black"
-          data-frames='[
-            {"src":"assets/darkroom-01.jpg","caption":"Darkroom Print 01"},
-            {"src":"assets/darkroom-02.jpg","caption":"Darkroom Print 02"},
-            {"src":"assets/darkroom-03.jpg","caption":"Darkroom Print 03"}
-          ]'
-          class="filmstrip-card w-full max-w-2xl text-left theme-surface border theme-border rounded-2xl overflow-hidden"
-        >
-          <div class="aspect-[16/10] w-full bg-gradient-to-br from-red-950 via-zinc-950 to-black overflow-hidden">
-            <img src="assets/darkroom-01.jpg" alt="Maine Media Darkroom" class="w-full h-full object-cover grayscale contrast-125" onerror="this.classList.add('hidden')" />
-          </div>
-          <div class="p-5 flex justify-between items-center">
-            <div><h3 class="theme-display text-lg font-medium">Open Darkroom Filmstrip</h3><p class="font-mono text-xs theme-muted">Analog prints</p></div>
-            <span class="font-mono text-xs theme-accent-text">Inspect →</span>
-          </div>
-        </button>
-      </div>
-    </section>
-
-    <!-- ==================== 08. POSTERS ==================== -->
-    <section id="view-posters" class="page-view hidden py-16">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-        <div class="flex flex-wrap items-end justify-between gap-4 border-b theme-border pb-6">
-          <div class="space-y-2">
-            <p class="font-mono text-xs uppercase tracking-widest theme-accent-text">08 / Posters</p>
-            <h2 class="theme-display text-3xl sm:text-4xl font-semibold">Research &amp; Conference Posters</h2>
-          </div>
-          <button type="button" data-route="home" class="px-4 py-2 rounded-xl theme-accent-soft border text-xs font-mono">← Homepage</button>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <button type="button" data-poster-src="assets/poster-1-horizontal.pdf" data-poster-type="pdf" data-poster-title="Poster 01" data-poster-meta="Conference Poster • PDF" class="poster-card text-left theme-surface border theme-border rounded-2xl p-4 space-y-3">
-            <div class="aspect-[4/3] w-full rounded-xl overflow-hidden border theme-border bg-[#120d17]"><img src="assets/poster-1-thumb.jpg" alt="Poster 01 thumbnail" class="w-full h-full object-cover" /></div>
-            <div class="text-xs font-mono flex justify-between"><span>POSTER 01</span><span class="theme-accent-text">Inspect ↗</span></div>
+          <button
+            type="button"
+            data-title="Maine Media Darkroom"
+            data-meta="Analog Prints"
+            data-grad="from-red-950 via-zinc-950 to-black"
+            data-theme-override="darkroom"
+            data-frames='[
+              {"src":"assets/darkroom-01.jpg","caption":"Darkroom Print 01"},
+              {"src":"assets/darkroom-02.jpg","caption":"Darkroom Print 02"},
+              {"src":"assets/darkroom-03.jpg","caption":"Darkroom Print 03"}
+            ]'
+            class="filmstrip-card px-8 py-4 rounded-2xl bg-red-600 text-white font-mono text-base font-semibold hover:bg-red-500 transition-colors shrink-0 shadow-lg"
+          >
+            Maine Media Darkroom →
           </button>
-
-          <button type="button" data-poster-src="assets/poster-2-horizontal.pdf" data-poster-type="pdf" data-poster-title="Poster 02" data-poster-meta="Conference Poster • PDF" class="poster-card text-left theme-surface border theme-border rounded-2xl p-4 space-y-3">
-            <div class="aspect-[4/3] w-full rounded-xl overflow-hidden border theme-border bg-[#120d17]"><img src="assets/poster-2-thumb.jpg" alt="Poster 02 thumbnail" class="w-full h-full object-cover" /></div>
-            <div class="text-xs font-mono flex justify-between"><span>POSTER 02</span><span class="theme-accent-text">Inspect ↗</span></div>
-          </button>
-
-          <button type="button" data-poster-src="assets/poster-3-horizontal.png" data-poster-type="image" data-poster-title="Poster 03" data-poster-meta="Conference Poster • PNG" class="poster-card text-left theme-surface border theme-border rounded-2xl p-4 space-y-3">
-            <div class="aspect-[4/3] w-full rounded-xl overflow-hidden border theme-border bg-[#120d17]"><img src="assets/poster-3-horizontal.png" alt="Poster 03" class="w-full h-full object-cover" /></div>
-            <div class="text-xs font-mono flex justify-between"><span>POSTER 03</span><span class="theme-accent-text">Inspect ↗</span></div>
-          </button>
-
-          <button type="button" data-poster-src="assets/poster-1-vertical.pdf" data-poster-type="pdf" data-poster-title="Poster 04" data-poster-meta="Conference Poster • PDF" class="poster-card text-left theme-surface border theme-border rounded-2xl p-4 space-y-3">
-            <div class="aspect-[4/3] w-full rounded-xl overflow-hidden border theme-border bg-[#120d17]"><img src="assets/poster-4-thumb.jpg" alt="Poster 04 thumbnail" class="w-full h-full object-cover" /></div>
-            <div class="text-xs font-mono flex justify-between"><span>POSTER 04</span><span class="theme-accent-text">Inspect ↗</span></div>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 09. CONTACT ==================== -->
-    <section id="view-contact" class="page-view hidden py-16">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-        <div class="flex flex-wrap items-end justify-between gap-4 border-b theme-border pb-6">
-          <div class="space-y-2">
-            <p class="font-mono text-xs uppercase tracking-widest theme-accent-text">09 / Contact</p>
-            <h2 class="theme-display text-3xl sm:text-4xl font-semibold">Collaborations &amp; Inquiries</h2>
-          </div>
-          <button type="button" data-route="home" class="px-4 py-2 rounded-xl theme-accent-soft border text-xs font-mono">← Homepage</button>
-        </div>
-
-        <div class="theme-surface border theme-border rounded-2xl p-8 flex flex-wrap items-center justify-between gap-6">
-          <p class="text-sm theme-muted">Email: <span class="font-mono" style="color: var(--text);">lukekretschman@gmail.com</span></p>
-          <div class="flex flex-wrap gap-3 font-mono text-xs">
-            <button id="copy-email-btn" type="button" class="px-4 py-3 rounded-xl theme-accent-btn font-medium">Copy Email</button>
-            <a href="https://www.linkedin.com/in/luke-kretschman" target="_blank" rel="noopener noreferrer" class="px-4 py-3 rounded-xl theme-elevated border">LinkedIn ↗</a>
-            <a href="https://arcg.is/n1HiT2" target="_blank" rel="noopener noreferrer" class="px-4 py-3 rounded-xl theme-elevated border">GIS Portfolio ↗</a>
-            <a href="https://academics.skidmore.edu/blogs/ccred-3dmodel-aquarium/" target="_blank" rel="noopener noreferrer" class="px-4 py-3 rounded-xl theme-elevated border">CCRED Lab Archives ↗</a>
-          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-xs theme-muted flex justify-between border-t theme-border">
+  <!-- Persistent Contact Section (Shown on Homepage & Every Section) -->
+  <section id="contact" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-10 no-print">
+    <div class="theme-surface border theme-border rounded-2xl p-6 sm:p-8 flex flex-wrap items-center justify-between gap-6">
+      <div class="space-y-1">
+        <p class="font-mono text-xs uppercase tracking-widest theme-accent-text">Contact</p>
+        <p class="text-sm theme-muted">Email: <span class="font-mono" style="color: var(--text);">lukekretschman@gmail.com</span></p>
+      </div>
+      <div class="flex flex-wrap gap-3 font-mono text-xs">
+        <button id="copy-email-btn" type="button" class="px-4 py-2.5 rounded-xl theme-accent-btn font-medium">Copy Email</button>
+        <a href="https://www.linkedin.com/in/luke-kretschman" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl theme-elevated border">LinkedIn ↗</a>
+        <a href="https://arcg.is/n1HiT2" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl theme-elevated border">GIS Portfolio ↗</a>
+        <a href="https://academics.skidmore.edu/blogs/ccred-3dmodel-aquarium/" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl theme-elevated border">CCRED Lab Archives ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-xs theme-muted flex justify-between border-t theme-border">
     <p>© <span id="year"></span> Luke Kretschman.</p>
     <button type="button" data-route="home" class="font-mono theme-accent-text hover:underline">Back to Menu</button>
   </footer>
@@ -701,28 +620,16 @@
       document.getElementById('year').textContent = new Date().getFullYear();
 
       const switcher = document.getElementById('section-switcher');
-      const badge = document.getElementById('theme-badge');
       const views = document.querySelectorAll('.page-view');
-      const themeNames = {
-        home: 'Ocean Slate',
-        about: 'Forest Sage',
-        cv: 'Editorial Amber',
-        gis: 'Deep Reef GIS',
-        models: 'Cyber Telemetry',
-        research: 'Bubblegum CCA',
-        photography: 'Gallery Color',
-        darkroom: 'Safelight R/B/W',
-        posters: 'Fuchsia Gallery',
-        contact: 'Slate'
-      };
+      let currentRoute = 'home';
 
       function setRoute(route) {
         const target = document.getElementById(`view-${route}`) ? route : 'home';
+        currentRoute = target;
         views.forEach((v) => v.classList.add('hidden'));
         document.getElementById(`view-${target}`).classList.remove('hidden');
         document.body.setAttribute('data-theme', target);
         if (switcher) switcher.value = target;
-        if (badge) badge.textContent = themeNames[target] || 'Theme';
         window.scrollTo({ top: 0, behavior: 'instant' });
       }
 
@@ -744,11 +651,13 @@
       let activeFrames = [];
       let activeIndex = 0;
       let activeGrad = 'from-fuchsia-950 via-rose-950 to-slate-950';
+      let isDarkroomModal = false;
 
       function renderFilmstrip() {
         const current = activeFrames[activeIndex] || {};
+        const imgFilter = isDarkroomModal ? 'grayscale contrast-125' : '';
         modalFrame.className = `w-full h-full bg-gradient-to-br ${activeGrad} flex items-center justify-center overflow-hidden`;
-        modalFrame.innerHTML = current.src ? `<img src="${current.src}" alt="" class="w-full h-full object-contain" />` : '';
+        modalFrame.innerHTML = current.src ? `<img src="${current.src}" alt="" class="w-full h-full object-contain ${imgFilter}" />` : '';
         modalCaption.textContent = current.caption || '';
         counterEl.textContent = `${activeIndex + 1} / ${activeFrames.length}`;
         trackEl.innerHTML = '';
@@ -756,7 +665,7 @@
           const thumb = document.createElement('button');
           thumb.type = 'button';
           thumb.className = `snap-start shrink-0 w-28 aspect-[4/3] rounded-lg overflow-hidden border ${idx === activeIndex ? 'ring-2 ring-white/60 border-white' : 'opacity-65 hover:opacity-100 border-white/20'}`;
-          thumb.innerHTML = `<img src="${frame.src}" alt="" class="w-full h-full object-cover" />`;
+          thumb.innerHTML = `<img src="${frame.src}" alt="" class="w-full h-full object-cover ${imgFilter}" />`;
           thumb.addEventListener('click', () => { activeIndex = idx; renderFilmstrip(); });
           trackEl.appendChild(thumb);
         });
@@ -768,6 +677,15 @@
         renderFilmstrip();
       }
 
+      function closeFilmstripModal() {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        if (isDarkroomModal) {
+          isDarkroomModal = false;
+          document.body.setAttribute('data-theme', currentRoute);
+        }
+      }
+
       document.querySelectorAll('.filmstrip-card').forEach((card) => {
         card.addEventListener('click', () => {
           modalTitle.textContent = card.dataset.title || '';
@@ -775,6 +693,8 @@
           activeGrad = card.dataset.grad || activeGrad;
           activeFrames = JSON.parse(card.dataset.frames || '[]');
           activeIndex = 0;
+          isDarkroomModal = card.dataset.themeOverride === 'darkroom';
+          if (isDarkroomModal) document.body.setAttribute('data-theme', 'darkroom');
           renderFilmstrip();
           modal.classList.remove('hidden');
           modal.classList.add('flex');
@@ -783,7 +703,7 @@
 
       document.getElementById('filmstrip-prev').addEventListener('click', () => stepFrame(-1));
       document.getElementById('filmstrip-next').addEventListener('click', () => stepFrame(1));
-      document.getElementById('lightbox-close').addEventListener('click', () => { modal.classList.add('hidden'); modal.classList.remove('flex'); });
+      document.getElementById('lightbox-close').addEventListener('click', closeFilmstripModal);
 
       // Poster modal
       const posterModal = document.getElementById('poster-modal');
@@ -827,7 +747,7 @@
       document.addEventListener('keydown', (e) => {
         if (!posterModal.classList.contains('hidden') && e.key === 'Escape') { posterModal.classList.add('hidden'); posterModal.classList.remove('flex'); }
         if (!modal.classList.contains('hidden')) {
-          if (e.key === 'Escape') { modal.classList.add('hidden'); modal.classList.remove('flex'); }
+          if (e.key === 'Escape') closeFilmstripModal();
           if (e.key === 'ArrowLeft') stepFrame(-1);
           if (e.key === 'ArrowRight') stepFrame(1);
         }
