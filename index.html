@@ -57,6 +57,23 @@
     .theme-border { border-color: var(--border) !important; }
     .theme-muted { color: var(--muted) !important; }
 
+    /* Dedicated bubblegum pink lock for CCA Research & Posters */
+    .pink-section {
+      --card: #3b142e;
+      --border: #f472b6;
+      --accent: #ff85c8;
+      --text: #fff1f8;
+      --muted: #f2b6d8;
+      --font: 'Fraunces', Georgia, serif;
+    }
+
+    /* Homepage tile accent styling */
+    .home-tile-cv         { border-color: rgba(251, 191, 36, 0.45) !important; box-shadow: inset 0 2px 0 #fbbf24; }
+    .home-tile-gis        { border-color: rgba(34, 211, 238, 0.45) !important; box-shadow: inset 0 2px 0 #22d3ee; }
+    .home-tile-models     { border-color: rgba(96, 165, 250, 0.45) !important; box-shadow: inset 0 2px 0 #60a5fa; }
+    .home-tile-research   { border-color: rgba(244, 114, 182, 0.55) !important; box-shadow: inset 0 2px 0 #ff85c8; }
+    .home-tile-photography{ border-color: rgba(192, 132, 252, 0.5) !important; box-shadow: inset 0 2px 0 #e879f9; }
+
     model-viewer {
       width: 100%;
       height: 290px;
@@ -159,30 +176,30 @@
           </div>
         </div>
 
-        <!-- Section Menu Grid (5 destination sections) -->
+        <!-- Section Menu Grid (Colored per section theme) -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-          <button type="button" data-route="cv" class="text-left theme-surface border theme-border rounded-2xl p-5 space-y-2 hover:scale-[1.01] transition-transform">
-            <h2 class="theme-display text-lg font-semibold">CV &amp; Certifications</h2>
-            <p class="text-xs theme-muted">Experience, education, and PDF.</p>
+          <button type="button" data-route="cv" class="home-tile-cv text-left theme-surface border rounded-2xl p-5 space-y-2 hover:scale-[1.01] transition-transform">
+            <h2 class="theme-display text-lg font-semibold text-amber-300">CV &amp; Certifications</h2>
+            <p class="text-xs theme-muted">Experience, skills, and PDF.</p>
           </button>
 
-          <button type="button" data-route="gis" class="text-left theme-surface border theme-border rounded-2xl p-5 space-y-2 hover:scale-[1.01] transition-transform">
-            <h2 class="theme-display text-lg font-semibold">GIS Portfolio</h2>
+          <button type="button" data-route="gis" class="home-tile-gis text-left theme-surface border rounded-2xl p-5 space-y-2 hover:scale-[1.01] transition-transform">
+            <h2 class="theme-display text-lg font-semibold text-cyan-300">GIS Portfolio</h2>
             <p class="text-xs theme-muted">StoryMaps and spatial projects.</p>
           </button>
 
-          <button type="button" data-route="models" class="text-left theme-surface border theme-border rounded-2xl p-5 space-y-2 hover:scale-[1.01] transition-transform">
-            <h2 class="theme-display text-lg font-semibold">3D Models</h2>
-            <p class="text-xs theme-muted">LiDAR viewer &amp; Sketchfab.</p>
+          <button type="button" data-route="models" class="home-tile-models text-left theme-surface border rounded-2xl p-5 space-y-2 hover:scale-[1.01] transition-transform">
+            <h2 class="theme-display text-lg font-semibold text-blue-300">3D Models</h2>
+            <p class="text-xs theme-muted">VR modules, LiDAR &amp; Sketchfab.</p>
           </button>
 
-          <button type="button" data-route="research" class="text-left theme-surface border theme-border rounded-2xl p-5 space-y-2 hover:scale-[1.01] transition-transform">
-            <h2 class="theme-display text-lg font-semibold">Posters</h2>
+          <button type="button" data-route="research" class="home-tile-research text-left theme-surface border rounded-2xl p-5 space-y-2 hover:scale-[1.01] transition-transform">
+            <h2 class="theme-display text-lg font-semibold text-pink-300">Posters</h2>
             <p class="text-xs theme-muted">CCA research &amp; conference posters.</p>
           </button>
 
-          <button type="button" data-route="photography" class="text-left theme-surface border theme-border rounded-2xl p-5 space-y-2 hover:scale-[1.01] transition-transform">
-            <h2 class="theme-display text-lg font-semibold">Photography</h2>
+          <button type="button" data-route="photography" class="home-tile-photography text-left theme-surface border rounded-2xl p-5 space-y-2 hover:scale-[1.01] transition-transform">
+            <h2 class="theme-display text-lg font-semibold text-fuchsia-300">Photography</h2>
             <p class="text-xs theme-muted">Series &amp; Maine Media Darkroom.</p>
           </button>
         </div>
@@ -225,11 +242,17 @@
         <div class="flex flex-wrap items-end justify-between gap-4 border-b theme-border pb-6">
           <div class="space-y-2">
             <p class="font-mono text-xs uppercase tracking-widest theme-accent-text">Curriculum Vitae</p>
-            <h2 class="theme-display text-3xl sm:text-4xl font-semibold">Experience &amp; Certifications</h2>
+            <h2 class="theme-display text-3xl sm:text-4xl font-semibold">Experience, Skills &amp; Certifications</h2>
           </div>
-          <div class="flex gap-3">
-            <a href="assets/cv.pdf" class="px-4 py-2 rounded-xl theme-accent-btn text-xs font-mono font-medium">Download CV PDF</a>
-            <button type="button" data-route="home" class="px-4 py-2 rounded-xl theme-accent-soft border text-xs font-mono">← Homepage</button>
+          <div class="flex flex-wrap items-center gap-3">
+            <a
+              href="assets/cv.pdf"
+              download
+              class="px-6 py-3 rounded-xl theme-accent-btn text-sm font-mono font-semibold shadow-lg hover:opacity-90 transition-opacity"
+            >
+              Download CV PDF ↓
+            </a>
+            <button type="button" data-route="home" class="px-4 py-2.5 rounded-xl theme-accent-soft border text-xs font-mono">← Homepage</button>
           </div>
         </div>
 
@@ -264,9 +287,32 @@
               </div>
               <span class="font-mono text-sm theme-accent-text">3.89 GPA</span>
             </div>
+
+            <!-- Skills -->
+            <div class="theme-surface border theme-border rounded-2xl p-6 space-y-4">
+              <h3 class="text-sm font-mono uppercase tracking-wider theme-accent-text">Skills</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                <div class="p-3.5 rounded-xl theme-elevated border theme-border">
+                  <strong class="block">GIS &amp; Spatial Analysis</strong>
+                  <span class="text-xs theme-muted">ArcGIS Pro, QGIS, StoryMaps, suitability &amp; land-cost modeling</span>
+                </div>
+                <div class="p-3.5 rounded-xl theme-elevated border theme-border">
+                  <strong class="block">3D Photogrammetry &amp; VR/XR</strong>
+                  <span class="text-xs theme-muted">Agisoft Metashape, LiDAR, Meta Quest 3, VIVE XR, Unity workflows</span>
+                </div>
+                <div class="p-3.5 rounded-xl theme-elevated border theme-border">
+                  <strong class="block">Marine &amp; Statistical Tools</strong>
+                  <span class="text-xs theme-muted">CoralNet, CPCe, JMP, Excel, benthic &amp; water-quality monitoring</span>
+                </div>
+                <div class="p-3.5 rounded-xl theme-elevated border theme-border">
+                  <strong class="block">Photography &amp; Darkroom</strong>
+                  <span class="text-xs theme-muted">Digital &amp; 35mm/medium-format film, silver-gelatin printing, Lightroom, Photoshop</span>
+                </div>
+              </div>
+            </div>
           </div>
 
-          <div class="lg:col-span-5 theme-surface border theme-border rounded-2xl p-6 space-y-4">
+          <div class="lg:col-span-5 theme-surface border theme-border rounded-2xl p-6 space-y-4 self-start">
             <h3 class="text-sm font-mono uppercase tracking-wider theme-accent-text">Certifications &amp; Links</h3>
             <ul class="space-y-2.5 text-sm">
               <li class="p-3 rounded-xl theme-elevated border theme-border"><strong class="block">Anthropic — AI Fluency: Framework &amp; Foundations</strong><span class="text-xs theme-muted">Structured AI collaboration &amp; API workflows</span></li>
@@ -325,21 +371,33 @@
         <div class="flex flex-wrap items-end justify-between gap-4 border-b theme-border pb-6">
           <div class="space-y-2">
             <p class="font-mono text-xs uppercase tracking-widest theme-accent-text">3D Models</p>
-            <h2 class="theme-display text-3xl sm:text-4xl font-semibold">Photogrammetry &amp; LiDAR</h2>
+            <h2 class="theme-display text-3xl sm:text-4xl font-semibold">Photogrammetry, LiDAR &amp; Classroom VR</h2>
           </div>
           <button type="button" data-route="home" class="px-4 py-2 rounded-xl theme-accent-soft border text-xs font-mono">← Homepage</button>
+        </div>
+
+        <div class="theme-surface border theme-border rounded-2xl p-6 space-y-2">
+          <h3 class="theme-display text-xl font-medium">Bringing the Ocean Into Classrooms</h3>
+          <p class="text-sm theme-muted leading-relaxed">
+            I integrate 3D photogrammetry and LiDAR models into VR for immersive, novel educational experiences—bringing ocean ecosystems into classrooms instead of being limited by whether students can physically travel to the reef.
+          </p>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <article class="theme-surface border theme-border rounded-2xl p-6 space-y-4 flex flex-col justify-between">
             <div class="space-y-4">
-              <span class="font-mono text-xs theme-accent-text">LIDAR SCAN</span>
+              <span class="font-mono text-xs theme-accent-text">CORAL SPECIES INVENTORY</span>
               <model-viewer id="coral-species-model-viewer" src="assets/coral-species-lidar.glb" alt="3D LiDAR coral species model" camera-controls auto-rotate shadow-intensity="1">
                 <div slot="poster" class="w-full h-full flex items-center justify-center p-6 text-center bg-[#0d121c] rounded-xl border theme-border">
                   <p class="font-mono text-sm">Coral Species Model (LiDAR)</p>
                 </div>
               </model-viewer>
-              <p class="text-sm theme-muted">Interactive 3D LiDAR-captured coral specimen with orbit and zoom controls.</p>
+              <div class="space-y-1">
+                <h3 class="theme-display text-lg font-medium">Digital Coral Skeleton Inventory</h3>
+                <p class="text-sm theme-muted leading-relaxed">
+                  Coral species models are scanned to build a digital inventory of the coral skeletons our lab has access to for teaching, comparison, and reference.
+                </p>
+              </div>
             </div>
             <a href="https://academics.skidmore.edu/blogs/ccred-3dmodel-aquarium/auto-draft/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-4 py-2.5 rounded-xl theme-elevated border text-sm font-mono">
               <span>Browse More Coral Models on CCRED</span>
@@ -348,11 +406,25 @@
           </article>
 
           <article class="theme-surface border theme-border rounded-2xl p-6 flex flex-col justify-between gap-5">
-            <div class="space-y-3">
-              <span class="font-mono text-xs theme-accent-text">SKETCHFAB ARCHIVE</span>
-              <div class="rounded-xl bg-[#0d121c] border theme-border p-6 space-y-2">
+            <div class="space-y-4">
+              <span class="font-mono text-xs theme-accent-text">BERMUDA REEF PROTOTYPE</span>
+              <div class="relative aspect-[4/3] w-full rounded-xl overflow-hidden border theme-border bg-[#0d121c]">
+                <img
+                  src="assets/bermuda-model.jpg"
+                  alt="Bermuda coral reef 3D model preview"
+                  class="w-full h-full object-cover"
+                  onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+                />
+                <div class="hidden w-full h-full flex flex-col items-center justify-center p-6 text-center space-y-1">
+                  <p class="font-mono text-xs theme-accent-text">Bermuda Model Preview</p>
+                  <p class="text-xs theme-muted">Add assets/bermuda-model.jpg to display a photo here.</p>
+                </div>
+              </div>
+              <div class="space-y-1">
                 <h3 class="theme-display text-lg font-medium">Bermuda Coral Reef Model</h3>
-                <p class="text-sm theme-muted">Photogrammetric Bermuda reef reconstruction (Agisoft Metashape) hosted externally on Sketchfab.</p>
+                <p class="text-sm theme-muted leading-relaxed">
+                  Designed so the reef can be viewed interactively and data can be collected directly on the model—such as structural complexity, species coral cover, and biodiversity—serving as a prototype for future educational and research possibilities.
+                </p>
               </div>
             </div>
             <a href="https://sketchfab.com/lkretschman/models" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-4 py-2.5 rounded-xl theme-accent-soft border text-sm font-mono">
@@ -364,18 +436,18 @@
       </div>
     </section>
 
-    <!-- ==================== 5. CCA RESEARCH & POSTERS (COMBINED) ==================== -->
-    <section id="view-research" class="page-view hidden py-16">
+    <!-- ==================== 5. CCA RESEARCH & POSTERS (BUBBLEGUM PINK LOCKED) ==================== -->
+    <section id="view-research" class="page-view pink-section hidden py-16">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         <div class="flex flex-wrap items-end justify-between gap-4 border-b theme-border pb-6">
           <div class="space-y-2">
             <p class="font-mono text-xs uppercase tracking-widest theme-accent-text">CCA Research &amp; Posters</p>
-            <h2 class="theme-display text-3xl sm:text-4xl font-semibold">Crustose Coralline Algae Research &amp; Posters</h2>
+            <h2 class="theme-display text-3xl sm:text-4xl font-semibold">Crustose Coralline Algae, Educational Research &amp; Posters</h2>
           </div>
           <button type="button" data-route="home" class="px-4 py-2 rounded-xl theme-accent-soft border text-xs font-mono">← Homepage</button>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           <article class="theme-surface border theme-border rounded-2xl p-6 space-y-2">
             <span class="font-mono text-xs theme-accent-text">CALCIFICATION</span>
             <h3 class="theme-display text-xl font-medium">CCA Recruitment &amp; Grazing</h3>
@@ -385,6 +457,11 @@
             <span class="font-mono text-xs theme-accent-text">BENTHIC AI</span>
             <h3 class="theme-display text-xl font-medium">CoralNet Classification</h3>
             <p class="text-sm theme-muted">High-resolution quadrat annotation workflows pairing quantitative ecology with 3D photogrammetry.</p>
+          </article>
+          <article class="theme-surface border theme-border rounded-2xl p-6 space-y-2">
+            <span class="font-mono text-xs theme-accent-text">EDUCATIONAL RESEARCH</span>
+            <h3 class="theme-display text-xl font-medium">Evidence-Based Lab Design</h3>
+            <p class="text-sm theme-muted">Linking student feedback to educational research to improve environmental science lab exercises, conceptual clarity, and mixed-reality classroom modules.</p>
           </article>
           <article class="theme-surface border theme-border rounded-2xl p-6 space-y-2">
             <span class="font-mono text-xs theme-accent-text">ARCHIVES</span>
@@ -398,22 +475,22 @@
           <h3 class="theme-display text-2xl font-semibold">Posters</h3>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             <button type="button" data-poster-src="assets/poster-1-horizontal.pdf" data-poster-type="pdf" data-poster-title="Poster 01" data-poster-meta="Conference Poster • PDF" class="poster-card text-left theme-surface border theme-border rounded-2xl p-4 space-y-3">
-              <div class="aspect-[4/3] w-full rounded-xl overflow-hidden border theme-border bg-[#120d17]"><img src="assets/poster-1-thumb.jpg" alt="Poster 01 thumbnail" class="w-full h-full object-cover" /></div>
+              <div class="aspect-[4/3] w-full rounded-xl overflow-hidden border theme-border bg-[#220b1b]"><img src="assets/poster-1-thumb.jpg" alt="Poster 01 thumbnail" class="w-full h-full object-cover" /></div>
               <div class="text-xs font-mono flex justify-between"><span>POSTER 01</span><span class="theme-accent-text">Inspect ↗</span></div>
             </button>
 
             <button type="button" data-poster-src="assets/poster-2-horizontal.pdf" data-poster-type="pdf" data-poster-title="Poster 02" data-poster-meta="Conference Poster • PDF" class="poster-card text-left theme-surface border theme-border rounded-2xl p-4 space-y-3">
-              <div class="aspect-[4/3] w-full rounded-xl overflow-hidden border theme-border bg-[#120d17]"><img src="assets/poster-2-thumb.jpg" alt="Poster 02 thumbnail" class="w-full h-full object-cover" /></div>
+              <div class="aspect-[4/3] w-full rounded-xl overflow-hidden border theme-border bg-[#220b1b]"><img src="assets/poster-2-thumb.jpg" alt="Poster 02 thumbnail" class="w-full h-full object-cover" /></div>
               <div class="text-xs font-mono flex justify-between"><span>POSTER 02</span><span class="theme-accent-text">Inspect ↗</span></div>
             </button>
 
             <button type="button" data-poster-src="assets/poster-3-horizontal.png" data-poster-type="image" data-poster-title="Poster 03" data-poster-meta="Conference Poster • PNG" class="poster-card text-left theme-surface border theme-border rounded-2xl p-4 space-y-3">
-              <div class="aspect-[4/3] w-full rounded-xl overflow-hidden border theme-border bg-[#120d17]"><img src="assets/poster-3-horizontal.png" alt="Poster 03" class="w-full h-full object-cover" /></div>
+              <div class="aspect-[4/3] w-full rounded-xl overflow-hidden border theme-border bg-[#220b1b]"><img src="assets/poster-3-horizontal.png" alt="Poster 03" class="w-full h-full object-cover" /></div>
               <div class="text-xs font-mono flex justify-between"><span>POSTER 03</span><span class="theme-accent-text">Inspect ↗</span></div>
             </button>
 
             <button type="button" data-poster-src="assets/poster-1-vertical.pdf" data-poster-type="pdf" data-poster-title="Poster 04" data-poster-meta="Conference Poster • PDF" class="poster-card text-left theme-surface border theme-border rounded-2xl p-4 space-y-3">
-              <div class="aspect-[4/3] w-full rounded-xl overflow-hidden border theme-border bg-[#120d17]"><img src="assets/poster-4-thumb.jpg" alt="Poster 04 thumbnail" class="w-full h-full object-cover" /></div>
+              <div class="aspect-[4/3] w-full rounded-xl overflow-hidden border theme-border bg-[#220b1b]"><img src="assets/poster-4-thumb.jpg" alt="Poster 04 thumbnail" class="w-full h-full object-cover" /></div>
               <div class="text-xs font-mono flex justify-between"><span>POSTER 04</span><span class="theme-accent-text">Inspect ↗</span></div>
             </button>
           </div>
@@ -547,7 +624,7 @@
               {"src":"assets/darkroom-02.jpg","caption":"Darkroom Print 02"},
               {"src":"assets/darkroom-03.jpg","caption":"Darkroom Print 03"}
             ]'
-            class="filmstrip-card px-8 py-4 rounded-2xl bg-red-600 text-white font-mono text-base font-semibold hover:bg-red-500 transition-colors shrink-0 shadow-lg"
+            class="filmstrip-card px-9 py-5 rounded-2xl bg-red-600 text-white font-mono text-lg font-semibold hover:bg-red-500 transition-colors shrink-0 shadow-xl"
           >
             Maine Media Darkroom →
           </button>
